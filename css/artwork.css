@@ -65,7 +65,7 @@
   #main #contato #contact-title .neo-word{max-width:45%;flex:none}
 }
 
-/* V98 — desktop skills: an independent comic backdrop, unobstructed art and neon area title. */
+/* V99 - desktop skills with Neon Pulse lettering. */
 @media(min-width:768px){
  #main #habilidades .skills-showcase{
   position:relative;overflow:visible;clip-path:none;background:transparent;border:0;min-width:0;
@@ -78,15 +78,18 @@
  #main #habilidades .skills-showcase-inner::before,
  #main #habilidades .skills-showcase-inner::after{
   content:"";position:absolute;inset:6% 0 7%;pointer-events:none;z-index:0;
-  clip-path:polygon(0 17%,100% 0,96% 78%,83% 94%,0 100%,6% 58%,0 64%);
+  clip-path:polygon(0 17%,100% 0,96% 78%,96% 100%,0 100%,6% 58%,0 64%);
+  -webkit-mask-image:linear-gradient(175deg,#000 60%,#0009 75%,transparent 94%);
+  mask-image:linear-gradient(175deg,#000 60%,#0009 75%,transparent 94%);
  }
  #main #habilidades .skills-showcase-inner::before{
   background:radial-gradient(circle,#06152b60 1.25px,transparent 1.7px) 0 0/6px 6px,
+   radial-gradient(ellipse at 46% 44%,#49dfff66,transparent 65%),
    linear-gradient(145deg,var(--paint) 4%,#144cae 53%,#081c43 100%);
  }
  #main #habilidades .skills-showcase-inner::after{
   background-image:linear-gradient(180deg,transparent 26%,#0865b855 70%,#071c4199),url('../assets/statement-buildings-secondary.webp');
-  background-size:100% 100%,100% auto;background-position:center,center bottom;background-repeat:no-repeat;
+  background-size:100% 100%,100% auto;background-position:center,center 72%;background-repeat:no-repeat;
   background-blend-mode:screen;opacity:.30;mix-blend-mode:screen;
  }
  #main #habilidades .skills-word{display:none}
@@ -99,18 +102,24 @@
   width:min(98%,700px);max-width:100%;height:calc(100% - 12px);bottom:0;z-index:2;
   clip-path:none;object-fit:contain;object-position:center bottom;
   /* Dissolve the bottom edge under the foreground lettering, never the top. */
-  -webkit-mask-image:linear-gradient(to bottom,#000 0 79%,#000d 87%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0 79%,#000d 87%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 73%,#000b 82%,transparent 96%);
+  mask-image:linear-gradient(to bottom,#000 73%,#000b 82%,transparent 96%);
   filter:drop-shadow(0 10px 9px #020a20a8) drop-shadow(0 0 4px #64e9ff42);
  }
+ #habilidades[data-specialty="0"]{--lettering:url('../assets/skills-title-designer.png');--word-width:84%}
+ #habilidades[data-specialty="1"]{--lettering:url('../assets/skills-title-ux-ui.png');--word-width:62%}
+ #habilidades[data-specialty="2"]{--lettering:url('../assets/skills-title-motion.png');--word-width:76%}
+ #habilidades[data-specialty="3"]{--lettering:url('../assets/skills-title-dev.png');--word-width:41%}
  #main #habilidades #skills-showcase-caption{
-  display:flex;position:absolute;inset:auto 0 0;align-items:flex-end;justify-content:center;z-index:4;
-  width:100%;max-width:none;margin:0;padding:13% 2% 3%;box-sizing:border-box;border:0;border-radius:0;
-  background:linear-gradient(0deg,#071936 0%,#071936e8 20%,#0719369e 48%,transparent 100%);
-  color:#e9fdff;font:400 clamp(22px,11.8cqw,84px)/1.08 var(--title-tech,'Audiowide',Arial,sans-serif);
-  letter-spacing:-.035em;text-align:center;text-transform:uppercase;white-space:nowrap;
-  -webkit-text-stroke:.5px #a5f1ff;
-  text-shadow:0 0 4px #c8faff,0 0 12px #29d9ff,0 0 24px #087dff,0 4px 0 #06162f;
-  pointer-events:none;
+  display:flex;position:absolute;inset:auto 0 2%;align-items:center;justify-content:center;z-index:4;
+  width:100%;height:clamp(68px,19cqw,145px);max-width:none;margin:0;padding:0;border:0;
+  background:radial-gradient(ellipse closest-side,#03102bba,transparent);
+  font-size:0;color:transparent;text-shadow:none;pointer-events:none;
+ }
+ #main #habilidades #skills-showcase-caption::after{
+  content:"";width:var(--word-width);height:100%;
+  background:var(--lettering) center/contain no-repeat;
+  transform:rotate(-4deg);
+  filter:drop-shadow(1px 4px 0 #041331) drop-shadow(0 3px 5px #03102b99);
  }
 }
