@@ -213,7 +213,7 @@
     });
     radarDescription.textContent = 'Perfil ilustrativo: ' + item.labels.map((label, labelIndex) => `${label}, ${item.values[labelIndex]} de 100`).join('; ') + '.';
 
-    character.src = "assets/persona-" + [1,3,4,2][index] + ".png";
+    character.src = ["assets/persona-1.png", "assets/skills-ux-ui-v97.png", "assets/skills-motion-v97.png", "assets/skills-dev-v97.png"][index];
     character.alt = "Leonardo Lobo — " + item.name;
 
     if(!section.getBoundingClientRect().height || section.getBoundingClientRect().top>=innerHeight || section.getBoundingClientRect().bottom<=0){radarShape.setAttribute('points',points(item.values));return;}
