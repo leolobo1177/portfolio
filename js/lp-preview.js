@@ -1,0 +1,82 @@
+/* V88: live local LPs in an independent responsive viewport. */
+(()=>{
+ 'use strict';
+ let active=null;
+ const modes=[{key:'desktop',label:'Desktop',width:1280},{key:'mobile',label:'Celular',width:390}];
+ function dispose(){
+  if(!active)return;
+  active.controller.abort();
+  active.resize?.disconnect();
+  active.intersection?.disconnect();
+  active.frame?.remove();
+  active.element.remove();
+  active=null;
+ }
+ function mount(gallery,{src,title,dialog}){
+  dispose();
+  const controller=new AbortController(),signal=controller.signal;
+  const element=document.createElement('section');
+  element.className='lp-preview';element.id='lp-preview';element.setAttribute('aria-label','Demonstração interativa: '+title);
+  const bar=document.createElement('div');bar.className='lp-preview-toolbar';
+  const group=document.createElement('div');group.className='lp-preview-modes';group.setAttribute('role','group');group.setAttribute('aria-label','Tamanho da demonstração');
+  const stage=document.createElement('div');stage.className='lp-preview-stage';
+  const viewport=document.createElement('div');viewport.className='lp-preview-viewport';
+  const frame=document.createElement('iframe');frame.className='lp-preview-frame';frame.title='Demonstração de '+title;
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+  frame.setAttribute('allow','autoplay; fullscreen');frame.setAttribute('allowfullscreen','');
+  const status=document.createElement('p');status.className='lp-preview-status';status.setAttribute('role','status');status.textContent='Carregando demonstração…';
+  const restart=document.createElement('button');restart.type='button';restart.className='lp-preview-restart';restart.textContent='↻ Reiniciar';restart.setAttribute('aria-label','Reiniciar demonstração');
+  const hint=document.createElement('p');hint.className='lp-preview-hint';hint.textContent='Role e interaja dentro da página.';
+  viewport.append(frame,status);stage.append(viewport);bar.append(group,restart);element.append(bar,stage,hint);
+  gallery.append(element);
+  const state={element,frame,controller,resize:null,intersection:null,loaded:false,manual:false,mode:matchMedia('(max-width:900px)').matches?'mobile':'desktop'};
+  active=state;
+  function size(){
+   if(active!==state)return;
+   const w=stage.clientWidth,h=stage.clientHeight;if(w<1||h<1)return;
+   const virtual=state.mode==='desktop'?1280:390;
+   const scale=Math.min(w/virtual,1);
+   const width=virtual*scale;
+   viewport.style.width=width+'px';
+   frame.style.width=virtual+'px';
+   frame.style.height=Math.ceil(h/scale)+'px';
+   frame.style.transform='scale('+scale+')';
+  }
+  function choose(key,manual=false){
+   if(manual)state.manual=true;
+   const reload=state.loaded && state.mode!==key && ['opus/darwin.html','milami/index.html','brach/index.html'].includes(src);
+   state.mode=key;element.dataset.mode=key;
+   for(const button of group.children)button.setAttribute('aria-pressed',String(button.dataset.mode===key));
+   size();
+   if(reload){status.hidden=false;frame.src=src;}
+  }
+  for(const mode of modes){
+   const button=document.createElement('button');button.type='button';button.dataset.mode=mode.key;button.textContent=mode.label;
+   button.addEventListener('click',()=>choose(mode.key,true),{signal});group.append(button);
+  }
+  function load(){
+   if(active!==state||state.loaded)return;
+   state.loaded=true;state.intersection?.disconnect();status.hidden=false;status.textContent='Carregando demonstração…';frame.src=src;
+  }
+  frame.addEventListener('load',()=>{if(state.loaded&&frame.hasAttribute('src'))status.hidden=true;},{signal});
+  restart.addEventListener('click',()=>{
+   if(!state.loaded){load();return;}
+   status.hidden=false;frame.src=src;
+  },{signal});
+  const mq=matchMedia('(max-width:900px)');
+  mq.addEventListener('change',()=>{if(!state.manual)choose(mq.matches?'mobile':'desktop');else size();},{signal});
+  state.resize=new ResizeObserver(size);state.resize.observe(stage);
+  if('IntersectionObserver'in window){
+   state.intersection=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){size();load();}},{root:dialog,threshold:0.01});
+   state.intersection.observe(stage);
+  }else load();
+  choose(state.mode);
+ }
+ function focus(){
+  if(!active)return;
+  const toolbar=active.element.querySelector('.lp-preview-toolbar');
+  toolbar.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});
+  toolbar.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+ }
+ window.PortfolioLPPreview={mount,dispose,focus};
+})();

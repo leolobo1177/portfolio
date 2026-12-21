@@ -1,0 +1,52 @@
+/* V47 — Trace Reveal: uma camada por seção, sem alterar a composição do conteúdo. */
+.trace-grid{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:transparent}
+.trace-grid canvas{display:block;width:100%;height:100%;pointer-events:none}
+#inicio .hero-inner{background:#05080c}
+#inicio .trace-grid{z-index:0}
+/* O preset de partículas pinta fundo preto. Screen combina as duas camadas sem apagar os traços. */
+#inicio .blue-particles-bg{z-index:0;mix-blend-mode:screen;background:transparent}
+#inicio .hero-inner::after{display:none}
+#main #sobre{isolation:isolate;background:#aeb4bd;box-shadow:none;border:0;color:#14243b}
+#sobre .trace-grid+div{position:relative;z-index:1}
+#sobre .eyebrow,#sobre p:not(.eyebrow){color:#273c55}
+.portfolio-finale{background:#aeb4bd}
+#main #projetos.projects-section{isolation:isolate;background:#aeb4bd;border:0;padding-bottom:clamp(34px,5vw,80px)}
+#projetos .projects-wrap{position:relative;z-index:1}
+#projetos .projects-eyebrow,#projetos #projects-count,#projetos .projects-footer p{color:#213e63}
+#projetos .projects-footer{border-color:#52678055}
+/* A geometria do card, não um degradê, separa as seções. Sem margens laterais. */
+#main #contato.contact-section{padding:0 0 0;background:#aeb4bd;overflow:hidden;isolation:isolate;border:0}
+#contato .contact-wrap{width:100%;max-width:none;margin:0}
+#contato .contact-card{--footer-pad:clamp(24px,6vw,115px);padding:clamp(76px,6vw,120px) var(--footer-pad) 0;min-height:clamp(620px,51vw,900px);border-radius:0;background:none;margin:0;overflow:hidden;box-shadow:none}
+#contato .contact-card-shape{display:block;filter:none}
+#contato .contact-card-shape path{fill:#08224b}
+#contato .contact-card::after{display:none}
+#contato .contact-contours{clip-path:none;top:9%;height:91%}
+#contato .contact-heading h2{max-width:100%;font-size:clamp(38px,5.8vw,104px)}
+#contato .contact-card .contact-marquee{width:calc(100% + var(--footer-pad) * 2);margin-left:calc(var(--footer-pad) * -1);border-radius:0;background:#081b39}
+#contato .contact-footer{background:#08224b;padding:16px var(--footer-pad,6vw) 26px;color:#dbe9ff}
+@media(max-width:900px){#contato .contact-card{--footer-pad:26px;min-height:590px;padding-top:70px}#contato .contact-heading h2{white-space:normal;max-width:15ch}}
+@media(max-width:600px){#contato .contact-card{--footer-pad:18px;min-height:0;padding-top:64px;grid-template-columns:1fr 1fr}#contato .contact-heading h2{font-size:clamp(27px,8vw,45px)}#contato .contact-card .contact-side{padding-bottom:0}#contato .contact-footer{padding:14px 18px 24px}}
+/* Fichas exclusivamente Silver, sem reintroduzir seletor de tema. */
+.project-dialog[data-case-theme=light]{--case-base:#aeb4bd;--case-btn:#102c50;--case-btn-active:#1765be;--case-btn-hover:#245f9c;--case-blue:#103a86;--case-ink:#142b4c;--case-muted:#20354f;--case-line:#65789080;--case-cut-ink:#153e75;--case-cut-accent:#0754b6;color:#142b4c;color-scheme:light}
+.project-dialog[data-case-theme=light]:not(.is-travel){background:var(--case-base)}
+.project-dialog[data-case-theme=light] .project-modal-shell{background:none}
+.project-dialog[data-case-theme=light] :is(.project-modal-area,.project-modal-scope h3,.case-navigation-label,.case-small-label,.case-section-number,.case-media-index,.case-strategy li>span:first-child,.project-case-index){color:#173d73}
+.project-dialog[data-case-theme=light] :is(.project-modal-copy h2,.case-objective-card h4){color:#103a86}
+.project-dialog[data-case-theme=light] :is(.project-modal-copy>p:not(.project-modal-area),.project-modal-scope ul,.case-objective-card p,.case-section-head>p,.case-media figcaption p,.case-content-footer,.project-modal-shell>footer){color:#20354f}
+.project-dialog[data-case-theme=light] :is(.case-objective-card,.case-strategy,.case-media){background:#e4e7ecdf;border-color:#65789080}
+.project-dialog[data-case-theme=light] .project-case-index strong{color:#536b89}
+.project-dialog[data-case-theme=light] .case-back-summary{background:#102c50;color:#fff}
+.project-dialog[data-case-theme=light] .case-section-head h3 span{color:#0754b6}
+.project-dialog[data-case-theme=light] .case-scroll-trigger{color:var(--case-cut-ink)}
+.project-dialog[data-case-theme=light] .case-scroll-trigger:hover{color:var(--case-cut-accent)}
+
+
+
+/* V49: uma única malha atravessa o recorte superior do rodapé. */
+.portfolio-finale>.finale-trace{height:var(--finale-trace-height,100%);bottom:auto;z-index:0}
+#main #projetos.projects-section,#main #contato.contact-section{background:transparent}
+#main #projetos.projects-section{z-index:1}
+#main #contato.contact-section{z-index:2}
+#sobre .about-trace{opacity:1}
+.project-dialog{isolation:isolate}

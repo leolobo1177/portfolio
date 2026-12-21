@@ -1,0 +1,94 @@
+/* V77 — footer: single emblem, centered contact, original brand logos. */
+#main #contato .contact-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  column-gap:clamp(12px,2vw,38px);
+  row-gap:0;
+  align-items:center;
+}
+#main #contato .contact-heading{grid-column:1/-1;grid-row:1}
+#main #contato .contact-card .contact-brand-slot{
+  grid-column:2;grid-row:2;align-self:end;justify-self:center;
+  width:min(100%,clamp(280px,36vw,530px));margin:12px auto 0;
+}
+#main #contato .contact-card .contact-button{
+  grid-column:2;grid-row:3;justify-self:center;align-self:start;
+  display:inline-flex;align-items:center;justify-content:center;gap:16px;
+  min-height:48px;width:max-content;max-width:100%;margin:8px 0 25px;
+  padding:14px 25px;font-size:12px;white-space:nowrap;cursor:pointer;z-index:4;
+}
+#contato .contact-card .contact-button[aria-disabled="true"]{cursor:default}
+#main #contato .contact-footer{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:0;padding-block:10px max(12px,env(safe-area-inset-bottom));
+}
+#contato .contact-footer > a{justify-self:end;display:flex;align-items:center;min-height:44px;text-align:right}
+#contato .contact-social{grid-column:2;justify-self:center}
+#contato .contact-social ul{display:flex;list-style:none;margin:0;padding:0}
+#contato .contact-social a{display:grid;place-items:center;width:44px;height:44px;color:#edf6ff;transition:color .2s,transform .2s}
+#contato .contact-social a:is(:hover,:focus-visible){color:#83d9ff;transform:translateY(-2px)}
+#contato .contact-social a:focus-visible{outline:2px solid currentColor}
+#contato .contact-social svg{width:22px;height:22px}
+@media(max-width:480px){
+  #main #contato .contact-footer{padding-inline:8px;letter-spacing:0}
+  #contato .contact-social svg{width:20px;height:20px}
+  #contato .contact-footer > span{max-width:11ch}
+}
+.project-dialog .project-header-actions .project-close{font:700 12px/1.3 Arial,sans-serif;gap:10px;padding:0 16px;height:44px}
+.project-dialog .project-header-actions .project-close .pw-label{font:inherit}
+@media(max-width:600px){
+  .project-dialog .project-header-actions .project-close{font-size:10px;gap:5px;padding:0 9px}
+}
+#main #contato .contact-card .contact-marquee{
+  --logo-gap:clamp(35px,4.4vw,86px);
+  grid-column:1/-1;grid-row:4;position:relative;inset:auto;align-self:end;
+  width:calc(100% + var(--footer-pad)*2);margin-inline:calc(-1 * var(--footer-pad));
+  padding:clamp(18px,2vw,36px) 0 clamp(22px,2.6vw,42px);
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  pointer-events:auto;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
+#main #contato .contact-card .contact-marquee-track{
+  display:flex;gap:0;width:max-content;min-width:0;
+  font:inherit;color:#c8e4ff;opacity:1;animation:footerBrandLoop 38s linear infinite;
+}
+#contato .contact-marquee:hover .contact-marquee-track{animation-play-state:paused}
+#contato .contact-marquee-group{
+  display:flex;flex:none;align-items:center;gap:var(--logo-gap);
+  padding:0 var(--logo-gap) 0 0;margin:0;list-style:none;
+}
+#contato .contact-marquee-group li{
+  display:flex;flex:none;align-items:center;justify-content:center;
+  height:clamp(42px,4.1vw,76px);width:clamp(104px,10.1vw,190px);
+  opacity:.68;transition:opacity .22s;min-width:0;
+}
+#contato .contact-marquee-group li:hover{opacity:1}
+#contato .contact-marquee-group img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  filter:brightness(0) invert(1) sepia(.12) saturate(1.35) hue-rotate(170deg);
+}
+#contato .contact-marquee-group .brand-square{width:clamp(50px,5vw,88px)}
+#contato .contact-marquee-group .brand-disney{flex-direction:column;gap:2px}
+#contato .brand-disney img{height:calc(100% - 14px);max-width:120px}
+#contato .brand-disney span{font:700 10px/1 Arial,sans-serif;letter-spacing:.27em;text-transform:uppercase;color:#fff}
+@keyframes footerBrandLoop{to{transform:translateX(-50%)}}
+@media(max-width:850px){
+  #main #contato .contact-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:12px;padding:clamp(45px,9vw,76px) var(--footer-pad) 0}
+  #main #contato .contact-heading{grid-column:1;grid-row:1}
+  #main #contato .contact-card .contact-brand-slot{grid-column:1;grid-row:2;width:min(76vw,360px);margin:0 auto}
+  #main #contato .contact-card .contact-button{grid-column:1;grid-row:3;width:min(100%,275px);margin:0 0 7px;min-height:48px}
+  #main #contato .contact-card .contact-marquee{grid-column:1;grid-row:4;--logo-gap:34px;padding:16px 0 26px}
+  #main #contato .contact-card .contact-marquee-track{animation-duration:30s}
+}
+@media(prefers-reduced-motion:reduce){
+  #main #contato .contact-card .contact-marquee{mask-image:none;-webkit-mask-image:none}
+  #main #contato .contact-card .contact-marquee-track{width:100%;animation:none!important;transform:none}
+  #contato .contact-marquee-group{width:100%;padding:0 var(--footer-pad);flex-wrap:wrap;justify-content:center;gap:20px}
+  #contato .contact-marquee-group[aria-hidden="true"]{display:none}
+}
+@media(max-width:380px){
+  .project-dialog .project-modal-shell>header>span:first-child{display:none}
+  .project-dialog .project-modal-shell>header .project-header-actions{margin-inline:auto;gap:4px}
+}

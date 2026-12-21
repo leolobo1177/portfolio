@@ -1,0 +1,47 @@
+/* V35 — linguagem geométrica inspirada na referência, sem alterar as cartas clicáveis. */
+:root{--control-shape:polygon(0 7px,7px 0,36% 0,calc(36% + 8px) 5px,calc(100% - 12px) 5px,100% 17px,100% calc(100% - 13px),calc(100% - 13px) 100%,62% 100%,calc(62% - 7px) calc(100% - 5px),13px calc(100% - 5px),0 calc(100% - 18px));--control-bg:#081b36;--control-ink:#f5f9ff;--control-edge:#6ba6e4}
+/* Somente controles, não as superfícies inteiras dos cards nem a navegação holográfica. */
+:is(.project-filters button,.skills-controls>button,#skill-dots button,.skill-explore,.detail-toolbar button,.detail-footer button,.projects-footer a,.contact-card .contact-button,.project-close,.case-theme-toggle,.case-navigation button,#project-modal-link,.case-back-summary,.project-open-label,.project-plus){clip-path:var(--control-shape);border-radius:0;position:relative;isolation:isolate;outline:0;box-shadow:none;transition:background .2s,color .2s,filter .2s;}
+:is(.project-filters button,.skills-controls>button,.skill-explore,.detail-toolbar button,.detail-footer button,.projects-footer a,.contact-card .contact-button,.project-close,.case-theme-toggle,.case-navigation button,#project-modal-link,.case-back-summary){border:0;min-height:44px;padding:13px 20px 14px;font-weight:700;}
+/* Fundo e linhas técnicas discretas, com recorte assimétrico em ambos os lados. */
+:is(.project-filters button,.skills-controls>button,.skill-explore,.detail-toolbar button,.detail-footer button,.projects-footer a,.contact-card .contact-button,.project-close,.case-theme-toggle,.case-navigation button,#project-modal-link,.case-back-summary)::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,currentColor 0 19px,transparent 19px) 12px 3px/100% 1px no-repeat,repeating-linear-gradient(125deg,currentColor 0 2px,transparent 2px 5px) calc(100% - 16px) calc(100% - 4px)/22px 3px no-repeat;opacity:.45}
+#projetos .project-filters button,#habilidades .skills-controls>button,.detail-toolbar button,.detail-footer button,.case-navigation button,.case-back-summary,.case-theme-toggle{background:#0a2141;color:#eaf4ff;border:0;box-shadow:none}
+#projetos .project-filters button[aria-pressed=true],.case-navigation button[aria-pressed=true],.case-theme-toggle[aria-pressed=true]{background:#1765be;color:#fff;box-shadow:none}
+#projetos .project-filters button:hover,#habilidades .skills-controls>button:hover,.detail-toolbar button:hover,.detail-footer button:hover,.case-navigation button:hover,.case-theme-toggle:hover,.case-back-summary:hover{background:#245f9c;color:#fff}
+:is(.project-filters button,.skills-controls>button,#skill-dots button,.skill-explore,.detail-toolbar button,.detail-footer button,.projects-footer a,.contact-card .contact-button,.project-close,.case-theme-toggle,.case-navigation button,#project-modal-link,.case-back-summary):focus-visible{outline:none;filter:brightness(1.35);box-shadow:inset 0 0 0 3px #9ce5ff}
+#skill-dots button{background:#173762;border:0;min-height:26px;padding:0}#skill-dots button[aria-pressed=true]{background:#3788d8}
+.project-card .project-plus{position:absolute;display:grid;place-items:center}
+.project-card .project-open-label{background:#0e2d55;color:#edf6ff!important;padding:11px 15px;border:0;font-weight:700;text-align:center}
+.project-header-actions{display:flex;align-items:center;gap:10px;pointer-events:auto;flex-shrink:0}
+.project-modal-shell>header .case-theme-toggle{display:flex;align-items:center;gap:10px;white-space:nowrap;font:700 12px/1.3 Arial,sans-serif;background:#0b2447;color:#eef7ff;cursor:pointer}
+.case-theme-icon{font-size:19px;line-height:1}
+.project-modal-shell>header .project-close{border:0;padding:13px 20px 14px}
+.case-navigation button{grid-template-columns:minmax(0,1fr) 22px;gap:12px;text-align:left}
+.case-navigation button[aria-current=true]{box-shadow:none}
+.case-content-section[hidden]{display:none!important}
+.case-web .case-detail-content{min-height:calc(100dvh - var(--case-sticky-top) - 48px);display:flex;flex-direction:column}
+.case-web .case-content-footer{margin-top:auto}
+/* Tema exclusivo das fichas, inclusive Branding. Capa original não recolorida. */
+.project-dialog[data-case-theme=dark]{--case-blue:#f2f7ff;--case-ink:#f5f9ff;--case-muted:#c1d1e8;--case-line:#6488b44a;background:#061327;color:#f5f9ff;color-scheme:dark;scrollbar-color:#5075a5 #061327}
+.project-dialog[data-case-theme=dark].is-travel{background:transparent}
+.project-dialog[data-case-theme=dark] .project-modal-shell{background-image:linear-gradient(#6a9bd013 1px,transparent 1px),linear-gradient(90deg,#6a9bd013 1px,transparent 1px)}
+.project-dialog[data-case-theme=dark] :is(.project-modal-copy h2,.case-objective-card h4,.case-section-head h3,.case-media figcaption strong){color:#f7fbff}
+.project-dialog[data-case-theme=dark] :is(.project-modal-area,.project-modal-scope h3,.case-navigation-label,.case-small-label,.case-section-number,.case-media-index,.case-strategy li>span:first-child,.project-case-index){color:#8dc6ff}
+.project-dialog[data-case-theme=dark] :is(.project-modal-copy>p:not(.project-modal-area),.project-modal-scope ul,.case-objective-card p,.case-section-head>p,.case-media figcaption p,.case-content-footer,.project-modal-shell>footer){color:#c6d6eb}
+.project-dialog[data-case-theme=dark] :is(.project-modal-scope,.case-strategy li,.project-modal-shell>footer){border-color:#6388ba55}
+.project-dialog[data-case-theme=dark] :is(.case-objective-card,.case-strategy,.case-media){background:#0b203e;border-color:#426690}
+.project-dialog[data-case-theme=dark] .case-media-visual{background:#0d2445}
+.project-dialog[data-case-theme=dark] .case-media-visual>img{background:#0d2445}
+.project-dialog[data-case-theme=dark] .case-media-placeholder{color:#a7c6eb;background:linear-gradient(135deg,#17365a80,#0b203e70),linear-gradient(#8db4dd1c 1px,transparent 1px),linear-gradient(90deg,#8db4dd1c 1px,transparent 1px);background-size:auto,24px 24px,24px 24px}
+.project-dialog[data-case-theme=dark] .project-case-index strong{color:#41658e}
+.project-dialog[data-case-theme=dark] .case-navigation button{background:#152e50;color:#fff}
+.project-dialog[data-case-theme=dark] .case-navigation button[aria-pressed=true],.project-dialog[data-case-theme=dark] #project-modal-link{background:#206bce;color:#fff}
+.project-dialog[data-case-theme=dark] .case-navigation button:hover{background:#255b98;color:#fff}
+@media(max-width:600px){.project-header-actions{gap:5px}.project-modal-shell>header .case-theme-toggle,.project-modal-shell>header .project-close{font-size:10px;padding:10px 12px;min-height:44px;gap:5px}.case-theme-icon{font-size:15px}.project-modal-shell>header{gap:6px}.project-modal-shell>header>span{font-size:8px;max-width:65px}.case-web .case-detail-content{min-height:0}.case-navigation button{grid-template-columns:minmax(0,1fr) 18px;padding:11px 14px;gap:4px}.project-card .project-open-label{font-size:9px;padding:9px 10px;max-width:95px}.contact-card .contact-button{padding:12px 15px}}
+@media(prefers-reduced-motion:reduce){.case-navigation button,.case-theme-toggle{transition:none}}
+/* Mantém o botão de expansão sobre a capa, não no fluxo do card. */
+#main .project-card .project-plus{position:absolute;right:18px;bottom:18px}
+@media(max-width:600px){#main .project-card .project-plus{right:13px;bottom:14px}}
+.project-modal-shell>header .project-close{background:#17395f;color:#f4f8ff}
+.project-modal-shell>header .project-close:hover{background:#2768b3}
+.project-dialog[data-case-theme=dark] .project-modal-shell>header .hud-barcode,.project-dialog[data-case-theme=dark] .hud-barcode{color:#89bfff}

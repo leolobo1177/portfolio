@@ -1,0 +1,45 @@
+html:has(.profile-sheet[open]),body:has(.profile-sheet[open]){overflow:hidden!important}
+#main #sobre .profile-sheet{position:fixed;inset:0;margin:auto;width:min(94vw,580px);max-width:none;height:fit-content;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border:0;background:#f6f7fb;color:var(--ink);padding:0 18px 24px;box-shadow:0 12px 65px #020d3066}
+.profile-sheet::backdrop{background:#020e28b8;backdrop-filter:blur(6px)}
+#sobre .profile-sheet header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;margin:0 -18px 13px;padding:7px 12px 7px 18px;background:linear-gradient(110deg,#07162c 72%,var(--volt) 72%);color:white}
+#sobre .profile-sheet header h3{font:400 clamp(18px,5vw,25px) Audiowide,sans-serif;text-transform:uppercase}
+#sobre .profile-sheet header button{background:none;color:white;font:32px/1 Arial;border:none;width:44px;height:44px}
+#main #sobre .profile-sheet .profile-topics{justify-content:start;gap:4px}
+#main #sobre .profile-sheet .profile-topic{font-size:11px;padding:7px}
+#main #sobre .profile-sheet .profile-content{margin-top:18px;background:none}
+#main #sobre .profile-sheet .profile-summary h3{font-size:clamp(22px,6vw,32px);line-height:1.14}
+#main #sobre .profile-sheet .profile-details ul{grid-template-columns:1fr}
+#main #habilidades{--flash:#62f6ff;--paint:#144cf4}
+#main #habilidades[data-specialty="1"]{--flash:#b6ff79;--paint:#005dc9}
+#main #habilidades[data-specialty="2"]{--flash:#ffc1ff;--paint:#692af4}
+#main #habilidades[data-specialty="3"]{--flash:#ffe47f;--paint:#2149d4}
+#main #habilidades :is(.skills-kicker,.skills-label,.skills-sign,#skills-showcase-caption){display:none}
+#main #habilidades .skills-tabs{gap:8px;overflow:visible}
+#main #habilidades .skills-tab{font:italic 900 clamp(12px,1.05vw,18px)/1.1 Arial,sans-serif;text-transform:uppercase;background:#193968;color:white;border:0;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);transition:transform .18s}
+#main #habilidades .skills-tab:is([aria-selected=true],:hover){color:#061331;background:var(--flash);transform:rotate(-3deg) scale(1.05)}
+#main #habilidades .skills-tab:focus-visible{box-shadow:inset 0 0 0 3px white}
+#main #habilidades .skills-showcase{border:0;clip-path:polygon(0 6%,100% 0,100% 95%,0 100%)}
+#main #habilidades .skills-showcase:before,#main #habilidades .skills-showcase:after{display:none}
+#main #habilidades .skills-showcase-inner{background:radial-gradient(#030d4866 1.3px,transparent 1.6px) 0 0/6px 6px,linear-gradient(139deg,#061533 16%,var(--paint) 16% 77%,#061533 77%)}
+#main #habilidades .skills-scanlines{background:var(--flash);clip-path:polygon(0 54%,100% 9%,74% 35%,100% 28%,0 80%,26% 56%);z-index:-1}
+#main #habilidades .skills-word{opacity:.85;color:white;transform:rotate(-10deg) skew(-10deg);mix-blend-mode:overlay}
+#main #habilidades .skills-character{filter:drop-shadow(-4px 0 white) drop-shadow(9px 4px #05122e)}
+#main #habilidades .skills-level-bar{border:0;height:10px;transform:skew(-18deg);clip-path:none;background:#26456c;mask:repeating-linear-gradient(90deg,black 0 calc(10% - 2px), transparent calc(10% - 2px) 10%)}
+#main #habilidades .skills-level-bar i{background:var(--flash);transform-origin:left}
+#main #habilidades .skills-level-head span{color:var(--flash)}
+#main #habilidades .skills-info-label{display:inline-block;background:var(--flash);color:#07162c;transform:rotate(-3deg);padding:6px 12px;font:bold 12px monospace}
+#main #habilidades .skills-summary h3{font-weight:800;font-style:italic}
+@media(max-width:680px){
+ #main #habilidades .skills-tabs{gap:4px}
+ #main #habilidades .skills-tab{font-size:clamp(10px,3vw,13px)}
+ #main #habilidades .skills-sidebar{padding:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .profile-sheet[open]{animation:open-profile .25s ease-out}
+ #main #habilidades .skills-level-bar i{animation:skill-fill .52s ease-out}
+}
+@keyframes open-profile{from{opacity:0;transform:translateY(22px)}}
+@keyframes skill-fill{from{transform:scaleX(0)}}
+#main #sobre[data-chapter=experience] .profile-sheet .profile-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#main #sobre .profile-sheet header h3{margin:0}
+#main #sobre .profile-sheet .profile-topic{scroll-margin-top:70px}

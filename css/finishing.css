@@ -1,0 +1,91 @@
+/* V31: carregado por último para impedir que interface.css sobrescreva o tema. */
+#main #habilidades.skills-section{background:#09275a;background-image:linear-gradient(#8cc4ff14 1px,transparent 1px),linear-gradient(90deg,#8cc4ff14 1px,transparent 1px),radial-gradient(ellipse at 50% 40%,#205cab 0%,#103b7a 47%,#081e43 100%);background-size:80px 80px,80px 80px,auto;color:#f3f8ff;border-top:0}
+#habilidades .skills-head{border-color:#83baff}
+#habilidades .skills-head::after{background:repeating-linear-gradient(120deg,#83baff 0 5px,transparent 5px 9px)}
+#habilidades .skills-orbit{border-color:#85bbff70;background:repeating-linear-gradient(90deg,transparent 0 30px,#9bd8ff20 30px 31px)}
+#habilidades .skills-controls>button{background:#0a214d;color:#e8f2ff;border-color:#83baff}
+#habilidades .skills-controls>button:hover{background:#8ed4ff;color:#081e43}
+#habilidades #skill-dots button{background:transparent;border:0}
+/* Um único fundo físico atravessa as duas seções; não reinicia no contato. */
+.portfolio-finale{position:relative;z-index:4;isolation:isolate;background:linear-gradient(180deg,#d8dde5 0%,#d4dae4 29%,#a6b7cf 51%,#3e608e 73%,#153762 88%,#071b36 100%)}
+#main #projetos.projects-section{position:relative;top:auto;background:transparent;border:0;padding-bottom:65px;min-height:0;isolation:auto}
+#projetos.projects-section::before{display:none}
+#projetos .projects-footer{border-color:transparent}
+#main #contato.contact-section{background:transparent;border:0;position:relative;top:auto;min-height:0;padding:40px max(18px,2.4vw) 142px;overflow:hidden;isolation:isolate}
+.contact-wrap{max-width:1760px;width:100%;margin:auto}
+.contact-marquee{inset:0;opacity:.14;gap:24px;align-content:center;overflow:hidden}
+.contact-marquee-track{display:flex;gap:0;width:max-content;min-width:0;font-size:clamp(65px,12vw,175px);animation:contactLoop 25s linear infinite}
+.contact-marquee-track>div{flex:none;white-space:nowrap}
+.contact-marquee-track.reverse{animation-direction:reverse;animation-duration:32s}
+@keyframes contactLoop{to{transform:translateX(-50%)}}
+.contact-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:end;column-gap:clamp(10px,2vw,40px);row-gap:0;min-height:clamp(620px,53vw,850px);position:relative;isolation:isolate;overflow:hidden;margin:0;padding:clamp(52px,5vw,86px) clamp(30px,5vw,86px) 0;background:none;border:0;border-radius:0;box-shadow:none}
+.contact-card::before{display:none}
+.contact-card-shape{position:absolute;inset:0;width:100%;height:100%;z-index:-2;filter:drop-shadow(0 12px 24px #07162d35)}
+.contact-contours{position:absolute;inset:7% 0 0;width:100%;height:93%;z-index:-1;opacity:.14;pointer-events:none;clip-path:inset(0 round 30px)}
+.contact-heading{grid-column:1/-1;grid-row:1;z-index:1;text-align:center;align-self:start;position:relative;display:flex;flex-direction:column;align-items:center}
+.contact-sign{width:clamp(70px,8vw,126px);height:clamp(48px,5vw,83px);object-fit:contain;display:block;margin:-25px auto 7px}
+.contact-kicker{font:700 10px/1.4 monospace;letter-spacing:.15em;color:#a8c8ec;margin:0 0 12px}
+.contact-heading h2{font:900 clamp(52px,6.4vw,112px)/.89 Arial,Helvetica,sans-serif;letter-spacing:-.075em;text-transform:uppercase;margin:0;color:#f0f5fc}
+.contact-heading h2 span{color:inherit;display:block;white-space:nowrap}
+.contact-heading h2 em{color:#78c7ff;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;letter-spacing:-.085em}
+.contact-heading .contact-copy{font-size:clamp(12px,1.15vw,17px);line-height:1.4;color:#c2d4eb;margin:17px 0 0;max-width:90%}
+.contact-card .contact-helmet{grid-column:2;grid-row:2;position:relative;z-index:2;align-self:end;justify-self:center;width:min(100%,clamp(360px,41vw,660px));max-width:none;height:auto;max-height:clamp(380px,35vw,570px);object-fit:contain;object-position:bottom;margin:-10px 0 0;display:block;filter:drop-shadow(0 10px 24px #020b1d88)}
+.contact-card .contact-side{grid-row:2;align-self:center;z-index:3;gap:12px;padding:0 0 45px;display:flex;text-align:left;align-items:flex-start;min-width:0}
+.contact-card .contact-side-left{grid-column:1}
+.contact-card .contact-side-right{grid-column:3;text-align:right;align-items:flex-end}
+.contact-side .contact-side-label{font:700 clamp(10px,1vw,13px)/1.3 Arial,sans-serif;color:#a8bfdc}
+.contact-card .contact-side ul{display:grid;grid-template-columns:1fr;gap:5px;font:900 clamp(19px,2.3vw,39px)/1.02 'Arial Narrow',Arial,sans-serif;letter-spacing:-.06em}
+.contact-side a{display:inline-block;color:#f0f5fc;transition:color .2s,transform .2s}
+.contact-side a:hover,.contact-side a:focus-visible{color:#8ad6ff;transform:translateY(-2px)}
+.contact-card .contact-button{margin-top:18px;white-space:normal;gap:12px;padding:14px 18px;font-size:12px;background:#86caff;color:#071d3a;border:0;max-width:100%;cursor:default}
+.contact-card .contact-button:hover{background:#86caff}
+.contact-footer{display:flex;justify-content:space-between;align-items:center;color:#d7e7ff;font:10px/1.5 monospace;letter-spacing:.08em;padding:20px 4px 0}
+.contact-footer a:hover{color:#8bdcff}
+@media(min-width:1450px){.contact-card{min-height:790px}.contact-card .contact-helmet{max-height:550px}}
+@media(max-width:900px){#main #contato.contact-section{padding-top:24px}.contact-card{padding:55px 26px 0;min-height:590px;grid-template-columns:1fr 1.65fr 1fr;column-gap:10px}.contact-heading h2{font-size:clamp(38px,7.8vw,70px)}.contact-card .contact-helmet{width:135%;max-height:410px}.contact-card .contact-side ul{font-size:clamp(15px,2.6vw,26px)}.contact-card .contact-button{font-size:10px;padding:12px 10px}.contact-heading .contact-copy{max-width:100%}}
+@media(max-width:600px){#main #projetos.projects-section{padding-bottom:40px}#main #contato.contact-section{padding:10px 12px 130px}.contact-card{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;min-height:0;padding:40px 18px 0;gap:20px 12px}.contact-card-shape{display:none}.contact-card{background:#091d3b;border-radius:24px}.contact-card::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 15%,#22477555,transparent 65%);pointer-events:none}.contact-sign{margin:-18px auto 4px;width:68px;height:48px}.contact-kicker{font-size:8px;letter-spacing:.06em}.contact-heading h2{font-size:clamp(30px,8.1vw,49px)}.contact-heading .contact-copy{font-size:12px;margin-top:12px}.contact-card .contact-side{grid-row:2;align-self:start;padding:0;gap:9px}.contact-card .contact-side-left{grid-column:1}.contact-card .contact-side-right{grid-column:2}.contact-card .contact-side ul{font-size:clamp(16px,4.2vw,23px);gap:5px}.contact-card .contact-button{margin-top:4px;min-height:40px;font-size:9px;padding:9px 10px}.contact-card .contact-helmet{grid-column:1/-1;grid-row:3;max-height:350px;width:min(100%,360px);margin:-12px 0 0}.contact-footer{font-size:9px;gap:12px}}
+@media(prefers-reduced-motion:reduce){.contact-marquee-track{animation:none!important}}
+
+
+/* V32 — logo único: a marca fixa do dock voa para este encaixe. */
+#main #contato.contact-section{padding-bottom:52px}
+.contact-card{grid-template-rows:auto minmax(0,1fr) auto;min-height:0;padding-bottom:0;row-gap:0}
+.contact-brand-slot{grid-column:2;grid-row:2;width:min(100%,clamp(290px,36vw,530px));aspect-ratio:1415.82/1061.36;justify-self:center;align-self:center;position:relative;margin:12px 0 18px;z-index:2}
+.contact-brand-slot img{width:100%;height:100%;object-fit:contain;display:block}
+/* Fallback estático sem JavaScript; durante a transferência apenas o logo real aparece. */
+.contact-brand-managed .contact-brand-slot img{visibility:hidden}
+.contact-card .contact-side{padding-bottom:0}
+.contact-card .contact-marquee{position:relative;grid-column:1/-1;grid-row:3;inset:auto;align-self:end;width:calc(100% + 2 * clamp(30px,5vw,86px));margin-left:calc(-1 * clamp(30px,5vw,86px));padding:18px 0 23px;display:block;overflow:hidden;opacity:1;z-index:1;pointer-events:none;background:#08183170;border-top:1px solid #8dbdff24;mask-image:none;border-radius:0 0 26px 26px}
+.contact-card .contact-marquee-track{color:#8caed7;font:900 clamp(22px,4vw,60px)/1 Arial,sans-serif;letter-spacing:-.045em;opacity:.55;animation:contactLoop 25s linear infinite;gap:0;width:max-content}
+.contact-card .contact-marquee-track>div{flex:none}
+.contact-brand-managed #brand{will-change:auto}
+#dock.contact-dock-hidden{pointer-events:none}
+#dock.contact-dock-hidden .dock-runner,#dock.contact-dock-hidden .dock-runner-core{animation-play-state:paused}
+@media(max-width:900px){.contact-card .contact-brand-slot{width:min(100%,360px);margin:14px 0}.contact-card .contact-marquee{width:calc(100% + 52px);margin-left:-26px}}
+@media(max-width:600px){#main #contato.contact-section{padding-bottom:40px}.contact-card{grid-template-rows:auto auto auto auto;row-gap:18px}.contact-card .contact-brand-slot{grid-column:1/-1;grid-row:3;width:min(94%,290px);margin:0 auto 4px}.contact-card .contact-marquee{grid-row:4;width:calc(100% + 36px);margin-left:-18px;padding:15px 0 20px}.contact-card .contact-marquee-track{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.contact-card .contact-marquee-track{animation:none!important}#brand{will-change:auto!important}}
+
+
+/* V36 — refinamentos globais de composição e fundo final */
+.portfolio-finale{background:radial-gradient(120% 90% at 50% 100%,#08224b 0%,#08224b 34%,#123463 58%,#5278a6 78%,#c4d3e4 100%),linear-gradient(180deg,#c7d4e4 0%,#b8c9dd 18%,#5c7faa 46%,#123463 70%,#08224b 100%);}
+#main #projetos.projects-section{padding-bottom:42px}
+#main #contato.contact-section{padding:30px max(26px,3.8vw) 62px;overflow:visible}
+.contact-wrap{max-width:1900px}
+.contact-card{min-height:clamp(640px,55vw,860px);padding:clamp(44px,4vw,72px) clamp(36px,5.5vw,96px) 0}
+.contact-card-shape path{fill:#08224b}
+.contact-heading h2{white-space:nowrap;font-size:clamp(48px,5.8vw,104px)}
+.contact-heading .contact-copy{display:none}
+.contact-card .contact-side{align-self:end;padding-bottom:54px}
+.contact-card .contact-side ul{font-size:clamp(18px,2.1vw,36px)}
+.contact-card .contact-button{margin-top:20px;background:#9ad4ff;color:#08224b}
+.contact-card .contact-marquee{background:#08224bcc;border-top-color:#97c4ff28;width:calc(100% + 2 * clamp(36px,5.5vw,96px));margin-left:calc(-1 * clamp(36px,5.5vw,96px));padding:16px 0 18px}
+.contact-card .contact-marquee-track{color:#7fa6d6;opacity:.62}
+.contact-footer{padding-top:14px;color:#dbe9ff}
+@media(max-width:1200px){.contact-heading h2{font-size:clamp(40px,6vw,86px)}}
+@media(max-width:900px){.portfolio-finale{background:radial-gradient(140% 95% at 50% 100%,#08224b 0%,#10305b 52%,#6f8fb6 80%,#c6d5e5 100%)}.contact-card{grid-template-columns:1fr 1.45fr 1fr}.contact-heading h2{white-space:normal;max-width:10.8ch}.contact-card .contact-side{padding-bottom:26px}.contact-card .contact-marquee{width:calc(100% + 52px);margin-left:-26px}}
+@media(max-width:600px){#main #contato.contact-section{padding:10px 10px 36px}.contact-card{padding:34px 16px 0}.contact-heading h2{font-size:clamp(28px,8vw,42px)}.contact-card .contact-marquee{width:calc(100% + 32px);margin-left:-16px}}
+
+/* V36.1 — títulos principais em uma linha nas seções. */
+.skills-head h2,.projects-heading h2,#sobre h2{white-space:nowrap}
+.projects-heading{align-items:end}.projects-heading>p{display:none}
+@media(max-width:900px){.skills-head h2,.projects-heading h2,#sobre h2{white-space:normal}}

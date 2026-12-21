@@ -1,0 +1,65 @@
+/* V34 — ficha editorial em duas colunas. O scroll do dialog mantém o resumo sticky.
+   Não altera o layout dos cases de Branding/Design nem a transição da capa. */
+.case-navigation[hidden],.case-detail-content[hidden],.case-media-visual [hidden]{display:none!important}
+.project-dialog.case-web{--case-blue:#103eb5;--case-ink:#102b56;--case-muted:#405b7e;--case-line:#7894b65e;--case-pad:clamp(24px,4vw,76px);--case-sticky-top:100px;scrollbar-width:thin;scrollbar-color:#7594ba #d6dce5}
+.case-web .project-modal-layout{max-width:1780px;width:100%;margin:0 auto;padding:42px var(--case-pad) 0;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,5vw,90px);align-items:start;position:relative}
+.case-web .project-case-index{display:none}
+.case-web .project-modal-copy{grid-column:1;grid-row:1;position:sticky;top:var(--case-sticky-top);padding:8px clamp(12px,1.6vw,28px) 20px 0;min-width:0;max-height:calc(100dvh - var(--case-sticky-top) - 18px);overflow:auto;scrollbar-width:thin;scrollbar-color:#9db2cf transparent;align-self:start}
+.case-web .project-modal-area{font-size:11px;line-height:1.5;margin:0 0 15px;letter-spacing:.1em}
+.case-web .project-modal-copy h2{font-size:clamp(36px,3.65vw,65px);line-height:.98;letter-spacing:-.055em;margin:0 0 16px;color:var(--case-blue)}
+.case-web .project-modal-copy>p:not(.project-modal-area):not(.project-link-note){font-size:clamp(14px,1.05vw,17px);line-height:1.55;margin:0;color:var(--case-muted)}
+.case-web .project-modal-scope{margin:18px 0 17px;padding:15px 0;border-color:var(--case-line)}
+.case-web .project-modal-scope h3{margin:0 0 10px;font-size:11px}
+.case-web .project-modal-scope ul{gap:7px;font-size:clamp(13px,.95vw,15px);line-height:1.4}
+.case-navigation{margin:0 0 20px;display:grid;gap:6px}
+.case-navigation-label,.case-small-label,.case-section-number{font:700 11px/1.5 monospace;letter-spacing:.12em;color:#3e628f;margin:0 0 5px}
+.case-navigation button{width:100%;min-height:48px;display:grid;grid-template-columns:28px 1fr 28px;align-items:center;gap:8px;background:#edf2f7a8;color:var(--case-ink);border:1px solid #8ca4c2;padding:11px 13px;text-align:left;font:700 15px/1.3 Arial,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s;position:relative}
+.case-navigation button[aria-current=true]{color:#f4f8ff;background:#123f9b;border-color:#123f9b;box-shadow:inset 4px 0 #75c5ff}
+.case-navigation button:hover:not([aria-current=true]){border-color:#184eac;background:#f7fbff}
+.case-nav-number{font:11px monospace;opacity:.72}.case-nav-arrow{text-align:right;font-size:20px;line-height:1}
+.case-navigation button:focus-visible,.case-back-summary:focus-visible{outline:3px solid #2879d5;outline-offset:3px}
+.case-web #project-modal-link{min-height:44px;align-items:center;padding:12px 17px;line-height:1.4;font-size:12px}
+.case-web .project-link-note{font-size:10px;line-height:1.5;margin:9px 0 0}
+.case-detail-content{grid-column:2;grid-row:1;min-width:0;border-left:1px solid var(--case-line);padding-left:clamp(20px,3vw,52px);color:var(--case-ink)}
+.case-content-section{padding:8px 0 48px;scroll-margin-top:var(--case-sticky-top)}
+.case-section-head{margin:0 0 24px;border-top:1px solid var(--case-line);padding-top:15px;position:relative}
+.case-section-head::before{content:'';width:58px;height:3px;background:#1b62ca;position:absolute;top:-2px;left:0}
+.case-section-number{display:block;margin-bottom:12px}
+.case-section-head h3{margin:0;font:900 clamp(30px,3.1vw,54px)/1.03 Arial,sans-serif;letter-spacing:-.055em;color:var(--case-ink)}
+.case-section-head h3 span{color:#1766cf}.case-section-head>p{font-size:15px;line-height:1.5;color:var(--case-muted);margin:12px 0 0;max-width:65ch}
+.case-objective-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-objective-card{padding:clamp(18px,2vw,30px);min-width:0;background:#eef2f7b0;border:1px solid var(--case-line);position:relative;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,0 100%)}
+.case-objective-card::before{content:'';width:36px;height:3px;background:#478edb;position:absolute;top:0;left:0}
+.case-objective-card h4{font-size:clamp(19px,1.65vw,28px);line-height:1.12;letter-spacing:-.035em;margin:15px 0 12px;color:var(--case-blue)}
+.case-objective-card p{font-size:15px;line-height:1.65;margin:0;color:var(--case-muted)}
+.case-strategy{margin-top:14px;padding:20px;border:1px solid var(--case-line);background:#dce5f18c}
+.case-strategy ul{padding:0;margin:10px 0 0;list-style:none;display:grid;gap:0}
+.case-strategy li{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:11px 0;font-size:14px;line-height:1.45;border-bottom:1px solid #9eb0c74f}
+.case-strategy li:last-child{border-bottom:0;padding-bottom:0}.case-strategy li>span:first-child{font:700 11px/1.8 monospace;color:#2364b9}
+.case-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.case-media{margin:0;min-width:0;padding:7px;border:1px solid #91a7c2;background:#edf2f6bb;position:relative}
+.case-media-wide{grid-column:1/-1}.case-media-visual{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:16/10;background:#d1dbe9;clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px))}
+.case-media-visual[data-aspect=square]{aspect-ratio:1}.case-media-visual[data-aspect=portrait]{aspect-ratio:4/5}.case-media-visual>img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#c5cfdd}
+.case-media-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;width:100%;height:100%;color:#52749e;background:linear-gradient(135deg,#e3e9f180,#b7c9df70),linear-gradient(#728caa1c 1px,transparent 1px),linear-gradient(90deg,#728caa1c 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;text-align:center}
+.case-media-placeholder span{font:700 10px/1.5 monospace;letter-spacing:.09em}
+.case-media figcaption{display:flex;gap:12px;padding:14px 8px 9px;align-items:flex-start}.case-media-index{color:#3265a4;font:700 11px/1.6 monospace}.case-media figcaption strong{font-size:15px;color:var(--case-ink)}.case-media figcaption p{font-size:12px;line-height:1.5;color:var(--case-muted);margin:5px 0 0}
+.case-content-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--case-line);padding:18px 0 32px;font:10px/1.5 monospace;color:#4b6385}.case-content-footer .hud-barcode{width:100px;height:12px;margin:0}.case-back-summary{display:none;background:transparent;border:1px solid #8fa6c4;color:var(--case-ink);font:700 12px Arial;padding:10px;cursor:pointer}
+.case-web .project-modal-shell>footer{display:none}
+@media(min-width:901px) and (max-height:780px){.project-dialog.case-web{--case-sticky-top:83px}.case-web .project-modal-copy{padding-top:0}.case-web .project-modal-copy h2{font-size:clamp(32px,3.25vw,50px)}.case-web .project-modal-area{margin-bottom:9px}.case-web .project-modal-scope{padding:10px 0;margin:12px 0}.case-navigation{margin-bottom:12px}.case-navigation button{min-height:42px;padding:8px 12px}}
+@media(max-width:1100px){.case-objective-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.project-dialog.case-web{--case-sticky-top:86px;--case-pad:clamp(18px,5vw,42px)}.case-web .project-modal-layout{grid-template-columns:1fr;gap:38px;padding-top:36px}.case-web .project-modal-copy{position:static;max-height:none;overflow:visible;grid-row:1;grid-column:1;padding:0}.case-web .project-modal-copy h2{font-size:clamp(38px,7vw,58px)}.case-detail-content{grid-row:2;grid-column:1;border-left:0;padding-left:0}.case-objective-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-navigation{grid-template-columns:1fr 1fr}.case-navigation-label{grid-column:1/-1}.case-back-summary{display:inline-block}.case-content-footer .hud-barcode{display:none}}
+@media(max-width:520px){.case-objective-grid,.case-gallery{grid-template-columns:1fr}.case-content-section{padding-bottom:36px}.case-media-visual[data-aspect=portrait]{aspect-ratio:4/5}.case-navigation button{grid-template-columns:20px 1fr 18px;gap:5px;font-size:14px;padding:10px}.case-content-footer{flex-wrap:wrap}.case-section-head>p,.case-objective-card p{font-size:14px}}
+
+.case-media-visual>img.case-media-pending{opacity:0}
+@media(min-width:901px) and (max-height:780px){.case-web .project-modal-copy{padding-bottom:8px}.case-web .project-modal-copy h2{margin-bottom:12px}.case-web .project-modal-scope ul{gap:5px}.case-web .project-link-note{margin-top:6px}}
+
+
+/* V36 — casos com navegação por painéis e estética escura refinada. */
+.case-web .project-modal-copy{padding-right:10px}
+.case-web .project-modal-copy>p:not(.project-modal-area):not(.project-link-note){display:none}
+.case-web .project-modal-copy h2{white-space:nowrap}
+.case-navigation-label{margin-bottom:7px}
+.case-navigation{margin-bottom:18px}
+.project-dialog.case-web .case-navigation button{grid-template-columns:minmax(0,1fr) 22px;gap:12px}
+.project-dialog.case-web .case-navigation button span:first-child{white-space:nowrap}
+@media(max-width:1180px){.case-web .project-modal-copy h2{white-space:normal}}

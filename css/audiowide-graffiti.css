@@ -1,0 +1,37 @@
+/* V68 / Audiowide + authentic graffiti artwork. No new render loops. */
+:root{--title-tech:'Audiowide','Trebuchet MS',Arial,sans-serif}
+#main h2,#main h3,.project-dialog h2,.project-dialog h3{font-family:var(--title-tech);font-weight:400;letter-spacing:-.025em}
+/* Explicit selectors override older section-specific font shorthands. */
+#sobre .about-head h2,#habilidades .skills-head h2,#projetos .projects-heading h2,#contato .contact-heading h2,#sobre .profile-summary h3,#habilidades .skills-role-box h3,#habilidades .skills-summary h3,#projetos .hud-card__title,.project-dialog.case-editorial .project-modal-copy h2,.project-dialog .project-modal-scope h3,.project-dialog .case-editorial-text h3{font-family:var(--title-tech);font-weight:400;letter-spacing:-.025em}
+#contato .contact-heading h2 em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit}
+#sobre .about-head h2{font-size:clamp(25px,5vw,76px)}
+#habilidades .skills-head h2{font-size:clamp(21px,4.4vw,64px)}
+#projetos .projects-heading h2{font-size:clamp(19px,4.25vw,70px)}
+#contato .contact-heading h2{font-size:clamp(19px,4.1vw,76px)}
+#projetos .hud-card__title{font-size:2.05cqw}
+#projetos .hud-card[data-project=trilhos] .hud-card__title,#projetos .hud-card[data-project=podcast] .hud-card__title{font-size:1.76cqw}
+.statement-composition{position:relative;width:max-content;max-width:100%;margin:auto;isolation:isolate;}
+#main .statement-quote{width:auto;max-width:100%;margin:0 auto;font-family:var(--title-tech);font-weight:400;font-size:clamp(27px,6.1vw,94px);line-height:1.03;letter-spacing:-.035em;text-align:center;color:var(--statement-ink);text-transform:uppercase;text-wrap:initial;}
+#main .statement-break--projetos .statement-quote{font-size:clamp(25px,5.45vw,83px)}
+#main .statement-line{display:block;white-space:nowrap;margin:0;}
+.statement-graffiti{position:absolute;display:block;overflow:visible;height:auto;z-index:3;pointer-events:none;left:50%;transform:translate(-50%,-50%);width:37%;}
+.statement-graffiti--criativa{top:40%;width:35%;}
+.statement-graffiti--design{top:76%;width:41%;}
+.statement-brush{stroke-dasharray:1;stroke-dashoffset:0;}
+@media(prefers-reduced-motion:no-preference){
+  .statement-scroll-enabled:not(.statement-play) .statement-line{opacity:0;}
+  .statement-scroll-enabled:not(.statement-play) .statement-graffiti{visibility:hidden;}
+  #main .statement-break.statement-play .statement-line{animation-delay:calc(var(--i)*115ms);}
+  .statement-break.statement-play .statement-brush{animation:statement-brush-write 1.35s .85s cubic-bezier(.32,.15,.48,1) both;}
+  .statement-break.statement-play .statement-graffiti--design .statement-brush{animation-delay:1.55s;animation-duration:1.15s;}
+  @keyframes statement-brush-write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@media(max-width:700px){
+  #main .statement-quote{font-size:clamp(20px,7.5vw,48px);letter-spacing:-.04em;line-height:1.07;}
+  #main .statement-break--projetos .statement-quote{font-size:clamp(18px,6.2vw,40px);}
+  .statement-graffiti--criativa{width:39%}.statement-graffiti--design{width:44%}
+  #main #sobre .about-head h2,#main #habilidades .skills-head h2{font-size:clamp(20px,6.4vw,42px)}
+  #main #projetos .projects-heading h2{font-size:clamp(16px,4.7vw,32px)}
+  #main #contato .contact-heading h2{font-size:clamp(17px,5.7vw,36px);white-space:normal;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.statement-graffiti{visibility:visible!important}.statement-brush{stroke-dashoffset:0!important;animation:none!important}}

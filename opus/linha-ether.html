@@ -1,0 +1,1012 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Opus LED · Ether</title><style>@font-face{font-family:Poppins;font-weight:300;src:url(assets/font1.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:400;src:url(assets/font2.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:500;src:url(assets/font3.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:600;src:url(assets/font4.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:700;src:url(assets/font5.ttf);font-display:swap}
+*,:before,:after{box-sizing:border-box}body{margin:0;font:16px/1.5 Poppins,sans-serif}html{overflow-x:clip}img{max-width:100%;height:auto}h1,h2,h3,p,figure{margin:0}button{font:inherit;cursor:pointer}a{text-decoration:none;color:inherit}
+@media(max-width:767px){.elementor-hidden-mobile{display:none!important}}@media(min-width:768px) and (max-width:1024px){.elementor-hidden-tablet{display:none!important}}@media(min-width:1025px){.elementor-hidden-desktop{display:none!important}}
+</style><script src="assets/1.js"></script><script src="assets/13.js"></script><body><div class="elementor-element elementor-element-1e78433 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="1e78433" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- Elementor | LP Ether | 01-Ether-Banner.txt -->
+<style>
+
+</style>
+<style>
+#opus-ether-banner { box-sizing:border-box; position:relative; isolation:isolate; width:var(--ether-width,100%) !important; max-width:none !important; margin:0 !important; margin-inline:calc(50% - var(--ether-width,100%)/2) !important; padding:0; background:#fff; color:#302927; font-family:Poppins,Arial,sans-serif; }
+#opus-ether-banner *, #opus-ether-banner *::before, #opus-ether-banner *::after { box-sizing:border-box; }
+:where(.e-con,.e-con-inner,.elementor-section,.elementor-container,.elementor-row,.elementor-column,.elementor-column-wrap,.elementor-widget-wrap,.elementor-widget-html,.elementor-widget-container,.qodef-container,.qodef-container-inner,.qodef-section-inner,.qodef-full-width-inner):has(#opus-ether-banner) { overflow:visible !important; }
+#opus-ether-banner :is(h1,h2,p) { font-family:Poppins,Arial,sans-serif; text-transform:none; margin:0; letter-spacing:normal; }
+</style>
+<style>
+#opus-ether-banner { min-height:100vh; min-height:100svh; display:grid; place-items:stretch; overflow:hidden; background:#56647b; }
+#opus-ether-banner picture { display:block; grid-area:1/1; min-width:0; }
+#opus-ether-banner img { display:block; width:100% !important; height:100% !important; min-height:100vh; min-height:100svh; object-fit:cover; object-position:center; max-width:none; }
+#opus-ether-banner .oe-hero-copy { grid-area:1/1; align-self:start; z-index:1; text-align:center; color:#fff; padding:clamp(32px,5.5vw,100px) 18px 0; pointer-events:none; }
+#opus-ether-banner p { color:inherit; font-size:11px; font-weight:500; letter-spacing:.34em; margin-bottom:8px; }
+#opus-ether-banner h1 { color:inherit; font-size:clamp(42px,6.2vw,100px); font-weight:300; line-height:1.08; text-shadow:0 2px 18px #0002; }
+@media(max-width:767px) { #opus-ether-banner .oe-hero-copy { padding-top:clamp(42px,9vh,85px); } #opus-ether-banner h1 { font-size:clamp(40px,10vw,58px); } }
+</style>
+<section aria-label="Linha Ether" id="opus-ether-banner">
+<picture><source media="(max-width: 767px)" srcset="assets/47.png"/><img alt="Três espetos Ether entre flores ao entardecer" decoding="async" fetchpriority="high" loading="eager" src="assets/48.png"/></picture>
+<div class="oe-hero-copy" data-ether-group=""><p data-ether-reveal="">LINHA</p><h1 data-ether-reveal="">Espeto Ether</h1></div>
+</section>
+<script>
+(() => {
+  function init() {
+    const el = document.getElementById('opus-ether-banner');
+    if (!el || el.dataset.etherReady) return;
+    el.dataset.etherReady = '1';
+    const fit = () => el.style.setProperty('--ether-width', document.documentElement.clientWidth + 'px');
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.documentElement);
+    else window.addEventListener('resize', fit, {passive:true});
+    const items = Array.from(el.querySelectorAll('[data-ether-reveal]'));
+    if (!items.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const mobile = matchMedia('(max-width:767px)');
+    // Reutiliza GSAP quando disponível; fallback nativo não exige CDN.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const targets = entry.target.matches('[data-ether-reveal]') ? [entry.target] : Array.from(entry.target.querySelectorAll('[data-ether-reveal]'));
+        const y = mobile.matches ? 20 : -22;
+        if (window.gsap && typeof window.gsap.fromTo === 'function') {
+          window.gsap.fromTo(targets, {opacity:0,y}, {opacity:1,y:0,duration:.7,stagger:.10,ease:'power3.out',clearProps:'opacity,transform'});
+        } else {
+          targets.forEach((node,i) => node.animate?.([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'translateY(0)'}],{duration:700,delay:i*100,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+        }
+      }
+    }, {threshold:0.12});
+    el.querySelectorAll('[data-ether-group]').forEach(group => observer.observe(group));
+    items.filter(item => !item.closest('[data-ether-group]')).forEach(item => observer.observe(item));
+  }
+  init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  window.elementorFrontend?.hooks?.addAction('frontend/element_ready/html.default',init);
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-7925a45 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="7925a45" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- Elementor | LP Ether | 02-Ether-Apresentacao.txt -->
+<style>
+
+</style>
+<style>
+#opus-ether-intro { box-sizing:border-box; position:relative; isolation:isolate; width:var(--ether-width,100%) !important; max-width:none !important; margin:0 !important; margin-inline:calc(50% - var(--ether-width,100%)/2) !important; padding:0; background:#fff; color:#302927; font-family:Poppins,Arial,sans-serif; }
+#opus-ether-intro *, #opus-ether-intro *::before, #opus-ether-intro *::after { box-sizing:border-box; }
+:where(.e-con,.e-con-inner,.elementor-section,.elementor-container,.elementor-row,.elementor-column,.elementor-column-wrap,.elementor-widget-wrap,.elementor-widget-html,.elementor-widget-container,.qodef-container,.qodef-container-inner,.qodef-section-inner,.qodef-full-width-inner):has(#opus-ether-intro) { overflow:visible !important; }
+#opus-ether-intro :is(h1,h2,p) { font-family:Poppins,Arial,sans-serif; text-transform:none; margin:0; letter-spacing:normal; }
+</style>
+<style>
+#opus-ether-intro .oe-intro-inner { width:min(100%,970px); margin:auto; padding:clamp(64px,8vw,126px) 24px; text-align:center; }
+#opus-ether-intro .oe-kicker { font-size:11px; font-weight:500; letter-spacing:.32em; color:#637184; margin:0 0 14px; }
+#opus-ether-intro h2 { font-size:clamp(33px,4.8vw,65px); line-height:1.12; font-weight:300; color:#302927; margin:0 0 22px; }
+#opus-ether-intro .oe-description { font-size:clamp(15px,1.35vw,19px); line-height:1.85; font-weight:400; max-width:760px; margin:auto; color:#62605e; }
+@media(max-width:767px){ #opus-ether-intro .oe-intro-inner {padding:62px 24px;} #opus-ether-intro .oe-description{font-size:16px;line-height:1.75;} }
+</style>
+<section aria-labelledby="oe-intro-title" id="opus-ether-intro">
+<div class="oe-intro-inner" data-ether-group="">
+<p class="oe-kicker" data-ether-reveal="">LINHA ETHER</p>
+<h2 data-ether-reveal="" id="oe-intro-title">Luz entre as folhagens.</h2>
+<p class="oe-description" data-ether-reveal="">Com hastes delicadas e luz suave em suas extremidades, a linha Ether se integra naturalmente à vegetação, criando pontos de luz que valorizam as formas, texturas e profundidades do jardim. Disponível em três alturas, permite composições que acompanham o paisagismo e transformam os espaços externos ao anoitecer.</p>
+</div>
+</section>
+<script>
+(() => {
+  function init() {
+    const el = document.getElementById('opus-ether-intro');
+    if (!el || el.dataset.etherReady) return;
+    el.dataset.etherReady = '1';
+    const fit = () => el.style.setProperty('--ether-width', document.documentElement.clientWidth + 'px');
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.documentElement);
+    else window.addEventListener('resize', fit, {passive:true});
+    const items = Array.from(el.querySelectorAll('[data-ether-reveal]'));
+    if (!items.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const mobile = matchMedia('(max-width:767px)');
+    // Reutiliza GSAP quando disponível; fallback nativo não exige CDN.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const targets = entry.target.matches('[data-ether-reveal]') ? [entry.target] : Array.from(entry.target.querySelectorAll('[data-ether-reveal]'));
+        const y = mobile.matches ? 20 : -22;
+        if (window.gsap && typeof window.gsap.fromTo === 'function') {
+          window.gsap.fromTo(targets, {opacity:0,y}, {opacity:1,y:0,duration:.7,stagger:.10,ease:'power3.out',clearProps:'opacity,transform'});
+        } else {
+          targets.forEach((node,i) => node.animate?.([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'translateY(0)'}],{duration:700,delay:i*100,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+        }
+      }
+    }, {threshold:0.12});
+    el.querySelectorAll('[data-ether-group]').forEach(group => observer.observe(group));
+    items.filter(item => !item.closest('[data-ether-group]')).forEach(item => observer.observe(item));
+  }
+  init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  window.elementorFrontend?.hooks?.addAction('frontend/element_ready/html.default',init);
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-77f1e43 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="77f1e43" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- Elementor | LP Ether | 03-Ether-Instalacao.txt -->
+<style>
+
+</style>
+<style>
+#opus-ether-install { box-sizing:border-box; position:relative; isolation:isolate; width:var(--ether-width,100%) !important; max-width:none !important; margin:0 !important; margin-inline:calc(50% - var(--ether-width,100%)/2) !important; padding:0; background:#fff; color:#302927; font-family:Poppins,Arial,sans-serif; }
+#opus-ether-install *, #opus-ether-install *::before, #opus-ether-install *::after { box-sizing:border-box; }
+:where(.e-con,.e-con-inner,.elementor-section,.elementor-container,.elementor-row,.elementor-column,.elementor-column-wrap,.elementor-widget-wrap,.elementor-widget-html,.elementor-widget-container,.qodef-container,.qodef-container-inner,.qodef-section-inner,.qodef-full-width-inner):has(#opus-ether-install) { overflow:visible !important; }
+#opus-ether-install :is(h1,h2,p) { font-family:Poppins,Arial,sans-serif; text-transform:none; margin:0; letter-spacing:normal; }
+</style>
+<style>
+#opus-ether-install picture { display:block; width:100%; }
+#opus-ether-install img { display:block; width:100% !important; height:auto !important; max-width:none !important; border:0; margin:0; padding:0; }
+ #opus-ether-install img { aspect-ratio:auto 1000 / 494; }
+@media(max-width:767px){ #opus-ether-install img {aspect-ratio:auto 566 / 795;} }
+
+</style>
+<style>
+/* Desktop: reproduz a posição e proporção do protótipo. */
+#opus-ether-install .oe-install-copy {
+  position:absolute; top:16%; left:4%; width:50%; z-index:1;
+  text-align:center; color:#fff; padding:0; pointer-events:none;
+}
+#opus-ether-install .oe-install-copy p {
+  color:inherit; font-size:clamp(9px,1.05vw,20px); font-weight:400;
+  line-height:1.4; letter-spacing:.38em; margin:0 0 clamp(10px,1.4vw,25px);
+  text-transform:uppercase; text-shadow:0 1px 12px #0003;
+}
+#opus-ether-install .oe-install-copy h2 {
+  color:inherit; font-size:clamp(18px,2.95vw,58px); font-weight:300;
+  line-height:1.2; letter-spacing:.16em; white-space:nowrap;
+  text-transform:uppercase; margin:0; text-shadow:0 1px 12px #0003;
+}
+/* Mobile: texto centralizado no alto, com respiro lateral. */
+/* Mobile: texto deslocado para a esquerda. */
+@media(max-width:767px) {
+  #opus-ether-install .oe-install-copy {
+    top:7%;
+    left:8%;
+    width:90%;
+    padding:0;
+    text-align:left;
+  }
+
+  #opus-ether-install .oe-install-copy p {
+    font-size:clamp(9px,2.4vw,13px);
+    letter-spacing:.34em;
+    margin-bottom:10px;
+  }
+
+  #opus-ether-install .oe-install-copy h2 {
+    font-size:clamp(16px,5.25vw,33px);
+    letter-spacing:.10em;
+    line-height:1.3;
+    white-space:normal;
+  }
+}
+</style>
+<section aria-label="Instalação dos espetos Ether no solo" id="opus-ether-install">
+<picture><source media="(max-width: 767px)" srcset="assets/49.png"/><img alt="Corte do solo mostrando a instalação das três alturas do espeto Ether" decoding="async" loading="lazy" src="assets/50.png"/></picture>
+<div class="oe-install-copy" data-ether-group=""><p data-ether-reveal="">Ambientado</p><h2 data-ether-reveal="">Fácil de instalar</h2></div>
+</section>
+<script>
+(() => {
+  function init() {
+    const el = document.getElementById('opus-ether-install');
+    if (!el || el.dataset.etherReady) return;
+    el.dataset.etherReady = '1';
+    const fit = () => el.style.setProperty('--ether-width', document.documentElement.clientWidth + 'px');
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.documentElement);
+    else window.addEventListener('resize', fit, {passive:true});
+    const items = Array.from(el.querySelectorAll('[data-ether-reveal]'));
+    if (!items.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if (!window.gsap && !Element.prototype.animate) return;
+    items.forEach(item => { item.style.opacity = '0'; });
+    const mobile = matchMedia('(max-width:767px)');
+    // Reutiliza GSAP quando disponível; fallback nativo não exige CDN.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const targets = entry.target.matches('[data-ether-reveal]') ? [entry.target] : Array.from(entry.target.querySelectorAll('[data-ether-reveal]'));
+        const y = mobile.matches ? 20 : -22;
+        targets.forEach(node => { node.style.opacity = ''; });
+        if (window.gsap && typeof window.gsap.fromTo === 'function') {
+          window.gsap.fromTo(targets, {opacity:0,y}, {opacity:1,y:0,duration:.7,stagger:.10,ease:'power3.out',clearProps:'opacity,transform'});
+        } else {
+          targets.forEach((node,i) => node.animate?.([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'translateY(0)'}],{duration:700,delay:i*100,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+        }
+      }
+    }, {threshold:0.12});
+    el.querySelectorAll('[data-ether-group]').forEach(group => observer.observe(group));
+    items.filter(item => !item.closest('[data-ether-group]')).forEach(item => observer.observe(item));
+  }
+  init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  window.elementorFrontend?.hooks?.addAction('frontend/element_ready/html.default',init);
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-1566416 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="1566416" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<style>
+
+</style>
+<!-- Elementor · Widget HTML 4 · Galeria do Ether -->
+<section aria-label="Ether em ambientes" aria-roledescription="carrossel" class="opus-ether-galeria">
+<div class="oeg-titulo">
+<p>Ambientado</p>
+<h2>Nossa Galeria</h2>
+</div>
+<div class="oeg-palco">
+<div class="oeg-trilho">
+<!-- FOTOS DA GALERIA ETHER · Desktop e mobile -->
+<picture style="--foco:50% 50%">
+<img alt="Espetos Ether em jardim ambientado — foto 1" decoding="async" loading="lazy" src="assets/51.png"/>
+</picture>
+<picture style="--foco:50% 50%">
+<img alt="Espetos Ether em jardim ambientado — foto 2" decoding="async" loading="lazy" src="assets/52.png"/>
+</picture>
+<picture style="--foco:50% 50%">
+<img alt="Espetos Ether em jardim ambientado — foto 3" decoding="async" loading="lazy" src="assets/53.png"/>
+</picture>
+<!-- FIM DAS FOTOS -->
+</div>
+<div aria-label="Selecionar foto" class="oeg-nav" role="group"></div>
+<span aria-atomic="true" class="oeg-aviso" role="status"></span>
+</div>
+</section>
+<style>
+  .opus-ether-galeria {
+    --oeg-desktop: 26 / 17;
+    --oeg-mobile: 5 / 4; /* Para fotos verticais, use 4 / 5. */
+    --oeg-largura: var(--opus-ether-tela, 100vw);
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: var(--oeg-largura) !important;
+    max-width: none !important;
+    margin: 0 !important;
+    margin-inline: calc(50% - var(--oeg-largura) / 2) !important;
+    padding: 0;
+    color: #171615;
+    background: #fff;
+    font-family: "Poppins", Arial, sans-serif;
+  }
+  .opus-ether-galeria * { box-sizing: border-box; }
+  :where(.e-con,.e-con-inner,.elementor-section,.elementor-container,.elementor-row,
+    .elementor-column,.elementor-column-wrap,.elementor-widget-wrap,.elementor-widget-html,
+    .elementor-widget-container,.qodef-container,.qodef-container-inner,.qodef-section-inner,
+    .qodef-full-width-inner):has(.opus-ether-galeria) { overflow: visible !important; }
+  .elementor-widget-html:has(> .opus-ether-galeria),
+  .elementor-widget-html > .elementor-widget-container:has(> .opus-ether-galeria) {
+    margin-top: 0 !important;
+  }
+
+  .opus-ether-galeria .oeg-titulo {
+    text-align: center;
+    padding: clamp(32px,3.75vw,52px) 16px clamp(24px,2.9vw,42px);
+  }
+  .opus-ether-galeria .oeg-titulo p {
+    margin: 0 0 2px;
+    color: #637184;
+    font: 500 10px/1.4 "Poppins",Arial,sans-serif;
+    letter-spacing: .38em;
+    text-indent: .38em;
+    text-transform: uppercase;
+  }
+  .opus-ether-galeria .oeg-titulo h2 {
+    margin: 0;
+    color: inherit;
+    font: 300 clamp(28px,4vw,40px)/1.12 "Poppins",Arial,sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* O carrossel usa a rolagem nativa do celular, inclusive sem JavaScript. */
+  .opus-ether-galeria .oeg-palco {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--oeg-desktop);
+    max-height: 84vh;
+    max-height: 84svh;
+    overflow: hidden;
+    background: #302927;
+  }
+  .opus-ether-galeria .oeg-trilho {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    direction: ltr;
+    scrollbar-width: none;
+  }
+  .opus-ether-galeria .oeg-trilho::-webkit-scrollbar,
+  .opus-ether-galeria .oeg-nav::-webkit-scrollbar { display: none; }
+  .opus-ether-galeria .oeg-trilho picture {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .opus-ether-galeria .oeg-palco img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    object-fit: cover;
+    object-position: var(--foco,50% 50%);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .opus-ether-galeria .oeg-aviso {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  /* Miniaturas no desktop e indicadores no celular. */
+  .opus-ether-galeria .oeg-nav {
+    position: absolute;
+    z-index: 2;
+    right: 4%;
+    bottom: 4%;
+    display: flex;
+    gap: clamp(8px,1vw,16px);
+    width: max-content;
+    max-width: 92%;
+    padding: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    direction: ltr;
+  }
+  .opus-ether-galeria .oeg-nav:empty { display: none; }
+  .opus-ether-galeria .oeg-nav button {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex: none;
+    width: clamp(66px,7vw,108px);
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 10 / 7;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .opus-ether-galeria .oeg-nav button:focus-visible {
+    outline: 2px solid white !important;
+    outline-offset: 3px;
+  }
+  @media (min-width:768px) {
+    .opus-ether-galeria.oeg-pronta .oeg-trilho {
+      display: block;
+      overflow: hidden;
+      scroll-snap-type: none;
+    }
+    .opus-ether-galeria.oeg-pronta .oeg-trilho picture {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .5s ease;
+    }
+    .opus-ether-galeria.oeg-pronta .oeg-trilho picture.oeg-atual {
+      opacity: 1;
+      z-index: 1;
+      pointer-events: auto;
+    }
+    .opus-ether-galeria .oeg-nav button img {
+      position: absolute;
+      inset: 0;
+      filter: brightness(.82);
+      transition: filter .25s ease;
+    }
+    .opus-ether-galeria .oeg-nav button:is(:hover,[aria-current="true"]) img { filter: none; }
+    .opus-ether-galeria .oeg-nav button[aria-current="true"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 5px #0003;
+    }
+  }
+  @media (max-width:767px) {
+    .opus-ether-galeria .oeg-palco { aspect-ratio: var(--oeg-mobile); max-height: none; }
+    .opus-ether-galeria .oeg-nav {
+      left: 50%;
+      right: auto;
+      bottom: 5px;
+      transform: translateX(-50%);
+      padding: 0;
+      gap: 0;
+    }
+    .opus-ether-galeria .oeg-nav button { width: 30px; height: 44px; aspect-ratio: auto; }
+    .opus-ether-galeria .oeg-nav button img { display: none; }
+    .opus-ether-galeria .oeg-nav button::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border: 1px solid #fff;
+      border-radius: 50%;
+      background: #0003;
+      box-shadow: 0 1px 4px #0005;
+    }
+    .opus-ether-galeria .oeg-nav button[aria-current="true"]::after { background: #fff; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .opus-ether-galeria .oeg-palco * { transition: none !important; }
+  }
+</style>
+<script>
+(() => {
+  function iniciar(secao) {
+    if (secao.classList.contains('oeg-pronta')) return;
+    const trilho = secao.querySelector('.oeg-trilho');
+    const fotos = Array.from(trilho.querySelectorAll('picture'));
+    if (!fotos.length) return;
+    const nav = secao.querySelector('.oeg-nav');
+    const aviso = secao.querySelector('.oeg-aviso');
+    const celular = matchMedia('(max-width:767px)');
+    const reduzir = matchMedia('(prefers-reduced-motion:reduce)');
+    let atual = 0;
+
+    function marcar(indice) {
+      atual = indice;
+      fotos.forEach((foto, i) => {
+        foto.classList.toggle('oeg-atual', i === atual);
+        foto.setAttribute('aria-hidden', String(i !== atual));
+        nav.children[i]?.setAttribute('aria-current', String(i === atual));
+      });
+      const botao = nav.children[atual];
+      if (!botao) return;
+      if (botao.offsetLeft < nav.scrollLeft ||
+          botao.offsetLeft + botao.offsetWidth > nav.scrollLeft + nav.clientWidth) {
+        nav.scrollLeft = botao.offsetLeft - (nav.clientWidth - botao.offsetWidth) / 2;
+      }
+      aviso.textContent = botao.getAttribute('aria-label');
+    }
+
+    function mostrar(indice) {
+      if (celular.matches) {
+        trilho.scrollTo({
+          left: indice * trilho.clientWidth,
+          behavior: reduzir.matches ? 'auto' : 'smooth'
+        });
+      } else {
+        marcar(indice);
+      }
+    }
+
+    if (fotos.length > 1) {
+      fotos.forEach((foto, i) => {
+        const imagem = foto.querySelector('img');
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.setAttribute('aria-label', 'Foto ' + (i+1) + ' de ' + fotos.length + '. ' + imagem.alt);
+        botao.style.setProperty('--foco', foto.style.getPropertyValue('--foco'));
+        const miniatura = new Image();
+        miniatura.alt = '';
+        miniatura.loading = 'lazy';
+        miniatura.decoding = 'async';
+        miniatura.src = imagem.dataset.src || imagem.dataset.lazySrc || imagem.src;
+        botao.append(miniatura);
+        botao.addEventListener('click', () => mostrar(i));
+        nav.append(botao);
+      });
+      nav.addEventListener('keydown', evento => {
+        const i = Array.from(nav.children).indexOf(evento.target);
+        if (i < 0) return;
+        const n = fotos.length;
+        const destino = { ArrowLeft: (i+n-1)%n, ArrowRight: (i+1)%n, Home: 0, End: n-1 }[evento.key];
+        if (typeof destino !== 'number') return;
+        evento.preventDefault();
+        nav.children[destino].focus({preventScroll:true});
+        mostrar(destino);
+      });
+      trilho.addEventListener('scroll', () => {
+        if (!celular.matches || !trilho.clientWidth) return;
+        const indice = Math.round(trilho.scrollLeft / trilho.clientWidth);
+        if (fotos[indice] && indice !== atual) marcar(indice);
+      }, {passive:true});
+    }
+
+    function ajustar() {
+      secao.style.setProperty('--oeg-largura', document.documentElement.clientWidth + 'px');
+      trilho.scrollLeft = celular.matches ? atual * trilho.clientWidth : 0;
+    }
+    marcar(0);
+    secao.classList.add('oeg-pronta');
+    ajustar();
+    let largura = document.documentElement.clientWidth;
+    function redimensionar() {
+      if (largura === document.documentElement.clientWidth) return;
+      largura = document.documentElement.clientWidth;
+      ajustar();
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(redimensionar).observe(document.documentElement);
+    else window.addEventListener('resize', redimensionar);
+    if (celular.addEventListener) celular.addEventListener('change', ajustar);
+    else celular.addListener(ajustar);
+
+    if (!reduzir.matches && 'IntersectionObserver' in window) {
+      const titulo = secao.querySelector('.oeg-titulo');
+      const entrada = new IntersectionObserver(([item]) => {
+        if (!item.isIntersecting) return;
+        entrada.disconnect();
+        Array.from(titulo.children).forEach((texto, i) => texto.animate?.(
+          [{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],
+          {duration:700,delay:i*95,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}
+        ));
+      }, {threshold:.15});
+      entrada.observe(titulo);
+    }
+  }
+
+  const montar = () => document.querySelectorAll('.opus-ether-galeria').forEach(iniciar);
+  montar();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar, {once:true});
+  window.elementorFrontend?.hooks?.addAction('frontend/element_ready/html.default', montar);
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-753bd23 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="753bd23" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- Ether · Comparativo técnico com fichas retráteis no celular · Widget HTML do Elementor -->
+<style></style>
+<style>
+#opus-ether-tech{
+ --gt-bg:#ffffff;--gt-red:#cc1521;--gt-ink:#302927;--gt-muted:#605b58;--gt-border:#e6e2df;
+ --gt-width:100vw;--gt-half:50vw;
+ box-sizing:border-box;position:relative;isolation:isolate;width:var(--gt-width);max-width:var(--gt-width);
+ margin-left:calc(50% - var(--gt-half));margin-right:calc(50% - var(--gt-half));
+ background:var(--gt-bg);color:var(--gt-ink);font-family:Poppins,Arial,sans-serif;
+ padding:clamp(40px,5vw,78px) clamp(18px,4vw,70px) clamp(44px,5vw,80px);overflow:hidden;
+}
+#opus-ether-tech *,#opus-ether-tech *::before,#opus-ether-tech *::after{box-sizing:border-box}
+#opus-ether-tech button,#opus-ether-tech select{font:inherit}
+#opus-ether-tech .gt-wrap{max-width:1510px;margin:0 auto}
+#opus-ether-tech .gt-top{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:24px;flex-wrap:wrap}
+#opus-ether-tech .gt-title{font-size:clamp(16px,3.4vw,46px);white-space:nowrap;font-weight:400;line-height:1.14;letter-spacing:-.05em;margin:0;color:var(--gt-ink)}
+#opus-ether-tech .gt-scroll{overflow-x:auto;overflow-y:hidden;border-top:1px solid #dcd8d5;scrollbar-color:#bab6b3 #fff;scrollbar-width:thin;transition:opacity .2s ease,transform .2s ease}
+#opus-ether-tech .gt-scroll::-webkit-scrollbar{height:7px}
+#opus-ether-tech .gt-scroll::-webkit-scrollbar-thumb{background:#aaa;border-radius:10px}
+#opus-ether-tech .gt-table{width:100%;border-collapse:separate!important;border-spacing:0!important;table-layout:fixed!important;background:transparent!important;margin:0!important;color:var(--gt-ink)}
+#opus-ether-tech .gt-table :is(thead,tbody,tr,th,td){background:transparent!important;border:0!important;box-shadow:none!important}
+#opus-ether-tech .gt-table th,#opus-ether-tech .gt-table td{box-sizing:border-box;padding:12px 14px;color:#302927;vertical-align:middle;line-height:1.5}
+#opus-ether-tech .gt-table thead th{padding-top:23px;padding-bottom:27px;text-align:center;vertical-align:bottom}
+#opus-ether-tech .gt-table .gt-label-col{position:sticky;left:0;z-index:3;width:220px;min-width:220px;background:#ffffff!important;box-shadow:1px 0 #e7e4e2!important;text-align:left;font-size:11px;color:#514d49;letter-spacing:.06em;font-weight:500;text-transform:uppercase}
+#opus-ether-tech .gt-table thead .gt-label-col{z-index:5}
+#opus-ether-tech .gt-table .gt-model-col{width:206px;min-width:206px;max-width:206px}
+#opus-ether-tech .gt-product-image{height:108px;width:fit-content;max-width:100%;margin:0 auto 13px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;border-radius:0;overflow:hidden}
+#opus-ether-tech .gt-product-image.is-empty::after{content:"+";font-family:Arial,sans-serif;font-size:23px;font-weight:200;color:#555}
+#opus-ether-tech .gt-product-image img{width:auto;height:100%;max-width:100%;object-fit:contain;display:block;border:0;border-radius:0;box-shadow:none}
+#opus-ether-tech .gt-model{display:block;font-size:14px;font-weight:500;letter-spacing:-.02em;color:#302927}
+#opus-ether-tech .gt-format{display:block;font-size:11px;font-weight:400;color:#585350;margin-top:4px}
+#opus-ether-tech .gt-sku{display:block;color:#575450;font-size:10px;font-weight:400;margin-top:6px}
+#opus-ether-tech .gt-link{display:inline-block;margin-top:10px;color:#393330!important;font-size:10px;text-decoration:none!important;border-bottom:1px solid #666;padding-bottom:2px;line-height:1.3}
+#opus-ether-tech .gt-link:hover{color:#302927!important;border-bottom-color:var(--gt-red)}
+#opus-ether-tech .gt-table tbody tr:not(.gt-group) :is(th,td){border-bottom:1px solid var(--gt-border)!important}
+#opus-ether-tech .gt-table tbody tr:not(.gt-group) th{background:#ffffff!important;color:#514d49;font-size:11px;text-align:left;font-weight:400}
+#opus-ether-tech .gt-table tbody tr:not(.gt-group) td{font-size:11px;text-align:center;white-space:normal;color:#302927}
+#opus-ether-tech .gt-table tbody tr:not(.gt-group):hover td{background:#faf9f8!important}
+#opus-ether-tech .gt-table .gt-group th{padding-top:27px;padding-bottom:12px;text-align:left;color:#302927;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #dedbd8!important;background:#f7f6f5!important}
+#opus-ether-tech .gt-table .gt-group:first-child th{padding-top:15px}
+@media(max-width:900px){
+  #opus-ether-tech .gt-top{align-items:flex-start;flex-direction:column;gap:18px}
+}
+#opus-ether-tech .gt-scroll{overflow:visible}
+#opus-ether-tech .gt-table{width:100%;min-width:0}
+#opus-ether-tech .gt-table + .gt-table{margin-top:30px!important;border-top:1px solid #dedbd8}
+#opus-ether-tech .gt-table .gt-label-col{position:static;width:clamp(108px,16%,180px);min-width:0}
+#opus-ether-tech .gt-table .gt-model-col{width:auto;min-width:0;max-width:none}
+#opus-ether-tech .gt-table :is(th,td,span,a){white-space:normal;overflow-wrap:anywhere}
+:where(.e-con,.e-con-inner,.elementor-container,.elementor-widget-wrap,.elementor-widget-container,.qodef-container-inner):has(#opus-ether-tech){overflow:visible!important}
+#opus-ether-tech .gt-title{font-weight:300}
+/* No celular, cada linha abre a ficha do modelo correspondente. */
+@media (max-width:767px){
+  #opus-ether-tech{padding:32px 16px 36px}
+  #opus-ether-tech .gt-top{gap:12px;margin-bottom:0}
+  #opus-ether-tech .gt-title{font-size:clamp(22px,6.1vw,32px);letter-spacing:-.035em;line-height:1.25;white-space:normal}
+  #opus-ether-tech .gt-scroll{overflow-anchor:none}
+  #opus-ether-tech .gt-item{border-bottom:1px solid var(--gt-border)}
+  #opus-ether-tech .gt-toggle,#opus-ether-tech .gt-fold{
+    appearance:none;-webkit-appearance:none;cursor:pointer;box-shadow:none!important;
+    border:0!important;border-radius:0;background:transparent!important;color:var(--gt-ink)!important;
+    margin:0;min-width:0;height:auto;letter-spacing:normal;text-transform:none;
+    line-height:1.4;white-space:normal;touch-action:manipulation;
+  }
+  #opus-ether-tech .gt-toggle{
+    display:grid;grid-template-columns:clamp(44px,14vw,62px) minmax(0,1fr) auto 24px;
+    gap:clamp(8px,3.2vw,18px);align-items:center;width:100%;padding:10px 0!important;
+    text-align:left;scroll-margin-block-start:clamp(70px,12vh,108px);
+  }
+  #opus-ether-tech .gt-toggle img{display:block;width:100%;height:50px;object-fit:contain;margin:0;box-shadow:none;border:0;border-radius:0}
+  #opus-ether-tech .gt-info{min-width:0;overflow-wrap:anywhere}
+  #opus-ether-tech .gt-name{display:block;font-size:clamp(14px,3.85vw,16px);font-weight:500}
+  #opus-ether-tech .gt-code{display:block;font-size:12px;margin-top:2px;color:var(--gt-muted);font-weight:400}
+  #opus-ether-tech .gt-lm{color:var(--gt-muted);font-size:13px;font-weight:400;white-space:nowrap}
+  #opus-ether-tech .gt-sign{display:grid;place-items:center;width:24px;height:24px;color:var(--gt-red)}
+  #opus-ether-tech .gt-sign::before,#opus-ether-tech .gt-sign::after{
+    content:"";grid-area:1/1;width:16px;height:2px;background:currentColor;border-radius:1px;
+  }
+  #opus-ether-tech .gt-sign::after{transform:rotate(90deg)}
+  #opus-ether-tech .gt-toggle[aria-expanded=true] .gt-sign::after{transform:rotate(0deg)}
+  #opus-ether-tech .gt-panel[hidden]{display:none!important}
+  #opus-ether-tech .gt-panel h3{
+    margin:0;padding:9px 8px;background:#f7f6f5;color:var(--gt-ink);font-size:11px;
+    font-weight:600;letter-spacing:.09em;text-align:left;text-transform:uppercase;line-height:1.4;
+  }
+  #opus-ether-tech .gt-panel dl{margin:0;padding:0}
+  #opus-ether-tech .gt-pair{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;
+    padding:6px 8px;font-size:13px;line-height:1.45;overflow-wrap:anywhere;
+  }
+  #opus-ether-tech .gt-pair + .gt-pair{border-top:1px solid var(--gt-border)}
+  #opus-ether-tech .gt-pair dt,#opus-ether-tech .gt-pair dd{
+    margin:0;padding:0;float:none;width:auto;color:var(--gt-muted);font:inherit;text-align:left;
+  }
+  #opus-ether-tech .gt-pair dd{text-align:right;color:var(--gt-ink);font-weight:500}
+  #opus-ether-tech .gt-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 10px}
+  #opus-ether-tech .gt-actions a,#opus-ether-tech .gt-actions .gt-fold{
+    display:inline-flex;align-items:center;min-height:44px;padding:0!important;font-size:13px;font-weight:500;
+  }
+  #opus-ether-tech .gt-actions a{color:var(--gt-red)!important;text-decoration:underline;text-underline-offset:4px}
+  #opus-ether-tech .gt-actions .gt-fold::after{
+    content:"";width:8px;height:8px;border-left:1.5px solid;border-top:1.5px solid;
+    transform:rotate(45deg);margin:5px 3px 0 10px;
+  }
+  #opus-ether-tech .gt-item :is(button,a):focus-visible{outline:2px solid var(--gt-red)!important;outline-offset:2px!important}
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+  #opus-ether-tech .gt-sign::after{transition:transform .2s ease}
+  #opus-ether-tech .gt-panel:not([hidden]){animation:ether-ficha-entrar .24s ease-out}
+  @keyframes ether-ficha-entrar{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){#opus-ether-tech .gt-scroll{transition:none}}
+</style>
+<section aria-label="Comparativo técnico dos espetos Ether" id="opus-ether-tech">
+<div class="gt-wrap">
+<div class="gt-top">
+<div><h2 class="gt-title">Especificações técnicas</h2></div>
+</div>
+<div class="gt-scroll"></div>
+</div>
+</section>
+<script>
+(function(){
+ 'use strict';
+ const ROOT_ID='opus-ether-tech';
+ const products = [
+  {
+    "nome": "Ether 60 cm",
+    "altura": "60 cm",
+    "sku": "OPS 01825",
+    "codigo": "01825",
+    "imagem": "assets/54.png",
+    "link": "https://opusled.com.br/produto/espeto-ether-60cm-0-5w/",
+    "potencia": "0,5 W",
+    "temp": "3000 K",
+    "fluxo": "6,5 lm",
+    "angulo": "170°",
+    "irc": "> 70",
+    "tensao": "24 V DC",
+    "ip": "IP65",
+    "dims": "Ø 15 × 600 mm",
+    "cor": "Preto",
+    "material": "Alumínio + acrílico",
+    "vida": "30.000 h",
+    "dimer": "Não",
+    "operacao": "−10 °C a 40 °C"
+  },
+  {
+    "nome": "Ether 80 cm",
+    "altura": "80 cm",
+    "sku": "OPS 01832",
+    "codigo": "01832",
+    "imagem": "assets/54.png",
+    "link": "https://opusled.com.br/produto/espeto-ether-80cm-0-5w/",
+    "potencia": "0,5 W",
+    "temp": "3000 K",
+    "fluxo": "6,5 lm",
+    "angulo": "170°",
+    "irc": "> 70",
+    "tensao": "24 V DC",
+    "ip": "IP65",
+    "dims": "Ø 15 × 800 mm",
+    "cor": "Preto",
+    "material": "Alumínio + acrílico",
+    "vida": "30.000 h",
+    "dimer": "Não",
+    "operacao": "−10 °C a 40 °C"
+  },
+  {
+    "nome": "Ether 110 cm",
+    "altura": "110 cm",
+    "sku": "OPS 01849",
+    "codigo": "01849",
+    "imagem": "assets/54.png",
+    "link": "https://opusled.com.br/produto/espeto-ether-110cm-0-5w/",
+    "potencia": "0,5 W",
+    "temp": "3000 K",
+    "fluxo": "6,5 lm",
+    "angulo": "170°",
+    "irc": "> 70",
+    "tensao": "24 V DC",
+    "ip": "IP65",
+    "dims": "Ø 15 × 1100 mm",
+    "cor": "Preto",
+    "material": "Alumínio + acrílico",
+    "vida": "30.000 h",
+    "dimer": "Não",
+    "operacao": "−10 °C a 40 °C"
+  }
+];
+ const fields = [
+  {
+    "group": "Características de luz"
+  },
+  [
+    "angulo",
+    "Abertura do facho"
+  ],
+  [
+    "fluxo",
+    "Fluxo luminoso"
+  ],
+  [
+    "temp",
+    "Temperatura de cor"
+  ],
+  [
+    "irc",
+    "IRC"
+  ],
+  {
+    "group": "Características elétricas"
+  },
+  [
+    "potencia",
+    "Potência"
+  ],
+  [
+    "tensao",
+    "Tensão"
+  ],
+  [
+    "dimer",
+    "Dimerizável"
+  ],
+  {
+    "group": "Construção e instalação"
+  },
+  [
+    "altura",
+    "Altura"
+  ],
+  [
+    "dims",
+    "Dimensões"
+  ],
+  [
+    "cor",
+    "Acabamento"
+  ],
+  [
+    "material",
+    "Composição"
+  ],
+  [
+    "ip",
+    "Grau de proteção"
+  ],
+  [
+    "vida",
+    "Vida útil"
+  ],
+  [
+    "operacao",
+    "Temperatura de operação"
+  ],
+  {
+    "group": "Identificação"
+  },
+  [
+    "sku",
+    "SKU"
+  ]
+];
+ const esc=x=>String(x===undefined||x===null||x===''?'—':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function mount(root){
+  if(root.dataset.ready==='yes')return;
+  root.dataset.ready='yes';
+
+  const shell=root.querySelector('.gt-scroll');
+  const mobile=window.matchMedia('(max-width:767px)');
+  let mobileList=false;
+  function list(){return products;}
+  function setFullWidth(){const w=document.documentElement.clientWidth||window.innerWidth;root.style.setProperty('--gt-width',w+'px');root.style.setProperty('--gt-half',(w/2)+'px');}
+  setFullWidth();window.addEventListener('resize',setFullWidth,{passive:true});
+  // Só o resumo de cada modelo é criado inicialmente. Os dados são os mesmos da tabela.
+  function mobileRow(p){
+    const panelId=ROOT_ID+'-ficha-'+p.codigo;
+    return '<div class="gt-item">'+
+      '<button class="gt-toggle" type="button" aria-expanded="false" aria-controls="'+panelId+'" data-code="'+esc(p.codigo)+'">'+
+        '<img loading="lazy" loading="lazy" width="60" height="50" src="'+esc(p.imagem)+'" alt="" loading="lazy" decoding="async">'+
+        '<span class="gt-info"><span class="gt-name">'+esc(p.nome)+'</span>'+
+        '<span class="gt-code">'+esc(p.sku)+'</span></span>'+
+        '<span class="gt-lm">'+esc(p.fluxo)+'</span><span class="gt-sign" aria-hidden="true"></span>'+
+      '</button><div class="gt-panel" id="'+panelId+'" hidden></div></div>';
+  }
+  function mobileSpecs(p){
+    let html='';
+    for(const f of fields){
+      if(f.group){
+        if(html)html+='</dl>';
+        html+='<h3>'+esc(f.group)+'</h3><dl>';
+      }else{
+        html+='<div class="gt-pair"><dt>'+esc(f[1])+'</dt><dd>'+esc(p[f[0]])+'</dd></div>';
+      }
+    }
+    return html+'</dl><div class="gt-actions"><a target="_blank" rel="noopener" href="'+esc(p.link)+'">Ver produto</a>'+
+      '<button class="gt-fold" type="button">Recolher</button></div>';
+  }
+  function collapse(btn){
+    btn.setAttribute('aria-expanded','false');
+    const panel=btn.nextElementSibling;
+    panel.hidden=true;
+    panel.textContent='';
+  }
+  shell.addEventListener('click',event=>{
+    const control=event.target.closest('.gt-toggle,.gt-fold');
+    if(!control)return;
+    const btn=control.closest('.gt-item').querySelector('.gt-toggle');
+    const previous=shell.querySelector('.gt-toggle[aria-expanded="true"]');
+    if(previous)collapse(previous);
+    if(btn!==previous){
+      const p=products.find(item=>item.codigo===btn.dataset.code);
+      const panel=btn.nextElementSibling;
+      panel.innerHTML=mobileSpecs(p);
+      panel.hidden=false;
+      btn.setAttribute('aria-expanded','true');
+    }else if(control!==btn){
+      btn.focus({preventScroll:true});
+    }
+    // Mantém o modelo escolhido visível quando uma ficha acima dele é recolhida.
+    const rect=btn.getBoundingClientRect();
+    if(rect.top<70 || rect.bottom>window.innerHeight-110){
+      btn.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  });
+  function redraw(){
+   const all=list();
+   mobileList=mobile.matches;
+   if(mobileList){
+     shell.innerHTML=all.map(mobileRow).join('');
+     return;
+   }
+   const count=all.length;
+   const batches=[];
+   for(let start=0; start<all.length; start+=count){
+   const visible=all.slice(start,start+count);
+   let out='<thead><tr><th scope="col" class="gt-label-col">Ether · 3000 K</th>';
+   for(const p of visible){
+    const image=p.imagem?'<img src="'+esc(p.imagem)+'" alt="Ether '+esc(p.altura)+'" loading="lazy" decoding="async">':'';
+    out+='<th scope="col" class="gt-model-col"><div class="gt-product-image'+(image?'':' is-empty')+'">'+image+'</div><span class="gt-model">'+esc(p.nome)+'</span><span class="gt-format">'+esc(p.cor)+' · '+esc(p.temp)+'</span><span class="gt-sku">'+esc(p.sku||'SKU disponível no produto')+'</span><a target="_blank" rel="noopener" class="gt-link" href="'+esc(p.link)+'" target="_self">Ver produto</a></th>';
+   }
+   out+='</tr></thead><tbody>';
+   for(const f of fields){
+    if(f.group){out+='<tr class="gt-group"><th colspan="'+(1+visible.length)+'">'+esc(f.group)+'</th></tr>';continue;}
+    if(!visible.some(p=>p[f[0]]!==undefined && p[f[0]]!==null && p[f[0]]!==''))continue;
+    out+='<tr><th scope="row" class="gt-label-col">'+esc(f[1])+'</th>';
+    for(const p of visible)out+='<td>'+esc(p[f[0]])+'</td>';
+    out+='</tr>';
+   }
+   batches.push('<table class="gt-table" aria-label="Comparativo técnico Ether">'+out+'</tbody></table>');
+   }
+   shell.innerHTML=batches.join('');
+  }
+  redraw();
+  let lastWidth=shell.clientWidth;
+  function resizeTables(){
+    const width=shell.clientWidth;
+    const changedMode=mobile.matches!==mobileList;
+    if(!changedMode && (mobileList || width===lastWidth))return;
+    lastWidth=width;
+    redraw();
+  }
+  if(mobile.addEventListener)mobile.addEventListener('change',resizeTables);
+  else mobile.addListener(resizeTables);
+  if(window.ResizeObserver)new ResizeObserver(resizeTables).observe(shell);
+  else window.addEventListener('resize',resizeTables);
+ }
+ function boot(){const root=document.getElementById(ROOT_ID);if(root)mount(root)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+ if(window.elementorFrontend&&window.elementorFrontend.hooks){window.elementorFrontend.hooks.addAction('frontend/element_ready/global',boot)}
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-3ecb273 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="3ecb273" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- Elementor | LP Ether | 06-Ether-Botao.txt -->
+<style>
+
+</style>
+<style>
+#opus-ether-cta { box-sizing:border-box; position:relative; isolation:isolate; width:var(--ether-width,100%) !important; max-width:none !important; margin:0 !important; margin-inline:calc(50% - var(--ether-width,100%)/2) !important; padding:0; background:#fff; color:#302927; font-family:Poppins,Arial,sans-serif; }
+#opus-ether-cta *, #opus-ether-cta *::before, #opus-ether-cta *::after { box-sizing:border-box; }
+:where(.e-con,.e-con-inner,.elementor-section,.elementor-container,.elementor-row,.elementor-column,.elementor-column-wrap,.elementor-widget-wrap,.elementor-widget-html,.elementor-widget-container,.qodef-container,.qodef-container-inner,.qodef-section-inner,.qodef-full-width-inner):has(#opus-ether-cta) { overflow:visible !important; }
+#opus-ether-cta :is(h1,h2,p) { font-family:Poppins,Arial,sans-serif; text-transform:none; margin:0; letter-spacing:normal; }
+</style>
+<style>
+#opus-ether-cta .oe-cta-inner {text-align:center;padding:clamp(24px,4vw,60px) 20px clamp(65px,8vw,110px);}
+#opus-ether-cta a {display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:17px 30px;min-height:54px;background:#cc1521;color:#fff !important;border:1px solid #cc1521;border-radius:2px;text-decoration:none !important;font-size:14px;font-weight:500;line-height:1.45;transition:background .2s,border-color .2s;}
+#opus-ether-cta a:hover {background:#a6111a;border-color:#a6111a;}
+#opus-ether-cta a:focus-visible {outline:2px solid #302927;outline-offset:4px;}
+@media(max-width:767px){#opus-ether-cta a{font-size:14px;padding:15px 22px;}}
+@media(prefers-reduced-motion:reduce){#opus-ether-cta a{transition:none;}}
+</style>
+<section aria-label="Seja revendedor Opus" id="opus-ether-cta">
+<div class="oe-cta-inner" data-ether-group=""><a target="_blank" rel="noopener" data-ether-reveal="" href="https://opusled.com.br/seja-revendedor/">Seja um revendedor Opus <span aria-hidden="true">→</span></a></div>
+</section>
+<script>
+(() => {
+  function init() {
+    const el = document.getElementById('opus-ether-cta');
+    if (!el || el.dataset.etherReady) return;
+    el.dataset.etherReady = '1';
+    const fit = () => el.style.setProperty('--ether-width', document.documentElement.clientWidth + 'px');
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.documentElement);
+    else window.addEventListener('resize', fit, {passive:true});
+    const items = Array.from(el.querySelectorAll('[data-ether-reveal]'));
+    if (!items.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const mobile = matchMedia('(max-width:767px)');
+    // Reutiliza GSAP quando disponível; fallback nativo não exige CDN.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const targets = entry.target.matches('[data-ether-reveal]') ? [entry.target] : Array.from(entry.target.querySelectorAll('[data-ether-reveal]'));
+        const y = mobile.matches ? 20 : -22;
+        if (window.gsap && typeof window.gsap.fromTo === 'function') {
+          window.gsap.fromTo(targets, {opacity:0,y}, {opacity:1,y:0,duration:.7,stagger:.10,ease:'power3.out',clearProps:'opacity,transform'});
+        } else {
+          targets.forEach((node,i) => node.animate?.([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'translateY(0)'}],{duration:700,delay:i*100,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+        }
+      }
+    }, {threshold:0.12});
+    el.querySelectorAll('[data-ether-group]').forEach(group => observer.observe(group));
+    items.filter(item => !item.closest('[data-ether-group]')).forEach(item => observer.observe(item));
+  }
+  init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  window.elementorFrontend?.hooks?.addAction('frontend/element_ready/html.default',init);
+})();
+</script>
+</div>
+</div></body></html>

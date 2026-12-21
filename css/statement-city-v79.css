@@ -1,0 +1,111 @@
+/* V79 — an unconstrained full-composition respiro. Three original transparent
+   planes with independent scroll and mouse depth; no cover/crop or fixed viewport. */
+#main > #respiro-sobre,
+#main > #respiro-sobre.statement-scroll-enabled{
+  min-height:0;
+  height:auto;
+  overflow:clip;
+}
+#main #respiro-sobre .statement-city-stage{
+  --city-x:0;
+  --city-my:0;
+  --city-gutter:clamp(9px,2.2vw,44px);
+  --city-default-base:clamp(140px,26svh,300px);
+  --city-copy-y:clamp(42px,12svh,130px);
+  --city-copy-opacity:1;
+  --city-secondary-y:calc(var(--city-default-base) + 4vw);
+  --city-primary-y:calc(var(--city-default-base) - 2.5vw);
+  --city-pose-y:calc(var(--city-default-base) + 4vw);
+  /* Fallback before measuring / without JS. Height measured from actual
+     preserved image ratios and all movement, not constrained to 100svh. */
+  --city-stage-height:calc(var(--city-default-base) + 59vw + 35px);
+  position:relative;
+  top:auto;
+  display:block;
+  width:100%;
+  min-height:var(--city-stage-height);
+  height:auto;
+  max-width:none;
+  padding:0;
+  overflow:visible;
+  isolation:isolate;
+}
+#main #respiro-sobre .statement-composition{
+  position:absolute;
+  left:50%;top:0;
+  width:94%;
+  max-width:1500px;
+  margin:0;
+  z-index:1;
+  opacity:var(--city-copy-opacity);
+  transform:translate3d(calc(-50% + var(--city-x)*-13px),calc(var(--city-copy-y) + var(--city-my)*-8px),0)
+    perspective(1400px) rotateY(calc(var(--city-x)*-2deg)) rotateX(calc(var(--city-my)*1.5deg));
+  transform-origin:center;
+}
+#main #respiro-sobre .statement-quote{
+  font-size:clamp(17px,min(2.68vw,4.35svh),54px);
+  line-height:1.15;
+  letter-spacing:-.034em;
+}
+#main #respiro-sobre .statement-line{white-space:nowrap;text-wrap:nowrap}
+#main #respiro-sobre .statement-graffiti--criativa{top:39%;width:min(11%,140px)}
+#main #respiro-sobre .statement-graffiti--design{top:70%;width:min(13%,155px)}
+#main #respiro-sobre .statement-city-defs{position:absolute;pointer-events:none}
+#main #respiro-sobre .statement-city-world{
+  position:absolute;top:0;bottom:0;left:50%;
+  width:104%;
+  transform:translateX(-50%);
+  z-index:2;pointer-events:none;
+  overflow:visible;
+}
+#main #respiro-sobre .statement-city-plane{
+  position:absolute;top:0;left:0;width:100%;
+  height:auto;max-width:none;
+  transform-origin:50% 57%;
+}
+#main #respiro-sobre .statement-city-plane img{
+  display:block;width:100%;height:auto;max-width:none;
+  object-fit:contain;user-select:none;-webkit-user-drag:none;
+}
+/* Only the faint residual cutout outlines are suppressed at render time;
+   the original WEBP files and opaque building pixels are unchanged. */
+#main #respiro-sobre :is(.statement-city-plane--secondary,.statement-city-plane--primary) img{filter:url(#city-alpha-clean)}
+#main #respiro-sobre .statement-city-plane--secondary{
+  z-index:4;
+  transform:translate3d(calc(var(--city-x)*-5px),calc(var(--city-secondary-y) + var(--city-my)*-4px),0)
+    perspective(1600px) rotateY(calc(var(--city-x)*-.65deg)) rotateX(calc(var(--city-my)*.5deg));
+}
+#main #respiro-sobre .statement-city-plane--primary{
+  z-index:2;
+  transform:translate3d(calc(var(--city-x)*7px),calc(var(--city-primary-y) + var(--city-my)*4px),0)
+    perspective(1600px) rotateY(calc(var(--city-x)*1.15deg)) rotateX(calc(var(--city-my)*-.8deg));
+}
+#main #respiro-sobre .statement-city-plane--pose{
+  z-index:5;
+  transform:translate3d(calc(var(--city-x)*15px),calc(var(--city-pose-y) + var(--city-my)*9px),0)
+    perspective(1600px) rotateY(calc(var(--city-x)*2deg)) rotateX(calc(var(--city-my)*-1.2deg));
+}
+#respiro-sobre.city-in-view .statement-composition,
+#respiro-sobre.city-in-view .statement-city-plane{will-change:transform}
+@media(max-width:719px){
+  #main #respiro-sobre .statement-city-stage{--city-gutter:clamp(6px,1.6vw,12px)}
+  #main #respiro-sobre .statement-quote{font-size:clamp(15px,4.8vw,31px);line-height:1.13}
+  #main #respiro-sobre .statement-graffiti--criativa{width:min(20%,96px)}
+  #main #respiro-sobre .statement-graffiti--design{width:min(24%,112px)}
+}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){
+  #main #respiro-sobre .statement-composition{transform:translate3d(-50%,var(--city-copy-y),0)}
+  #main #respiro-sobre .statement-city-plane--secondary{transform:translate3d(0,var(--city-secondary-y),0)}
+  #main #respiro-sobre .statement-city-plane--primary{transform:translate3d(0,var(--city-primary-y),0)}
+  #main #respiro-sobre .statement-city-plane--pose{transform:translate3d(0,var(--city-pose-y),0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #respiro-sobre.city-in-view .statement-composition,
+  #respiro-sobre.city-in-view .statement-city-plane{will-change:auto}
+}
+
+#main #respiro-sobre .statement-city-stage{overflow-x:clip}
+#habilidades #skills-tools{display:flex;flex-wrap:wrap;gap:clamp(8px,1vw,16px)}
+#habilidades #skills-tools .tool-symbol img{display:block;width:100%;height:100%;object-fit:contain}
+#habilidades #skills-tools [aria-label="GSAP"]{width:74px}
+#habilidades #skills-tools [aria-label="Three.js"] img{filter:brightness(0) invert(1)}

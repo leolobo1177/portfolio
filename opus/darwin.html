@@ -1,0 +1,3367 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Opus LED · Darwin</title><style>@font-face{font-family:Poppins;font-weight:300;src:url(assets/font1.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:400;src:url(assets/font2.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:500;src:url(assets/font3.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:600;src:url(assets/font4.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:700;src:url(assets/font5.ttf);font-display:swap}
+*,:before,:after{box-sizing:border-box}body{background:#000;margin:0;font:16px/1.5 Poppins,sans-serif}html{overflow-x:clip}img{max-width:100%;height:auto}h1,h2,h3,p,figure{margin:0}button{font:inherit;cursor:pointer}a{text-decoration:none;color:inherit}
+@media(max-width:767px){.elementor-hidden-mobile{display:none!important}}@media(min-width:768px) and (max-width:1024px){.elementor-hidden-tablet{display:none!important}}@media(min-width:1025px){.elementor-hidden-desktop{display:none!important}}
+</style><script src="assets/1.js"></script><script src="assets/13.js"></script><body><style>@media(max-width:1024px){.scroll-video-section{height:min(100svh,177.7778vw)!important}.scroll-video-section .mobile-video{width:100%!important;height:100%!important;object-fit:contain!important}}@media(max-width:1024px){.scroll-video-section .desktop-video{display:none!important}}@media(min-width:1025px){.scroll-video-section .mobile-video{display:none!important}}</style><div class="elementor-element elementor-element-52c7c41 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="52c7c41" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- SECTION 1: VÍDEO -->
+<div class="scroll-video-section">
+<video loop muted playsinline disablepictureinpicture class="scroll-video desktop-video" preload="auto" src="assets/darwin-0.mp4"></video>
+<video loop muted playsinline disablepictureinpicture class="scroll-video mobile-video" preload="auto" src="assets/darwin-1.mp4"></video>
+</div>
+<!-- INDICADOR (mousezinho) -->
+<div aria-hidden="true" class="scroll-indicator">
+<div class="scroll-mouse">
+<span class="scroll-arrow"></span>
+</div>
+</div>
+<style>
+  body { overflow-x:hidden; margin:0; }
+
+  .scroll-video-section{
+    width:100vw;
+    margin-left:50%;
+    transform:translateX(-50%);
+    background:#000;
+    position:relative;
+  }
+
+  .scroll-video-section .scroll-video{ display:block; }
+
+  /* DESKTOP */
+  @media (min-width:1025px){
+    .scroll-video-section{ height:100vh; overflow:hidden; }
+    .desktop-video{
+      position:absolute; inset:0;
+      width:100vw; height:100vh;
+      object-fit:cover;
+      display:block;
+    }
+    .mobile-video{ display:none; }
+  }
+
+  /* MOBILE/TABLET */
+  @media (max-width:1024px){
+    .scroll-video-section{ height:100vh; overflow:hidden; }
+    .desktop-video{ display:none; }
+    .mobile-video{
+      position:absolute; inset:0;
+      width:80vw; height:90vh;
+      object-fit:cover;
+      display:block;
+    }
+  }
+
+  /* Indicador */
+  .scroll-indicator{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:9999;
+    pointer-events:none;
+    opacity:0;                 /* começa escondido */
+    transition:opacity .28s ease;
+  }
+  .scroll-mouse{
+    width:26px; height:44px;
+    border-radius:999px;
+    border:2px solid #fff;
+    background:rgba(0,0,0,.35);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 6px rgba(0,0,0,.4);
+  }
+  .scroll-arrow{
+    position:relative;
+    width:2px; height:14px;
+    background:#fff;
+    display:block;
+    animation:scrollArrowMove 1.5s infinite ease-in-out;
+  }
+  .scroll-arrow::after{
+    content:"";
+    position:absolute;
+    bottom:-4px; left:50%;
+    transform:translateX(-50%);
+    border-left:4px solid transparent;
+    border-right:4px solid transparent;
+    border-top:5px solid #fff;
+  }
+  @keyframes scrollArrowMove{
+    0%{transform:translateY(-3px);opacity:.4;}
+    50%{transform:translateY(3px);opacity:1;}
+    100%{transform:translateY(-3px);opacity:.4;}
+  }
+</style>
+<!-- GSAP (só pro DESKTOP scrub) -->
+<script>
+ const indicator=document.querySelector('.scroll-indicator');
+ const showHint=()=>indicator.style.opacity=scrollY<10?'1':'0';
+ window.addEventListener('scroll',showHint,{passive:true});
+ showHint();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-f6048ba elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="f6048ba" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<section class="opus-darwin-video-freeze odvf-anno" data-markers='[
+    { "id":"m1", "mode":"end", "x":50, "y":36, "placement":"right", "title":"Anel de regulagem", "text":"Ajuste de ângulo entre 15º e 45º." },
+    { "id":"m3", "mode":"end", "x":50, "y":78, "placement":"right", "title":"Logotipo", "text":"Desenhado como assinatura da nossa identidade." },
+    { "id":"m4", "mode":"end", "x":55, "y":90, "placement":"right", "title":"Espaço", "text":"Projetado para dissipação térmica e maior vida útil." }
+  ]'>
+<!-- DESKTOP -->
+<video loop muted playsinline disablepictureinpicture autoplay="" class="odvf-video odvf-desktop" preload="metadata">
+<source src="assets/darwin-2.mp4" type="video/mp4"/>
+</video>
+<!-- MOBILE / TABLET -->
+<video loop muted playsinline disablepictureinpicture autoplay="" class="odvf-video odvf-mobile" preload="metadata">
+<source src="assets/darwin-3.mp4" type="video/mp4"/>
+</video>
+<div aria-hidden="false" class="odvf-layer"></div>
+</section>
+<style>
+  .opus-darwin-video-freeze{
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow: hidden;
+    background: #000;
+    height: 900px;
+  }
+
+  .odvf-video{
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .odvf-desktop{ display:block; }
+  .odvf-mobile{ display:none; }
+
+  @media (max-width: 1024px){
+    .opus-darwin-video-freeze{ height: 520px; }
+    .odvf-desktop{ display:none; }
+    .odvf-mobile{ display:block; }
+  }
+
+  .odvf-layer{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:5;
+  }
+
+  .odvf-dot{
+    position:absolute;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: #E4002B;
+    border: 2px solid rgba(255,255,255,.95);
+    pointer-events:auto;
+    cursor:pointer;
+    box-shadow: 0 10px 24px rgba(0,0,0,.35);
+    display: grid;
+    place-items: center;
+    padding: 0;
+    z-index: 8;
+  }
+  .odvf-dot::before{
+    content:"+";
+    color:#fff;
+    font: 900 14px/1 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    transform: translateY(-.5px);
+  }
+  .odvf-dot.is-open::before{
+    content:"−";
+    transform: translateY(-1px);
+  }
+  .odvf-dot::after{
+    content:"";
+    position:absolute;
+    inset:-14px;
+    border-radius:999px;
+    background: radial-gradient(circle, rgba(228,0,43,.28), rgba(228,0,43,0) 62%);
+  }
+  .odvf-dot.is-pulse{ animation: odvfPulse 1.35s ease-out infinite; }
+  .odvf-dot.is-open.is-pulse{ animation: none; }
+
+  @keyframes odvfPulse{
+    0%{ box-shadow: 0 0 0 0 rgba(228,0,43,.55); }
+    70%{ box-shadow: 0 0 0 18px rgba(228,0,43,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(228,0,43,0); }
+  }
+
+  .odvf-pop{
+    position:absolute;
+    min-width: 280px;
+    max-width: 420px;
+    background: rgba(228,0,43,.95);
+    color:#fff;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 14px;
+    padding: 10px 42px 10px 12px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    pointer-events:auto;
+    display:none;
+    z-index: 10;
+  }
+  .odvf-pop.is-openC{ display:block; }
+
+  .odvf-popTitle{
+    font: 800 13px/1.15 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    margin: 0 0 4px;
+  }
+  .odvf-popText{
+    font: 600 12px/1.35 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    opacity: .96;
+  }
+
+  .odvf-popClose{
+    position:absolute;
+    top: 7px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.12);
+    color:#fff;
+    cursor:pointer;
+    line-height: 1;
+    font-size: 18px;
+  }
+
+  @media (max-width: 767px){
+    .odvf-pop{ min-width: 240px; max-width: calc(100vw - 28px); }
+  }
+</style>
+<script>
+(function () {
+  const root = document.querySelector(".opus-darwin-video-freeze.odvf-anno");
+  if (!root) return;
+
+  const videos = Array.from(root.querySelectorAll("video.odvf-video"));
+  const layer = root.querySelector(".odvf-layer");
+
+  // ===== CONFIGURE AQUI =====
+  const MARKERS = [
+    { id:"m1", mode:"end", x:50, y:36, placement:"right", title:"Anel de regulagem", text:"Ajuste de ângulo entre 15º e 45º." },
+    { id:"m3", mode:"end", x:50, y:78, placement:"right", title:"Logotipo", text:"desenhado como assinatura da nossa identidade." },
+    { id:"m4", mode:"end", x:55, y:90, placement:"right", title:"Espaço", text:"Projetado para dissipação térmica e maior vida útil." }
+  ];
+
+  const SINGLE_OPEN = true;   // abre um e fecha outro
+  const HOVER_OPENS = true;   // desktop: hover abre
+  const END_EPS = 0.08;       // detecção de fim
+  // ==========================
+
+  const canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+
+  function getActiveVideo() {
+    for (const v of videos) {
+      const cs = window.getComputedStyle(v);
+      if (cs.display !== "none" && cs.visibility !== "hidden") return v;
+    }
+    return videos[0] || null;
+  }
+
+  function safePause(v){ try { v.pause(); } catch(e){} }
+
+  function safePlay(v){
+    if (!v) return;
+    // reforça políticas de autoplay
+    v.muted = true;
+    v.playsInline = true;
+
+    // se congelou, não toca
+    
+
+    const p = v.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  }
+
+  function isNearEnd(v){
+    if (!v || !isFinite(v.duration) || v.duration <= 0) return false;
+    return (v.duration - (v.currentTime || 0)) <= END_EPS;
+  }
+
+  // ===== BUILD UI =====
+  const UI = new Map();
+
+  function build(){
+    layer.innerHTML = "";
+    MARKERS.forEach(m => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "odvf-dot is-pulse";
+      dot.style.left = m.x + "%";
+      dot.style.top  = m.y + "%";
+      dot.style.display = "none";
+      dot.dataset.id = m.id;
+
+      const pop = document.createElement("div");
+      pop.className = "odvf-pop";
+      pop.dataset.id = m.id;
+      pop.innerHTML = `
+        <button class="odvf-popClose" type="button" aria-label="Fechar">×</button>
+        <div class="odvf-popTitle"></div>
+        <div class="odvf-popText"></div>
+      `;
+      pop.querySelector(".odvf-popTitle").textContent = m.title || "";
+      pop.querySelector(".odvf-popText").textContent = m.text || "";
+
+      const closeBtn = pop.querySelector(".odvf-popClose");
+
+      dot.addEventListener("click", (e) => { e.stopPropagation(); togglePop(m.id); });
+      closeBtn.addEventListener("click", (e) => { e.stopPropagation(); closePop(m.id); });
+
+      if (HOVER_OPENS && canHover) {
+        dot.addEventListener("mouseenter", () => openPop(m.id));
+        dot.addEventListener("mouseleave", () => scheduleHoverClose(m.id));
+        pop.addEventListener("mouseenter", () => cancelHoverClose(m.id));
+        pop.addEventListener("mouseleave", () => scheduleHoverClose(m.id));
+      }
+
+      layer.appendChild(dot);
+      layer.appendChild(pop);
+
+      UI.set(m.id, { dot, pop, marker: m, closeTO: null });
+    });
+  }
+
+  function closeAll(){
+    UI.forEach(({dot, pop}) => {
+      pop.classList.remove("is-openC");
+      dot.classList.remove("is-open");
+      dot.classList.add("is-pulse");
+    });
+  }
+
+  function openPop(id){
+    const obj = UI.get(id);
+    if (!obj) return;
+    if (obj.dot.style.display === "none") return;
+
+    if (SINGLE_OPEN) closeAll();
+
+    obj.pop.classList.add("is-openC");
+    obj.dot.classList.add("is-open");
+    obj.dot.classList.remove("is-pulse");
+    positionPop(id);
+  }
+
+  function closePop(id){
+    const obj = UI.get(id);
+    if (!obj) return;
+    obj.pop.classList.remove("is-openC");
+    obj.dot.classList.remove("is-open");
+    obj.dot.classList.add("is-pulse");
+  }
+
+  function togglePop(id){
+    const obj = UI.get(id);
+    if (!obj) return;
+    const isOpen = obj.pop.classList.contains("is-openC");
+    if (isOpen) closePop(id);
+    else openPop(id);
+  }
+
+  function scheduleHoverClose(id){
+    const obj = UI.get(id);
+    if (!obj) return;
+    cancelHoverClose(id);
+    obj.closeTO = setTimeout(() => closePop(id), 140);
+  }
+  function cancelHoverClose(id){
+    const obj = UI.get(id);
+    if (!obj) return;
+    if (obj.closeTO) clearTimeout(obj.closeTO);
+    obj.closeTO = null;
+  }
+
+  function positionPop(id){
+    const obj = UI.get(id);
+    if (!obj) return;
+
+    const { dot, pop, marker } = obj;
+    const rootRect = root.getBoundingClientRect();
+    const dotRect = dot.getBoundingClientRect();
+
+    // mede pop
+    const wasHidden = !pop.classList.contains("is-openC");
+    if (wasHidden) pop.classList.add("is-openC");
+    const popRect = pop.getBoundingClientRect();
+    if (wasHidden) pop.classList.remove("is-openC");
+
+    const dotX = (dotRect.left - rootRect.left) + (dotRect.width/2);
+    const dotY = (dotRect.top  - rootRect.top)  + (dotRect.height/2);
+
+    const offset = 14;
+    const pad = 10;
+
+    function place(place){
+      let x = dotX, y = dotY;
+
+      if (place === "right"){
+        x = dotX + offset;
+        y = dotY - popRect.height/2;
+      } else if (place === "left"){
+        x = dotX - offset - popRect.width;
+        y = dotY - popRect.height/2;
+      } else if (place === "top"){
+        x = dotX - popRect.width/2;
+        y = dotY - offset - popRect.height;
+      } else {
+        x = dotX - popRect.width/2;
+        y = dotY + offset;
+      }
+
+      x = Math.max(pad, Math.min(x, rootRect.width  - popRect.width  - pad));
+      y = Math.max(pad, Math.min(y, rootRect.height - popRect.height - pad));
+      return { x, y };
+    }
+
+    const pref = marker.placement || "right";
+    const order = pref === "right" ? ["right","left","top","bottom"]
+                : pref === "left"  ? ["left","right","top","bottom"]
+                : pref === "top"   ? ["top","bottom","right","left"]
+                : ["bottom","top","right","left"];
+
+    const pos = place(order[0]);
+    pop.style.left = pos.x + "px";
+    pop.style.top  = pos.y + "px";
+  }
+
+  function updateVisibility(){
+    const active = getActiveVideo();
+    if (!active) return;
+
+    const t = active.currentTime || 0;
+    const frozen = active.dataset.revealed === "1";
+    const nearEnd = isNearEnd(active);
+
+    UI.forEach(({dot, pop, marker}) => {
+      let visible = false;
+
+      if (marker.mode === "always") visible = true;
+      else if (marker.mode === "end") visible = frozen || nearEnd;
+      else {
+        const from = typeof marker.showFrom === "number" ? marker.showFrom : 0;
+        const to   = typeof marker.showTo === "number" ? marker.showTo : from + 2;
+        visible = t >= from && t <= to;
+      }
+
+      dot.style.display = visible ? "grid" : "none";
+
+      if (!visible){
+        pop.classList.remove("is-openC");
+        dot.classList.remove("is-open");
+        dot.classList.add("is-pulse");
+      } else if (pop.classList.contains("is-openC")){
+        positionPop(marker.id);
+      }
+    });
+  }
+
+  videos.forEach(v => {
+    v.addEventListener("timeupdate", () => {
+      if (v.duration && v.duration-v.currentTime < .35) v.dataset.revealed="1";
+      if (v === getActiveVideo()) updateVisibility();
+    });
+  });
+
+  // ===== PLAY POR VIEWPORT (OBSERVA A SECTION!) =====
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const active = getActiveVideo();
+      if (!active) return;
+
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+        safePlay(active);
+      } else {
+        videos.forEach(v => safePause(v));
+      }
+    });
+  }, {
+    threshold: [0, 0.15, 0.35, 0.6, 1],
+    root: null,
+    rootMargin: "0px 0px -10% 0px"
+  });
+
+  io.observe(root);
+
+  // resize: pausa e tenta play no ativo se visível
+  let resizeTO;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTO);
+    resizeTO = setTimeout(() => {
+      videos.forEach(v => safePause(v));
+      updateVisibility();
+
+      const active = getActiveVideo();
+      if (!active) return;
+
+      const rect = root.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visible = rect.top < vh * 0.85 && rect.bottom > vh * 0.15;
+      if (visible) safePlay(active);
+    }, 120);
+  }, { passive: true });
+
+  // clique fora fecha tooltips
+  document.addEventListener("click", (e) => {
+    if (!root.contains(e.target)) return;
+    const isDot = e.target.classList && e.target.classList.contains("odvf-dot");
+    const isPop = e.target.closest && e.target.closest(".odvf-pop");
+    if (!isDot && !isPop) closeAll();
+  });
+
+  // iOS nudge
+  const nudge = () => {
+    const active = getActiveVideo();
+    if (!active) return;
+
+    const rect = root.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const visible = rect.top < vh * 0.85 && rect.bottom > vh * 0.15;
+    if (visible) safePlay(active);
+  };
+  window.addEventListener("touchstart", nudge, { passive: true });
+  window.addEventListener("click", nudge, { passive: true });
+
+  build();
+  updateVisibility();
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-d6d4500 elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="d6d4500" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- GSAP (para a animação do texto) -->
+
+<style>
+  :root{
+    --bg:#070708;
+    --text:rgba(255,255,255,.92);
+    --muted:rgba(255,255,255,.72);
+    --accent:#d21f2a;
+
+    --maxW: 1180px;
+    --padX: clamp(16px, 4vw, 28px);
+
+    --textPortraitOffset: -460px;
+  }
+
+  .opus-bleed{
+    width:100vw;
+    position:relative;
+    left:50%;
+    right:50%;
+    margin-left:-50vw;
+    margin-right:-50vw;
+    background: var(--bg);
+    overflow:hidden;
+  }
+
+  .opus-stage{
+    position:relative;
+    width:100%;
+    height:500px;
+    min-height:900px;
+    max-height:500px;
+  }
+
+  .opus-stage video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position: 30% center;
+    display:block;
+    background: var(--bg);
+  }
+
+  .opus-stage::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    background:
+      radial-gradient(120% 120% at 50% 20%, rgba(0,0,0,0) 48%, rgba(0,0,0,.58) 100%),
+      linear-gradient(90deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.10) 45%, rgba(0,0,0,.35) 100%);
+    opacity:.9;
+  }
+
+  .opus-content{
+    position:relative;
+    z-index:2;
+    height:100%;
+    width:min(var(--maxW), 100%);
+    margin:0 auto;
+    padding: 0 var(--padX);
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    align-items:center;
+  }
+
+  .opus-leftSpace{ min-height:1px; }
+
+  /* TEXTO: começa oculto (vamos revelar via GSAP) */
+  .opus-text{
+    justify-self:end;
+    width: min(640px, 46vw);
+    max-width: 720px;
+    padding:0;
+    border:0;
+    background:transparent;
+
+    opacity:0;
+    transform: translateX(-10px);
+    clip-path: inset(0 100% 0 0);
+    will-change: opacity, transform, clip-path;
+  }
+
+  /* (fallback caso GSAP não carregue) */
+  .opus-bleed.is-revealed .opus-text{
+    opacity:1;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+
+  .opus-kickerRow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 14px;
+  }
+  .opus-bar{
+    width:3px;
+    height:14px;
+    background: var(--accent);
+    border-radius: 99px;
+    flex:0 0 auto;
+  }
+  .opus-kicker{
+    margin:0;
+    font-size:12px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color: rgba(255,255,255,.78);
+  }
+
+  .opus-title{
+    margin:0 0 6px;
+    font-size: clamp(30px, 2.1vw, 50px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+    max-width: 42ch;
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+
+  /* linhas geradas via JS */
+  .opus-title .line{
+    display:block;
+    overflow:hidden;
+  }
+  .opus-title .line > span{
+    display:inline-block;
+    will-change: transform, opacity;
+  }
+
+  .opus-desc{
+    margin:0;
+    font-size: clamp(14px, 1.15vw, 18px);
+    line-height: 1.55;
+    color: rgba(255,255,255,.70);
+    max-width: 56ch;
+  }
+
+  @media (max-width: 860px){
+    .opus-content{
+      grid-template-columns: 1fr;
+      align-content:end;
+      padding-bottom: 26px;
+    }
+    .opus-leftSpace{ display:none; }
+    .opus-text{
+      justify-self:center;
+      width:min(680px, 92vw);
+      max-width:none;
+    }
+    .opus-title{
+      max-width: 18ch;
+      font-size: clamp(26px, 7vw, 38px);
+    }
+    .opus-stage::after{
+      background:
+        radial-gradient(120% 120% at 50% 20%, rgba(0,0,0,0) 40%, rgba(0,0,0,.70) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.55) 100%);
+    }
+  }
+
+  @media (max-width: 1024px) and (orientation: portrait){
+    .opus-content{
+      grid-template-columns: 1fr;
+      align-content:center;
+      padding-bottom: 0;
+    }
+    .opus-leftSpace{ display:none; }
+
+    .opus-text{
+      justify-self:center;
+      width:min(680px, 92vw);
+      max-width:none;
+      margin-top: var(--textPortraitOffset);
+    }
+
+    .opus-stage video{
+      object-position: 50% 45%;
+    }
+  }
+</style>
+<section class="opus-bleed" id="opusBleed">
+<div class="opus-stage">
+<video loop muted playsinline disablepictureinpicture id="opusVideo" preload="metadata" src="assets/darwin-5.mp4"></video>
+<div class="opus-content">
+<div class="opus-leftSpace"></div>
+<div aria-live="polite" class="opus-text">
+<div class="opus-kickerRow">
+<span aria-hidden="true" class="opus-bar"></span>
+<p class="opus-kicker">Sistema AquaBlock</p>
+</div>
+<h3 class="opus-title" id="opusTitle">
+         PROTEÇÃO EXTRA<br/>
+         CONTRA A AÇÃO DA ÁGUA.
+        </h3>
+<p class="opus-desc">
+         A <strong>Darwin</strong> conta com a tecnologia AquaBlock, um sistema de bloqueio que impede a migração de água pelo cabeamento, garantindo maior durabilidade e segurança da instalação.
+        </p>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+(() => {
+  const wrap  = document.getElementById('opusBleed');
+  const video = document.getElementById('opusVideo');
+  const text  = wrap?.querySelector('.opus-text');
+  const title = document.getElementById('opusTitle');
+
+  if (!wrap || !video || !text || !window.gsap) return;
+
+  /* ================= CONFIG ================= */
+  const TEXT_START_AFTER = 3; // ⬅️ SEGUNDOS após o vídeo iniciar
+  const IS_DESKTOP = window.matchMedia("(min-width: 1025px)");
+
+  let started  = false;
+  let revealed = false;
+  let timer    = null;
+
+  /* ============ PREPARA LINHAS DO TÍTULO ============ */
+  const buildTitleLines = () => {
+    if (title.dataset.ready === "1") return;
+
+    const parts = title.innerHTML
+      .split(/<br\s*\/?>/i)
+      .map(t => t.trim())
+      .filter(Boolean);
+
+    title.innerHTML = parts
+      .map(line => `<span class="line"><span>${line}</span></span>`)
+      .join("");
+
+    title.dataset.ready = "1";
+  };
+
+  /* ============ RESET TEXTO ============ */
+  const resetText = () => {
+    revealed = false;
+    clearTimeout(timer);
+    gsap.killTweensOf("*");
+
+    gsap.set(text, {
+      opacity: 0,
+      x: -28,
+      clipPath: "inset(0 100% 0 0)"
+    });
+
+    wrap.querySelectorAll('.opus-kickerRow, .opus-desc, .line > span')
+      .forEach(el => gsap.set(el, { opacity: 0, x: -18 }));
+  };
+
+  /* ============ REVELA TEXTO ============ */
+  const revealText = () => {
+    if (revealed) return;
+    revealed = true;
+
+    gsap.to(text, {
+      opacity: 1,
+      x: 0,
+      clipPath: "inset(0 0% 0 0)",
+      duration: 0.32,
+      ease: "power2.out"
+    });
+
+    const kicker = wrap.querySelector('.opus-kickerRow');
+    const desc   = wrap.querySelector('.opus-desc');
+    const lines  = title.querySelectorAll('.line > span');
+
+    if (kicker) {
+      gsap.to(kicker, {
+        opacity: 1,
+        x: 0,
+        duration: 0.22,
+        delay: 0.05,
+        ease: "power2.out"
+      });
+    }
+
+    lines.forEach((el, i) => {
+      gsap.to(el, {
+        opacity: 1,
+        x: 0,
+        duration: 0.26,
+        delay: 0.12 + (i * 0.06),
+        ease: "power2.out"
+      });
+    });
+
+    if (desc) {
+      gsap.to(desc, {
+        opacity: 1,
+        x: 0,
+        duration: 0.26,
+        delay: 0.32,
+        ease: "power2.out"
+      });
+    }
+  };
+
+  /* ============ OBSERVER ============ */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!IS_DESKTOP.matches) return;
+
+      if (entry.isIntersecting && !started) {
+        started = true;
+        resetText();
+        video.currentTime = 0;
+        video.play().catch(() => {});
+
+        // ⏱️ texto começa X segundos após o play
+        timer = setTimeout(revealText, TEXT_START_AFTER * 1000);
+      }
+    });
+  }, {
+    threshold: 0,
+    rootMargin: "0px 0px -25% 0px"
+  });
+
+  /* ============ INIT ============ */
+  buildTitleLines();
+  resetText();
+  io.observe(wrap);
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-b3ade1d elementor-hidden-desktop elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="b3ade1d" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<section class="sp-section" id="sistema-protecao">
+<div class="sp-wrapper">
+<!-- IMAGEM -->
+<div class="sp-col sp-left" data-anim="" style="--delay:0.05s;">
+<!-- Desktop -->
+<img alt="Sistema de proteção contra água" class="sp-img sp-img-desk" decoding="async" src="assets/darwin-6.png"/>
+<!-- Mobile / Tablet -->
+<img alt="Sistema de proteção contra água" class="sp-img sp-img-mb" decoding="async" src="assets/darwin-7.png"/>
+</div>
+<!-- TEXTO -->
+<div class="sp-col sp-right" data-anim="" style="--delay:0.15s;">
+<div class="sp-text">
+<div class="sp-eyebrow">
+<span class="sp-bar"></span>
+<span>Sistema Proteção</span>
+</div>
+<h2 class="sp-title">PROTEÇÃO EM DOBRO CONTRA A AÇÃO DA ÁGUA.</h2>
+<p class="sp-subtitle">
+          Composto pelo Dispositivo Anticondensação e o Cabo de Alta Densidade,
+          o bloqueio de infiltração oferece dupla proteção contra a umidade e o avanço da
+          água pelo cabo até o circuito eletrônico.
+        </p>
+</div>
+</div>
+</div>
+</section>
+<style>
+  /* ====== BASE DA SEÇÃO – FULL WIDTH ====== */
+  .sp-section {
+    background: #050608;
+    color: #ffffff;
+
+    /* full-bleed: ocupa a largura total da tela, mesmo em layout boxed */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+
+    padding: 0;
+    overflow: hidden; /* evita scroll horizontal por conta do truque acima */
+  }
+
+  .sp-wrapper {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 7vw;              /* respiro lateral no desktop */
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .sp-col {
+    position: relative;
+  }
+
+  /* base desktop */
+  .sp-left {
+    flex: 0 0 60%;
+  }
+
+  .sp-right {
+    flex: 0 0 40%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* bloco de texto mais compacto */
+  .sp-text {
+    max-width: 360px;
+    margin-left: 6vw;
+  }
+
+  /* ====== IMAGENS ====== */
+  .sp-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .sp-img-desk {
+    display: block;
+  }
+
+  .sp-img-mb {
+    display: none;
+  }
+
+  /* ====== TEXTO ====== */
+  .sp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: #f5f5f5;
+    margin-bottom: 10px;
+  }
+
+  .sp-bar {
+    display: inline-block;
+    width: 3px;
+    height: 20px;
+    background: #e42324;
+  }
+
+  .sp-title {
+    color: #ffff;
+    font-size: 30px;
+    line-height: 1.3;
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+
+  .sp-subtitle {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #d4d4d4;
+  }
+
+  /* ====== ANIMAÇÃO ====== */
+  .sp-section.sp-anim-enabled [data-anim] {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 0.8s ease-out,
+      transform 0.8s ease-out;
+    transition-delay: var(--delay, 0s);
+  }
+
+  .sp-section.sp-anim-enabled [data-anim].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ====== DESKTOP – PUXA A IMAGEM PRA EXTREMA ESQUERDA E AUMENTA UM POUCO ====== */
+  @media (min-width: 1025px) {
+    .sp-left {
+      flex: 0 0 65%;      /* imagem domina mais */
+      margin-left: -9.5vw;  /* cancela o padding e encosta na borda esquerda */
+    }
+
+    .sp-right {
+      flex: 0 0 35%;
+    }
+  }
+  
+  
+
+  /* ====== RESPONSIVO – TABLET/MOBILE ====== */
+  @media (max-width: 1024px) {
+    .sp-wrapper {
+      flex-direction: column;
+      padding: 0 0 40px;   /* sem padding lateral – libera a imagem */
+      gap: 24px;
+    }
+
+    .sp-left,
+    .sp-right {
+      flex: 1 1 auto;
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .sp-left {
+      order: 1;
+    }
+
+    .sp-right {
+      order: 2;
+      justify-content: center;
+      text-align: left;
+    }
+
+    /* troca imagem pra versão mobile/tablet */
+    .sp-img-desk {
+      display: none;
+    }
+    .sp-img-mb {
+      display: block;
+      width: 100vw;      /* pega a largura inteira da viewport */
+      max-width: 100vw;
+      margin: 0;         /* sem margem lateral */
+    }
+
+    /* texto com safe area lateral, sem afetar a imagem */
+    .sp-text {
+      max-width: 480px;
+      padding: 0 24px;
+      margin: 0 auto;
+      margin-left: 4vw;
+    }
+
+    .sp-title {
+      font-size: 22px;
+    }
+
+    .sp-subtitle {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .sp-text {
+      padding: 0 20px;
+      max-width: 100%;
+    }
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const section = document.querySelector("#sistema-protecao");
+    if (!section) return;
+
+    section.classList.add("sp-anim-enabled");
+
+    const items = section.querySelectorAll("[data-anim]");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      items.forEach((el) => observer.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add("is-visible"));
+    }
+  });
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-5b9d8f1 elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="5b9d8f1" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- ================= OPUS | IP67 HERO DESKTOP ================= -->
+<section aria-label="Sistema de proteção IP67 (Desktop)" class="opus-ip67-desk opus-bleed">
+<!-- BG -->
+<div aria-hidden="true" class="opus-ip67-desk__media">
+<img alt="" class="opus-ip67-desk__bg" decoding="async" loading="eager" src="assets/darwin-8.png"/>
+<span aria-hidden="true" class="opus-ip67-desk__shade"></span>
+</div>
+<!-- CONTENT -->
+<div class="opus-ip67-desk__wrap">
+<div class="opus-ip67-desk__content">
+<div class="opus-ip67-desk__kicker">
+<span aria-hidden="true" class="opus-bar"></span>
+<span>PROTEÇÃO</span>
+</div>
+<h2 class="opus-ip67-desk__title">ALTO GRAU DE PROTEÇÃO</h2>
+<p class="opus-ip67-desk__text">
+        Grau de proteção <strong>IP67</strong>, desenvolvido para resistir à chuva intensa,
+        umidade constante e contato direto com a água, garantindo desempenho seguro
+        em ambientes externos.
+      </p>
+</div>
+</div>
+</section>
+<style>
+  /* ====== OPUS | IP67 DESKTOP ONLY STYLES ====== */
+  .opus-bleed{
+    width:100vw;
+    position:relative;
+    left:50%;
+    right:50%;
+    margin-left:-50vw;
+    margin-right:-50vw;
+    overflow:hidden;
+    background:#070708;
+  }
+
+  .opus-ip67-desk{
+    position:relative;
+    min-height: clamp(560px, 72vh, 820px);
+    isolation:isolate;
+  }
+
+  .opus-ip67-desk__media{
+    position:absolute;
+    inset:0;
+    z-index:0;
+  }
+
+  .opus-ip67-desk__bg{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .opus-ip67-desk__shade{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background: linear-gradient(90deg,
+      rgba(0,0,0,.88) 0%,
+      rgba(0,0,0,.62) 40%,
+      rgba(0,0,0,.25) 65%,
+      rgba(0,0,0,0) 100%
+    );
+  }
+
+  .opus-ip67-desk__wrap{
+    position:relative;
+    z-index:1;
+    width:min(1180px, 100%);
+    margin-inline:auto;
+    padding-inline: clamp(16px, 4vw, 28px);
+    min-height: inherit;
+    display:flex;
+    align-items:center;
+  }
+
+  .opus-ip67-desk__content{
+    max-width: 560px;
+    padding-block: clamp(28px, 5vw, 64px);
+  }
+
+  .opus-ip67-desk__kicker{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom: 12px;
+    color: rgba(255,255,255,.72);
+    font-family: Poppins, system-ui, sans-serif;
+    font-weight:600;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    font-size: 12px;
+    line-height:1;
+  }
+
+  .opus-ip67-desk__bar{
+    width:26px;
+    height:2px;
+    background:#d21f2a;
+    border-radius:2px;
+    flex:0 0 auto;
+  }
+
+  .opus-ip67-desk__title{
+    margin:0 0 12px;
+    color: rgba(255,255,255,.92);
+    font-family: Poppins, system-ui, sans-serif;
+    font-weight:500;
+    line-height:1.1;
+    letter-spacing:-.02em;
+    font-size: clamp(26px, 2.2vw, 42px);
+  }
+
+  .opus-ip67-desk__text{
+    margin:0;
+    color: rgba(255,255,255,.72);
+    font-family: Poppins, system-ui, sans-serif;
+    font-size: clamp(14px, 1.05vw, 16px);
+    line-height:1.55;
+    max-width: 46ch;
+  }
+
+  .opus-ip67-desk__text strong{
+    color: rgba(255,255,255,.92);
+    font-weight:700;
+  }
+</style>
+<!-- ================= /OPUS | IP67 HERO DESKTOP ================= -->
+</div>
+</div>
+<div class="elementor-element elementor-element-b634e9a elementor-hidden-desktop elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="b634e9a" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- ============ OPUS | IP67 MOBILE+TABLET (NO CROP ON MOBILE) ============ -->
+<section aria-label="Proteção IP67" class="opus-ip67-imgonly opus-bleed">
+<div aria-hidden="true" class="opus-ip67-imgonly__media">
+<img alt="Iluminação externa com proteção IP67" decoding="async" loading="eager" src="assets/darwin-9.png"/>
+</div>
+</section>
+<style>
+  .opus-bleed{
+    width:100vw;
+    position:relative;
+    left:50%;
+    right:50%;
+    margin-left:-50vw;
+    margin-right:-50vw;
+    overflow:hidden;
+    background:#070708; /* fundo para quando usar contain */
+  }
+
+  .opus-ip67-imgonly{
+    position:relative;
+    display:block;
+    /* altura base */
+    min-height: 60svh;
+  }
+
+  .opus-ip67-imgonly__media{
+    position:absolute;
+    inset:0;
+    background:#070708;
+  }
+
+  .opus-ip67-imgonly__media img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit: cover;        /* padrão (tablet) */
+    object-position: center;
+  }
+
+  /* TABLET: preenche bonito */
+  @media (min-width: 768px) and (max-width: 1024px){
+    .opus-ip67-imgonly{ min-height: 55vh; }
+    .opus-ip67-imgonly__media img{ object-fit: cover; }
+  }
+
+  /* MOBILE: não corta (mostra inteiro) */
+  @media (max-width: 767px){
+    .opus-ip67-imgonly{
+      min-height: auto;           /* remove altura “forçada” */
+      height: auto;
+    }
+
+    .opus-ip67-imgonly__media{
+      position:relative;          /* deixa a altura vir da imagem */
+      inset:auto;
+    }
+
+    .opus-ip67-imgonly__media img{
+      height: auto;               /* altura real */
+      max-height: 92svh;          /* evita ficar maior que a tela */
+      object-fit: contain;        /* NÃO CORTA */
+      object-position: center;
+      margin: 0 auto;
+    }
+  }
+</style>
+<!-- ============ /OPUS | IP67 MOBILE+TABLET (NO CROP ON MOBILE) ============ -->
+</div>
+</div>
+<div class="elementor-element elementor-element-d788ac6 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="d788ac6" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<section class="cenarios-opus-section">
+<div class="cenarios-opus-wrapper">
+<!-- Fundo que troca (cenário) -->
+<div class="cenarios-opus-bg"></div>
+<!-- Produto fixo central (muda só por device) -->
+<picture class="cenarios-opus-produto">
+<source media="(max-width: 767px)" srcset="assets/darwin-10.png"/>
+<source media="(max-width: 1024px)" srcset="assets/darwin-11.png"/>
+<img alt="Spot de embutir" decoding="async" src="assets/darwin-12.png"/>
+</picture>
+<!-- Botões -->
+<div class="cenarios-opus-thumbs">
+<!-- GRAMA (inicial) -->
+<button class="cenarios-opus-thumb active" data-bg-desk="assets/darwin-13.png" data-bg-mob="assets/darwin-14.png" data-bg-tab="assets/darwin-13.png" type="button">
+<img alt="Cenário grama" decoding="async" src="assets/darwin-13.png"/>
+</button>
+<!-- SEIXO -->
+<button class="cenarios-opus-thumb" data-bg-desk="assets/darwin-16.png" data-bg-mob="assets/darwin-17.png" data-bg-tab="assets/darwin-16.png" type="button">
+<img alt="Cenário seixos" decoding="async" src="assets/darwin-16.png"/>
+</button>
+<!-- MADEIRA -->
+<button class="cenarios-opus-thumb" data-bg-desk="assets/darwin-19.png" data-bg-mob="assets/darwin-20.png" data-bg-tab="assets/darwin-19.png" type="button">
+<img alt="Cenário madeira" decoding="async" src="assets/darwin-19.png"/>
+</button>
+<!-- GRANITO -->
+<button class="cenarios-opus-thumb" data-bg-desk="assets/darwin-22.png" data-bg-mob="assets/darwin-23.png" data-bg-tab="assets/darwin-22.png" type="button">
+<img alt="Cenário granito" decoding="async" src="assets/darwin-22.png"/>
+</button>
+</div>
+</div>
+</section>
+<style>
+  .cenarios-opus-section{
+    width:100vw;
+    margin-left:50%;
+    transform:translateX(-50%);
+    overflow:hidden;
+    background:#000;
+  }
+
+.cenarios-opus-wrapper{
+  position:relative;
+  width:100%;
+  min-height:890px; /* DESKTOP: aqui você muda a altura */
+}
+
+
+  /* Fundo / cenário com transição suave */
+  .cenarios-opus-bg{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    /* Aqui mora a fluidez ✨ */
+    opacity:1;
+    transform: scale(1);
+    transition:
+      opacity 420ms cubic-bezier(.22,.61,.36,1),
+      transform 620ms cubic-bezier(.22,.61,.36,1);
+    will-change: opacity, transform;
+  }
+  .cenarios-opus-bg.is-fading{
+    opacity:0;
+    transform: scale(1.02);
+  }
+
+  /* Produto fixo */
+  .cenarios-opus-produto{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    max-width:60vw;
+    width:600px;
+    z-index:2;
+    pointer-events:none;
+  }
+  .cenarios-opus-produto img{ width:100%; height:auto; display:block; }
+
+  /* Thumbs */
+  .cenarios-opus-thumbs{
+    position:absolute;
+    top:50%;
+    right:4vw;
+    transform:translateY(-50%);
+    z-index:3;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    padding:10px;
+    border-radius:999px;
+    background:rgba(0,0,0,.85);
+    backdrop-filter: blur(6px);
+  }
+  .cenarios-opus-thumb{
+    border:0;
+    padding:0;
+    background:none;
+    cursor:pointer;
+    border-radius:999px;
+    overflow:hidden;
+    width:64px;
+    height:64px;
+    transition: transform 220ms ease, opacity 200ms ease, box-shadow 200ms ease;
+    opacity:.6;
+  }
+  .cenarios-opus-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cenarios-opus-thumb.active{
+    opacity:1;
+    transform:scale(1.05);
+    box-shadow: 0 0 0 2px #fff, 0 0 16px rgba(0,0,0,.7);
+  }
+  .cenarios-opus-thumb:hover:not(.active){ opacity:.9; transform:scale(1.03); }
+
+  @media (max-width:1024px){
+    .cenarios-opus-wrapper{ min-height:480px; }
+    .cenarios-opus-produto{ max-width:52vw; width:320px; }
+    .cenarios-opus-thumbs{ right:3vw; }
+    .cenarios-opus-thumb{ width:56px; height:56px; }
+  }
+
+  @media (max-width:767px){
+    .cenarios-opus-wrapper{ min-height:420px; }
+    .cenarios-opus-produto{ max-width:70vw; width:260px; }
+
+    .cenarios-opus-thumbs{
+      top:auto;
+      bottom:18px;
+      left:50%;
+      right:auto;
+      transform:translateX(-50%);
+      flex-direction:row;
+      padding:8px 10px;
+      gap:10px;
+      background:rgba(0,0,0,.9);
+    }
+    .cenarios-opus-thumb{ width:52px; height:52px; }
+  }
+
+  /* Acessibilidade: reduz animações se o user pedir */
+  @media (prefers-reduced-motion: reduce){
+    .cenarios-opus-bg{ transition:none; }
+    .cenarios-opus-thumb{ transition:none; }
+  }
+</style>
+<script>
+  (function () {
+    function getDevice() {
+      var w = window.innerWidth;
+      if (w <= 767) return "mob";
+      if (w <= 1024) return "tab";
+      return "desk";
+    }
+
+    function getUrlFromBtn(btn) {
+      var device = getDevice();
+      if (device === "mob") return btn.dataset.bgMob;
+      if (device === "tab") return btn.dataset.bgTab;
+      return btn.dataset.bgDesk;
+    }
+
+    function smoothSwap(bgEl, nextUrl) {
+      if (!nextUrl) return;
+
+      // Pré-carrega a imagem para evitar “piscada”
+      var img = new Image();
+      img.onload = function () {
+        // Fade-out
+        bgEl.classList.add("is-fading");
+
+        // Troca no meio do fade (timing casado com CSS)
+        window.setTimeout(function () {
+          bgEl.style.backgroundImage = 'url("' + nextUrl + '")';
+
+          // Fade-in
+          window.setTimeout(function () {
+            bgEl.classList.remove("is-fading");
+          }, 30);
+        }, 230);
+      };
+      img.src = nextUrl;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var section = document.querySelector(".cenarios-opus-section");
+      if (!section) return;
+
+      var bgEl = section.querySelector(".cenarios-opus-bg");
+      var buttons = section.querySelectorAll(".cenarios-opus-thumb");
+      if (!bgEl || !buttons.length) return;
+
+      // Inicial
+      var activeBtn = section.querySelector(".cenarios-opus-thumb.active") || buttons[0];
+      if (activeBtn && !activeBtn.classList.contains("active")) activeBtn.classList.add("active");
+      bgEl.style.backgroundImage = 'url("' + getUrlFromBtn(activeBtn) + '")';
+
+      // Clique
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (btn.classList.contains("active")) return;
+
+          buttons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+
+          var nextUrl = getUrlFromBtn(btn);
+          smoothSwap(bgEl, nextUrl);
+        });
+      });
+
+      // Resize: mantém o mesmo cenário, só troca a imagem por device, com transição
+      var resizeTimer;
+      window.addEventListener("resize", function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () {
+          var current = section.querySelector(".cenarios-opus-thumb.active") || buttons[0];
+          smoothSwap(bgEl, getUrlFromBtn(current));
+        }, 120);
+      });
+    });
+  })();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-76e5831 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="76e5831" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<section class="opus-angle">
+<div class="opus-angle__container">
+<!-- COLUNA TEXTO -->
+<div class="opus-angle__copy" data-anim="">
+<p class="opus-angle__kicker">
+<span aria-hidden="true" class="opus-angle__kickerBar"></span>
+        CONTROLE FINO. EFEITO GRANDE.
+      </p>
+<h2 class="opus-angle__title">
+        Ajuste o <span>ângulo</span> e mude o cenário.
+        <br class="opus-angle__br"/>
+        De <span>15°</span> a <span>45°</span> com precisão.
+      </h2>
+<p class="opus-angle__lead">
+        Um pequeno giro transforma a percepção do ambiente: mais recorte, mais profundidade, mais destaque onde importa.
+        No <strong>15°</strong>, você desenha o foco. No <strong>45°</strong>, você amplia a presença da luz.
+      </p>
+<ul class="opus-angle__bullets">
+<li><strong>15°</strong> para acentuar detalhes, texturas e pontos de interesse.</li>
+<li><strong>25° a 35°</strong> para equilíbrio: presença + elegância sem “estourar” o ambiente.</li>
+<li><strong>45°</strong> para preencher melhor áreas e criar uma iluminação mais distribuida.</li>
+</ul>
+</div>
+<!-- COLUNA VÍDEO INTERATIVO -->
+<div class="opus-scrub" data-anim="">
+<div class="opus-scrub__wrap">
+<video loop muted playsinline disablepictureinpicture class="opus-scrub__video" preload="metadata" src="assets/darwin-25.mp4" webkit-playsinline=""></video>
+<button aria-label="Voltar segurando" class="opus-scrub__arrow opus-scrub__arrow--left" type="button">
+<svg aria-hidden="true" class="opus-scrub__svg" viewbox="0 0 24 24">
+<path d="M14.5 5.5 L8.5 12 L14.5 18.5"></path>
+</svg>
+</button>
+<button aria-label="Avançar segurando" class="opus-scrub__arrow opus-scrub__arrow--right" type="button">
+<svg aria-hidden="true" class="opus-scrub__svg" viewbox="0 0 24 24">
+<path d="M9.5 5.5 L15.5 12 L9.5 18.5"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</section>
+<style>
+  :root{
+    --opus-red: #D30000;        /* vibrante */
+    --opus-red-hover: #FF2A2A;  /* mais claro no hover */
+    --opus-red-active: #8E0000; /* mais escuro no clique */
+
+    --white: #ffffff;
+    --white-70: rgba(255,255,255,.70);
+    --white-80: rgba(255,255,255,.80);
+    --white-88: rgba(255,255,255,.88);
+
+    --ease: cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* ===== SEÇÃO (sem fundo branco) ===== */
+  .opus-angle{
+    width: 100%;
+    padding: clamp(26px, 4.5vw, 64px) 0;
+    background: transparent;
+  }
+
+  /* Container: ocupa toda lateral do widget, sem “apertar” */
+  .opus-angle__container{
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: clamp(18px, 3vw, 42px);
+    align-items: center;
+  }
+
+  /* ===== FORÇA TEXTO A USAR TODA A LARGURA (fix do “apertado”) ===== */
+  .opus-angle,
+  .opus-angle__container,
+  .opus-angle__copy{
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .opus-angle__copy{
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .opus-angle__copy *{
+    max-width: 100%;
+  }
+
+  .opus-angle__title,
+  .opus-angle__lead,
+  .opus-angle__bullets,
+  .opus-angle__kicker{
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* ===== COPY (branco) ===== */
+  .opus-angle__copy{ color: var(--white); }
+
+  .opus-angle__kicker{
+    margin: 0 0 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 300 12px/1.1 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--white-70);
+  }
+
+  /* barrinha vermelha vertical */
+  .opus-angle__kickerBar{
+    width: 3px;
+    height: 16px;
+    border-radius: 99px;
+    background: var(--opus-red);
+    box-shadow: 0 0 18px rgba(211,0,0,.35);
+    flex: 0 0 auto;
+  }
+
+  .opus-angle__title{
+    margin: 0 0 14px;
+    font: 500 clamp(30px, 2.3vw, 52px)/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .opus-angle__title span{ color: var(--opus-red); }
+
+  .opus-angle__lead{
+    margin: 0 0 16px;
+    font: 500 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    color: var(--white-80);
+  }
+
+  .opus-angle__bullets{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .opus-angle__bullets li{
+    position: relative;
+    padding-left: 16px;
+    font: 500 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    color: var(--white-88);
+  }
+  .opus-angle__bullets li:before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .62em;
+    width: 8px;
+    height: 2px;
+    background: var(--opus-red);
+    border-radius: 99px;
+    box-shadow: 0 0 16px rgba(211,0,0,.28);
+  }
+
+  /* ===== JUSTIFICADO (texto + lista) ===== */
+  .opus-angle__lead,
+  .opus-angle__bullets li{
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  /* ===== VÍDEO ===== */
+  .opus-scrub{ width: 100%; }
+  .opus-scrub__wrap{
+    position: relative;
+    width: 100%;
+    height: clamp(360px, 62vh, 720px);
+    overflow: hidden;
+    border-radius: 18px;
+    background: #000;
+    box-shadow: 0 18px 45px rgba(0,0,0,.18);
+  }
+  .opus-scrub__video{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ===== SETAS MINIMALISTAS + “LUZ OSCILANDO” ===== */
+  .opus-scrub__arrow{
+    position: absolute;
+    top: 50%;
+    width: 64px;
+    height: 120px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    user-select:none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+
+    /* entrada */
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .45s ease, transform .45s var(--ease);
+  }
+  .opus-scrub__arrow--left{ left: 8px; }
+  .opus-scrub__arrow--right{ right: 8px; }
+
+  .opus-scrub__svg{ width: 34px; height: 34px; overflow: visible; }
+  .opus-scrub__svg path{
+    fill: none;
+    stroke: var(--opus-red);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .96;
+    transition: stroke .16s ease, filter .16s ease, transform .12s ease;
+    filter: drop-shadow(0 0 10px rgba(211,0,0,.18));
+  }
+
+  .opus-scrub__arrow:hover .opus-scrub__svg path{
+    stroke: var(--opus-red-hover);
+    filter: drop-shadow(0 0 16px rgba(255,42,42,.26));
+  }
+  .opus-scrub__arrow:active .opus-scrub__svg path{
+    stroke: var(--opus-red-active);
+    filter: drop-shadow(0 0 18px rgba(142,0,0,.28));
+    transform: scale(.98);
+  }
+
+  @keyframes opusGlowPulse{
+    0%   { filter: drop-shadow(0 0 10px rgba(211,0,0,.18)); opacity: .92; }
+    50%  { filter: drop-shadow(0 0 22px rgba(255,42,42,.30)); opacity: 1; }
+    100% { filter: drop-shadow(0 0 10px rgba(211,0,0,.18)); opacity: .92; }
+  }
+  @keyframes opusNudgeLeft{
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(-2px); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes opusNudgeRight{
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(2px); }
+    100% { transform: translateX(0); }
+  }
+
+  .opus-angle.is-visible .opus-scrub__arrow{
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+  .opus-angle.is-visible .opus-scrub__arrow--left{ transition-delay: .05s; }
+  .opus-angle.is-visible .opus-scrub__arrow--right{ transition-delay: .12s; }
+
+  .opus-angle.is-visible .opus-scrub__arrow--left .opus-scrub__svg path{
+    animation: opusGlowPulse 1.8s ease-in-out infinite, opusNudgeLeft 1.2s ease-in-out infinite;
+  }
+  .opus-angle.is-visible .opus-scrub__arrow--right .opus-scrub__svg path{
+    animation: opusGlowPulse 1.8s ease-in-out infinite 0.2s, opusNudgeRight 1.2s ease-in-out infinite 0.15s;
+  }
+
+  .opus-scrub__arrow:hover .opus-scrub__svg path,
+  .opus-scrub__arrow:active .opus-scrub__svg path{
+    animation: none;
+  }
+
+  /* ===== Entrada do texto também ===== */
+  [data-anim]{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .55s ease, transform .55s var(--ease);
+  }
+  .opus-angle.is-visible [data-anim]{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .opus-angle.is-visible .opus-angle__copy{ transition-delay: .03s; }
+  .opus-angle.is-visible .opus-scrub{ transition-delay: .10s; }
+
+  /* ===== RESPONSIVO ===== */
+  @media (max-width: 1024px){
+    .opus-angle__container{ grid-template-columns: 1fr; }
+    .opus-scrub__wrap{ height: clamp(320px, 56vh, 680px); border-radius: 16px; }
+    .opus-scrub__arrow{ width: 72px; height: 140px; }
+    .opus-scrub__svg{ width: 38px; height: 38px; }
+    .opus-angle__title{ font-size: clamp(28px, 5.2vw, 44px); }
+  }
+
+  /* MOBILE: ajusta quebra e garante 2 linhas no título */
+  @media (max-width: 767px){
+    .opus-scrub__wrap{ height: clamp(280px, 54vh, 620px); border-radius: 14px; }
+
+    /* título menor para caber em 2 linhas */
+    .opus-angle__title{
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    /* Ajuste da quebra: remove o <br> no mobile (para controlar melhor as linhas) */
+    .opus-angle__br{
+      display: none;
+    }
+
+    /* mobile: setas embaixo */
+    .opus-scrub__arrow{
+      top: auto;
+      bottom: 12px;
+      height: 72px;
+      width: 92px;
+      transform: translateY(28px);
+    }
+    .opus-angle.is-visible .opus-scrub__arrow{ transform: translateY(0); }
+    .opus-scrub__arrow--left{ left: 10px; }
+    .opus-scrub__arrow--right{ right: 10px; }
+  }
+</style>
+<script>
+(() => {
+  const section = document.querySelector(".opus-angle");
+  if (!section) return;
+
+  const video = section.querySelector(".opus-scrub__video");
+  const btnLeft  = section.querySelector(".opus-scrub__arrow--left");
+  const btnRight = section.querySelector(".opus-scrub__arrow--right");
+
+  const STEP = 1 / 30; // velocidade do “frame a frame”
+
+  let rafId = null;
+  let dir = 0; // -1 volta, +1 avança
+
+  function clampTime(t){
+    const dur = Number.isFinite(video.duration) ? video.duration : 0;
+    if (!dur) return 0;
+    return Math.min(Math.max(t, 0), Math.max(dur - 0.001, 0));
+  }
+
+  function tick(){
+    if (!dir) return;
+    
+    video.currentTime = clampTime(video.currentTime + (STEP * dir));
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startScrub(newDir){
+    dir = newDir;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function stopScrub(){
+    dir = 0;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  video.addEventListener("loadedmetadata", () => {
+
+    video.currentTime = 0.001;
+  });
+
+  [btnLeft, btnRight].forEach(btn => btn.addEventListener("click", e => e.preventDefault()));
+
+  // Mouse
+  btnLeft.addEventListener("mousedown", () => startScrub(-1));
+  btnRight.addEventListener("mousedown", () => startScrub(+1));
+  document.addEventListener("mouseup", stopScrub);
+  document.addEventListener("mouseleave", stopScrub);
+
+  // Pointer (mobile/tablet)
+  const opts = { passive: false };
+  btnLeft.addEventListener("pointerdown", (e) => { e.preventDefault(); startScrub(-1); }, opts);
+  btnRight.addEventListener("pointerdown", (e) => { e.preventDefault(); startScrub(+1); }, opts);
+
+  ["pointerup","pointercancel","pointerleave","pointerout"].forEach(ev => {
+    btnLeft.addEventListener(ev, stopScrub);
+    btnRight.addEventListener(ev, stopScrub);
+  });
+
+  window.addEventListener("scroll", stopScrub, { passive: true });
+
+  // Entrada ao chegar na sessão
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        section.classList.add("is-visible");
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.28 });
+
+  observer.observe(section);
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-ac0ecc1 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="ac0ecc1" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<section aria-label="Galeria" class="bleed-gallery">
+<div class="bleed-viewport">
+<div aria-hidden="true" class="bleed-fade bleed-fade--left"></div>
+<div aria-hidden="true" class="bleed-fade bleed-fade--right"></div>
+<div class="bleed-track" id="bleedTrack">
+<div class="bleed-slide"><button aria-label="Abrir imagem 1" class="bleed-card" data-index="0" type="button"></button></div>
+<div class="bleed-slide"><button aria-label="Abrir imagem 2" class="bleed-card" data-index="1" type="button"></button></div>
+<div class="bleed-slide"><button aria-label="Abrir imagem 3" class="bleed-card" data-index="2" type="button"></button></div>
+<div class="bleed-slide"><button aria-label="Abrir imagem 4" class="bleed-card" data-index="3" type="button"></button></div>
+<div class="bleed-slide"><button aria-label="Abrir imagem 5" class="bleed-card" data-index="4" type="button"></button></div>
+</div>
+</div>
+<div aria-label="Paginação" class="bleed-dots bleed-dots--outer" id="bleedDotsOuter"></div>
+</section>
+<!-- MODAL ZOOM -->
+<div aria-hidden="true" class="zoom-modal" id="zoomModal">
+<!-- ✅ backdrop real (div) -->
+<div aria-hidden="true" class="zoom-backdrop"></div>
+<button aria-label="Fechar" class="zoom-btn zoom-close" type="button">✕</button>
+<button aria-label="Anterior" class="zoom-btn zoom-prev" type="button">‹</button>
+<button aria-label="Próximo" class="zoom-btn zoom-next" type="button">›</button>
+<div aria-label="Visualização ampliada" aria-modal="true" class="zoom-stage" role="dialog">
+<img alt="" class="zoom-img" id="zoomImg"/>
+<div aria-label="Paginação do zoom" class="bleed-dots bleed-dots--zoom" id="bleedDotsZoom"></div>
+</div>
+</div>
+<style>
+  :root{ --vh: 1vh; }
+
+  .bleed-gallery{
+    --accent: #ff2d2d;
+    --dot: rgba(255,255,255,.92);
+
+    --card-w: clamp(300px, 62vw, 680px);
+    --card-h: clamp(320px, 52vh, 520px);
+    --radius: 22px;
+
+    --fade-w: clamp(80px, 12vw, 180px);
+    --bg: #000;
+
+    --gap: 24px;
+    --vpad: 20px;
+  }
+
+  @media (max-width: 1024px){
+    .bleed-gallery{
+      --card-w: clamp(260px, 62vw, 440px);
+      --card-h: clamp(240px, 42vh, 360px);
+      --fade-w: clamp(64px, 12vw, 150px);
+    }
+  }
+  @media (max-width: 768px){
+    .bleed-gallery{
+      --card-w: min(340px, 82vw);
+      --card-h: 240px;
+      --fade-w: 64px;
+      --gap: 16px;
+      --vpad: 14px;
+    }
+  }
+  @media (max-width: 420px){
+    .bleed-gallery{
+      --card-w: min(300px, 86vw);
+      --card-h: 220px;
+      --fade-w: 56px;
+    }
+  }
+
+  .bleed-viewport{
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bleed-track{
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: var(--vpad) calc(50vw - (var(--card-w) / 2));
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    background: transparent;
+    cursor: grab;
+    touch-action: pan-x;
+  }
+  .bleed-track::-webkit-scrollbar{ display:none; }
+  .bleed-track.is-dragging{ cursor: grabbing; scroll-behavior: auto; }
+
+  .bleed-slide{ flex: 0 0 auto; scroll-snap-align: center; }
+
+  .bleed-card{
+    width: var(--card-w);
+    height: var(--card-h);
+    border-radius: var(--radius);
+    border: 0;
+    padding: 0;
+    display: block;
+    cursor: pointer;
+    touch-action: pan-x;
+
+    background-color: rgba(255,255,255,.06);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .bleed-card:focus{ outline: 2px solid rgba(255,255,255,.35); outline-offset: 4px; }
+
+  .bleed-fade{
+    position:absolute; top:0; bottom:0;
+    width: var(--fade-w);
+    pointer-events:none;
+    z-index: 10;
+  }
+  .bleed-fade--left{
+    left:0;
+    background: linear-gradient(90deg, var(--bg) 0%, rgba(0,0,0,.92) 45%, rgba(0,0,0,0) 100%);
+  }
+  .bleed-fade--right{
+    right:0;
+    background: linear-gradient(270deg, var(--bg) 0%, rgba(0,0,0,.92) 45%, rgba(0,0,0,0) 100%);
+  }
+
+  .bleed-dots{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap: 10px;
+    user-select:none;
+  }
+  .bleed-dot{
+    width: 8px; height: 8px;
+    border-radius: 999px;
+    background: var(--dot);
+    opacity: .95;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: width .22s ease, background .22s ease, opacity .22s ease;
+  }
+  .bleed-dot.is-active{
+    width: 48px;
+    background: var(--accent);
+    opacity: 1;
+  }
+
+  .bleed-dots--outer{ margin-top: 18px; }
+  @media (max-width: 767px){ .bleed-dots--outer{ display:none; } }
+
+  /* =================== ZOOM MODAL =================== */
+  .zoom-modal{
+    position: fixed;
+    left: 0; top: 0;
+    width: 100vw;
+    height: 100vh;
+    height: calc(var(--vh) * 100);
+
+    background: rgba(0,0,0,.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+             env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .zoom-modal.active{ display: flex; }
+
+  .zoom-backdrop{
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    z-index: 1;
+  }
+
+  .zoom-stage{
+    position: relative;
+    z-index: 2;
+
+    width: min(1100px, 92vw);
+    height: min(760px, calc(var(--vh) * 86));
+
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: center;
+    gap: 14px;
+
+    padding: 10px 10px 6px;
+    overflow: hidden;
+  }
+
+  .zoom-img{
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 14px;
+    user-select: none;
+    -webkit-user-drag: none;
+    display: block;
+  }
+
+  .bleed-dots--zoom{ margin-bottom: 6px; }
+
+  .zoom-btn{
+    position: absolute;
+    z-index: 3;
+    background: none;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+    font-size: 34px;
+    opacity: .92;
+  }
+  .zoom-btn:hover{ opacity: 1; }
+  .zoom-close{ top: 18px; right: 22px; font-size: 28px; }
+  .zoom-prev{ left: 18px; top: 50%; transform: translateY(-50%); }
+  .zoom-next{ right: 18px; top: 50%; transform: translateY(-50%); }
+
+  @media (max-width: 1024px){
+    .zoom-stage{
+      width: min(980px, 94vw);
+      height: min(680px, calc(var(--vh) * 86));
+      gap: 12px;
+    }
+    .zoom-prev, .zoom-next{ font-size: 40px; }
+    .zoom-close{ font-size: 30px; top: 14px; right: 14px; }
+    .zoom-prev{ left: 10px; }
+    .zoom-next{ right: 10px; }
+  }
+</style>
+<script>
+(function(){
+  const track = document.getElementById('bleedTrack');
+  const dotsOuterWrap = document.getElementById('bleedDotsOuter');
+  const zoomModal = document.getElementById('zoomModal');
+  const zoomBackdrop = zoomModal ? zoomModal.querySelector('.zoom-backdrop') : null;
+  const zoomImg = document.getElementById('zoomImg');
+  const dotsZoomWrap = document.getElementById('bleedDotsZoom');
+
+  if(!track || !dotsOuterWrap || !zoomModal || !zoomImg || !dotsZoomWrap || !zoomBackdrop) return;
+
+  const slides = Array.from(track.querySelectorAll('.bleed-slide'));
+  const cards  = Array.from(track.querySelectorAll('.bleed-card'));
+  const total  = slides.length;
+
+  const images = [
+    "assets/darwin-26.png",
+    "assets/darwin-27.png",
+    "assets/darwin-28.png",
+    "assets/darwin-29.png",
+    "assets/darwin-30.png"
+  ];
+
+  cards.forEach((card, i) => {
+    card.style.backgroundImage = `url("${images[i]}")`;
+  });
+
+  /* ===== iPad: --vh + rotação sem “page zoom” ===== */
+  function setVh(){
+    document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+  }
+  setVh();
+
+  let vhTimer;
+  function stabilizeViewport(){
+    try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch(_) {}
+    const keepY = window.scrollY;
+
+    clearTimeout(vhTimer);
+    vhTimer = setTimeout(() => {
+      setVh();
+      window.scrollTo(0, keepY);
+
+      if (zoomModal.classList.contains('active')) {
+        zoomModal.style.display = 'none';
+        zoomModal.offsetHeight;
+        zoomModal.style.display = 'flex';
+      }
+    }, 80);
+  }
+
+  window.addEventListener('resize', stabilizeViewport, { passive:true });
+  window.addEventListener('orientationchange', stabilizeViewport, { passive:true });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', stabilizeViewport, { passive:true });
+
+  /* ===== Dots ===== */
+  function buildDots(container, onClick){
+    container.innerHTML = "";
+    const arr = [];
+    for(let i=0;i<total;i++){
+      const b = document.createElement('button');
+      b.type = "button";
+      b.className = "bleed-dot";
+      b.setAttribute('aria-label', `Ir para ${i+1} de ${total}`);
+      b.addEventListener('click', () => onClick(i));
+      container.appendChild(b);
+      arr.push(b);
+    }
+    return arr;
+  }
+
+  const dotsOuter = buildDots(dotsOuterWrap, (i)=> goTo(i, true));
+  const dotsZoom  = buildDots(dotsZoomWrap,  (i)=> showZoom(i));
+
+  let activeIndex = 0;
+  function setActiveDots(i){
+    activeIndex = i;
+    dotsOuter.forEach((d, idx)=> d.classList.toggle('is-active', idx === i));
+    dotsZoom.forEach((d, idx)=> d.classList.toggle('is-active', idx === i));
+  }
+
+  let isProgrammatic = false;
+  let progTimer;
+
+  function goTo(i, smooth){
+    const el = slides[i];
+    if(!el) return;
+
+    setActiveDots(i);
+
+    isProgrammatic = true;
+    clearTimeout(progTimer);
+    progTimer = setTimeout(()=>{ isProgrammatic = false; }, 320);
+
+    const left = el.offsetLeft - (track.clientWidth - el.clientWidth) / 2;
+    track.scrollTo({ left, behavior: smooth ? "smooth" : "auto" });
+  }
+
+  function getClosest(){
+    const tr = track.getBoundingClientRect();
+    const center = tr.left + tr.width/2;
+    let best = 0, dist = Infinity;
+
+    slides.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      const c = r.left + r.width/2;
+      const d = Math.abs(c - center);
+      if(d < dist){ dist = d; best = i; }
+    });
+    return best;
+  }
+
+  let scrollTimer;
+  track.addEventListener('scroll', () => {
+    if(!isProgrammatic) setActiveDots(getClosest());
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => goTo(getClosest(), true), 120);
+  }, { passive:true });
+
+  /* ===== Drag ===== */
+  let down = false;
+  let startX = 0;
+  let startLeft = 0;
+  let moved = 0;
+  let dragged = false;
+
+  function onDown(e){
+    down = true;
+    moved = 0;
+    dragged = false;
+    track.classList.add('is-dragging');
+    startX = e.clientX;
+    startLeft = track.scrollLeft;
+    try { track.setPointerCapture(e.pointerId); } catch(_) {}
+  }
+
+  function onMove(e){
+    if(!down) return;
+    const dx = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    if(moved > 6) dragged = true;
+    track.scrollLeft = startLeft - dx;
+  }
+
+  function onUp(){
+    if(!down) return;
+    down = false;
+    track.classList.remove('is-dragging');
+    goTo(getClosest(), true);
+  }
+
+  // drag no track (desktop + tablet)
+  track.addEventListener('pointerdown', onDown);
+  track.addEventListener('pointermove', onMove);
+  track.addEventListener('pointerup', onUp);
+  track.addEventListener('pointercancel', onUp);
+  track.addEventListener('mouseleave', onUp);
+
+  // ✅ IMPORTANTÍSSIMO:
+  // No MOUSE (desktop), NÃO inicia drag no card -> não mata o click (zoom abre).
+  // No TOUCH (tablet/mobile), inicia drag no card -> arrastar em cima da imagem funciona.
+  cards.forEach((card)=>{
+    card.addEventListener('pointerdown', (e)=>{
+      if (e.pointerType === 'mouse') return; // ✅ devolve o click do desktop
+      e.preventDefault();
+      onDown(e);
+    });
+    card.addEventListener('pointermove', (e)=>{
+      if (e.pointerType === 'mouse') return;
+      onMove(e);
+    });
+    card.addEventListener('pointerup', (e)=>{
+      if (e.pointerType === 'mouse') return;
+      onUp(e);
+    });
+    card.addEventListener('pointercancel', (e)=>{
+      if (e.pointerType === 'mouse') return;
+      onUp(e);
+    });
+  });
+
+  /* ===== Zoom ===== */
+  let zoomIndex = 0;
+
+  function preload(i){
+    const idx = (i + total) % total;
+    const im = new Image();
+    im.src = images[idx];
+  }
+
+  function openZoom(i){
+    zoomIndex = i;
+    zoomImg.src = images[zoomIndex];
+    zoomImg.alt = `Imagem ${zoomIndex+1}`;
+    zoomModal.classList.add('active');
+    zoomModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setActiveDots(zoomIndex);
+
+    preload(zoomIndex + 1);
+    preload(zoomIndex - 1);
+  }
+
+  function closeZoom(){
+    zoomModal.classList.remove('active');
+    zoomModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function showZoom(i){
+    zoomIndex = (i + total) % total;
+    zoomImg.src = images[zoomIndex];
+    zoomImg.alt = `Imagem ${zoomIndex+1}`;
+    setActiveDots(zoomIndex);
+
+    preload(zoomIndex + 1);
+    preload(zoomIndex - 1);
+  }
+
+  function nextZoom(){ showZoom(zoomIndex + 1); }
+  function prevZoom(){ showZoom(zoomIndex - 1); }
+
+  // ✅ Desktop: click volta a funcionar e abre zoom
+  cards.forEach((card, i)=>{
+    card.addEventListener('click', ()=>{
+      if(dragged) { dragged = false; return; }
+      openZoom(i);
+    });
+  });
+
+  zoomModal.querySelector('.zoom-close').addEventListener('click', closeZoom);
+  zoomModal.querySelector('.zoom-next').addEventListener('click', nextZoom);
+  zoomModal.querySelector('.zoom-prev').addEventListener('click', prevZoom);
+
+  // ✅ Fechar no iPad/tablet:
+  // 1) clique no backdrop
+  zoomBackdrop.addEventListener('pointerdown', closeZoom);
+  zoomBackdrop.addEventListener('click', closeZoom);
+
+  // 2) clique em qualquer lugar do modal que NÃO seja stage/img/dots/botões
+  zoomModal.addEventListener('click', (e)=>{
+    const insideStage = e.target.closest('.zoom-stage');
+    const isBtn = e.target.closest('.zoom-btn');
+    if(!insideStage && !isBtn) closeZoom();
+  });
+
+  document.addEventListener('keydown', (e)=>{
+    if(!zoomModal.classList.contains('active')) return;
+
+    if(['ArrowLeft','ArrowRight','Escape'].includes(e.key)) e.preventDefault();
+    if(e.key === 'Escape') closeZoom();
+    if(e.key === 'ArrowRight') nextZoom();
+    if(e.key === 'ArrowLeft') prevZoom();
+  }, { passive:false });
+
+  // não centraliza no load
+  window.addEventListener('resize', ()=> {
+    const r = track.getBoundingClientRect();
+    const near = r.top < window.innerHeight + 200 && r.bottom > -200;
+    if(!near) return;
+    goTo(getClosest(), false);
+  });
+
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-8fb9927 elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="8fb9927" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<div class="tabela-tecnica-container">
+<table class="tabela-tecnica">
+<thead>
+<!-- Linha do topo: título da coluna de características + imagens + SKU -->
+<tr>
+<th class="tt-head-label">Especificações dos<br/> Embutidos de solo</th>
+<th>
+<img alt="Produto 1" decoding="async" src="assets/darwin-31.png"/>
+<span class="tt-sku">OPS 89498</span>
+</th>
+<th>
+<img alt="Produto 2" decoding="async" src="assets/darwin-32.png"/>
+<span class="tt-sku">OPS 89504</span>
+</th>
+<th>
+<img alt="Produto 3" decoding="async" src="assets/darwin-33.png"/>
+<span class="tt-sku">OPS 89511</span>
+</th>
+<th>
+<img alt="Produto 4" decoding="async" src="assets/darwin-34.png"/>
+<span class="tt-sku">OPS 89528</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="tt-row-title" scope="row">Potência</th>
+<td>7W</td>
+<td>10W</td>
+<td>15W</td>
+<td>30W</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Grau de Proteção</th>
+<td>IP67</td>
+<td>IP67</td>
+<td>IP67</td>
+<td>IP67</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Fluxo Luminoso</th>
+<td>350lm</td>
+<td>490lm</td>
+<td>790lm</td>
+<td>1500lm</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Eficiência Luminosa</th>
+<td>50 lm/W</td>
+<td>49 lm/W</td>
+<td>52 lm/W</td>
+<td>50 lm/W</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Intensidade Luminosa</th>
+<td>1682 cd (-15°)/468 cd (-45°)</td>
+<td>1782 cd (-15°)/689 cd (-45°)</td>
+<td>6635 cd (-15°)/1440 cd (-45°)</td>
+<td>13223 cd (-15°)/2011 cd (-45°)</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Ângulo</th>
+<td>15° a 45°</td>
+<td>15° a 45°</td>
+<td>15° a 45°</td>
+<td>15° a 45°</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Alcance do Facho Luminoso</th>
+<td>2,8m</td>
+<td>3,6m</td>
+<td>6,3m</td>
+<td>11,5m</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Fator de Potência</th>
+<td>&gt;0.95</td>
+<td>&gt;0.95</td>
+<td>&gt;0.95</td>
+<td>&gt;0.95</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Temperatura de Cor</th>
+<td>3000K</td>
+<td>3000K</td>
+<td>3000K</td>
+<td>3000K</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">IRC</th>
+<td>&gt;90</td>
+<td>&gt;90</td>
+<td>&gt;90</td>
+<td>&gt;90</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Dimensão</th>
+<td>55 * 96mm</td>
+<td>65 * 102mm</td>
+<td>85 * 119mm</td>
+<td>115 * 142mm</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Codigo de barras</th>
+<td>7898696189498</td>
+<td>7898696189504</td>
+<td>7898696189511</td>
+<td>7898696189528</td>
+</tr>
+<!-- Você pode manter até ~10 linhas aqui -->
+</tbody>
+</table>
+</div>
+<style>
+.tabela-tecnica-container {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 20px;
+}
+
+/* ZERA QUALQUER BORDA NA TABELA E NAS CÉLULAS */
+.tabela-tecnica,
+.tabela-tecnica tr,
+.tabela-tecnica th,
+.tabela-tecnica td {
+  border: none !important;
+  outline: none !important;
+  border-spacing: 0;
+}
+
+/* CONFIGURAÇÃO BASE DA TABELA */
+.tabela-tecnica {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  background: #000;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+/* CÉLULAS */
+.tabela-tecnica th,
+.tabela-tecnica td {
+  padding: 12px 25px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* LINHAS INTERNAS (somente entre as linhas, sem moldura externa) */
+.tabela-tecnica tbody tr:not(:last-child) td,
+.tabela-tecnica tbody tr:not(:last-child) .tt-row-title {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Cabeçalho (linha das imagens + SKU) */
+.tabela-tecnica thead th {
+  font-weight: 500;
+  vertical-align: bottom;
+}
+
+.tabela-tecnica thead th img {
+  height: 75px;  /* aumenta aqui o tamanho das imagens */
+  width: auto;
+  display: block;
+  margin: 0 auto 6px auto;
+}
+
+.tt-sku {
+  font-size: 12px;
+  display: block;
+  opacity: 0.9;
+}
+
+/* Primeira coluna (nomes das características) */
+.tt-head-label {
+  text-align: left;
+  font-weight: 600;
+  padding-left: 10px;
+}
+
+.tt-row-title {
+  text-align: left;
+  font-weight: 500;
+  color: #ffffff;
+  opacity: 0.95;
+  max-width: 190px;
+  white-space: normal;
+}
+
+/* Zebrinha leve nas linhas */
+.tabela-tecnica tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .tabela-tecnica th,
+  .tabela-tecnica td {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .tabela-tecnica thead th img {
+    height: 60px;
+  }
+}
+</style>
+</div>
+</div>
+<div class="elementor-element elementor-element-363f443 elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="363f443" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<div class="tabela-tecnica-container">
+<table class="tabela-tecnica">
+<thead>
+<tr>
+<th class="tt-head-label">Especificaçõe dos<br/>Espetos de Jardim</th>
+<th>
+<img alt="Produto 1" decoding="async" src="assets/darwin-35.png"/>
+<span class="tt-sku">OPS 89399</span>
+</th>
+<th>
+<img alt="Produto 2" decoding="async" src="assets/darwin-36.png"/>
+<span class="tt-sku">OPS 89535</span>
+</th>
+<th>
+<img alt="Produto 3" decoding="async" src="assets/darwin-37.png"/>
+<span class="tt-sku">OPS 89542</span>
+</th>
+<th>
+<img alt="Produto 4" decoding="async" src="assets/darwin-38.png"/>
+<span class="tt-sku">OPS 89559</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="tt-row-title" scope="row">Potência</th>
+<td>3W</td>
+<td>7W</td>
+<td>10W</td>
+<td>15W</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Grau de Proteção</th>
+<td>IP67</td>
+<td>IP67</td>
+<td>IP67</td>
+<td>IP67</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Fluxo Luminoso</th>
+<td>180lm</td>
+<td>350lm</td>
+<td>490lm</td>
+<td>790lm</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Eficiência Luminosa</th>
+<td>60 lm/W</td>
+<td>50 lm/W</td>
+<td>49 lm/W</td>
+<td>52 lm/W</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Intensidade Luminosa</th>
+<td>358 cd</td>
+<td>1682 cd (-15°) / 468 cd (-45°)</td>
+<td>1780 cd (-15°) / 700 cd (-45°)</td>
+<td>6635 cd (-15°) / 1440 cd (-45°)</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Ângulo</th>
+<td>36°</td>
+<td>15° a 45°</td>
+<td>15° a 45°</td>
+<td>15° a 45°</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Alcance do Facho Luminoso</th>
+<td>2,5 m</td>
+<td>2,8 m</td>
+<td>3,6 m</td>
+<td>5,2 m</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Fator de Potência</th>
+<td>&gt;0.90</td>
+<td>&gt;0.95</td>
+<td>&gt;0.95</td>
+<td>&gt;0.95</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Temperatura de Cor</th>
+<td>3000K</td>
+<td>3000K</td>
+<td>3000K</td>
+<td>3000K</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">IRC</th>
+<td>&gt;90</td>
+<td>&gt;90</td>
+<td>&gt;90</td>
+<td>&gt;90</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Dimensão</th>
+<td>32 * 79 * 275mm</td>
+<td>42 * 96 * 393mm</td>
+<td>52 * 100* 397mm</td>
+<td>70 * 120* 483mm</td>
+</tr>
+<tr>
+<th class="tt-row-title" scope="row">Codigo de barras</th>
+<td>7898696189399</td>
+<td>7898696189535</td>
+<td>7898696189542</td>
+<td>7898696189559</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="elementor-element elementor-element-2ff13ee elementor-hidden-desktop elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="2ff13ee" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<div class="tt-mobile-only">
+<!-- ===== GRUPO 1 ===== -->
+<div class="tt-group">
+<h3 class="tt-group-title">Embutidos de Solo</h3>
+<div class="tt-acc" data-tt-acc="">
+<!-- CARD 1 - 7W | OPS 89498 -->
+<div class="tt-card">
+<button aria-expanded="false" class="tt-card__head" type="button">
+<span class="tt-left">
+<span class="tt-name">Darwin Solo</span>
+</span>
+<span class="tt-right">
+<span class="tt-sku-badge">OPS 89498</span>
+<span aria-hidden="true" class="tt-chevron">▾</span>
+</span>
+</button>
+<div class="tt-card__body">
+<ul class="tt-specs">
+<li class="tt-specs--img">
+<img alt="Produto" decoding="async" src="assets/darwin-31.png"/>
+</li>
+<li><span>Potência</span><strong>7W</strong></li>
+<li><span>Grau de Proteção</span><strong>IP67</strong></li>
+<li><span>Fluxo Luminoso</span><strong>350lm</strong></li>
+<li><span>Eficiência Luminosa</span><strong>50 lm/W</strong></li>
+<li><span>Intensidade Luminosa</span><strong>1682 cd (-15°) / 468 cd (-45°)</strong></li>
+<li><span>Ângulo</span><strong>15° a 45°</strong></li>
+<li><span>Alcance do Facho Luminoso</span><strong>2,8m</strong></li>
+<li><span>Fator de Potência</span><strong>&gt;0.95</strong></li>
+<li><span>Temperatura de Cor</span><strong>3000K</strong></li>
+<li><span>IRC</span><strong>&gt;90</strong></li>
+<li><span>Dimensão</span><strong>55 * 96mm</strong></li>
+<li><span>Código de Barras</span><strong>7898696189498</strong></li>
+</ul>
+</div>
+</div>
+<!-- CARD 2 - 10W | OPS 89504 -->
+<div class="tt-card">
+<button aria-expanded="false" class="tt-card__head" type="button">
+<span class="tt-left">
+<span class="tt-name">Darwin Solo</span>
+</span>
+<span class="tt-right">
+<span class="tt-sku-badge">OPS 89504</span>
+<span aria-hidden="true" class="tt-chevron">▾</span>
+</span>
+</button>
+<div class="tt-card__body">
+<ul class="tt-specs">
+<li class="tt-specs--img">
+<img alt="Produto" decoding="async" src="assets/darwin-32.png"/>
+</li>
+<li><span>Potência</span><strong>10W</strong></li>
+<li><span>Grau de Proteção</span><strong>IP67</strong></li>
+<li><span>Fluxo Luminoso</span><strong>490lm</strong></li>
+<li><span>Eficiência Luminosa</span><strong>49 lm/W</strong></li>
+<li><span>Intensidade Luminosa</span><strong>1782 cd (-15°) / 689 cd (-45°)</strong></li>
+<li><span>Ângulo</span><strong>15° a 45°</strong></li>
+<li><span>Alcance do Facho Luminoso</span><strong>3,6m</strong></li>
+<li><span>Fator de Potência</span><strong>&gt;0.95</strong></li>
+<li><span>Temperatura de Cor</span><strong>3000K</strong></li>
+<li><span>IRC</span><strong>&gt;90</strong></li>
+<li><span>Dimensão</span><strong>65 * 102mm</strong></li>
+<li><span>Código de Barras</span><strong>7898696189504</strong></li>
+</ul>
+</div>
+</div>
+<!-- CARD 3 - 15W | OPS 89511 -->
+<div class="tt-card">
+<button aria-expanded="false" class="tt-card__head" type="button">
+<span class="tt-left">
+<span class="tt-name">Darwin Solo</span>
+</span>
+<span class="tt-right">
+<span class="tt-sku-badge">OPS 89511</span>
+<span aria-hidden="true" class="tt-chevron">▾</span>
+</span>
+</button>
+<div class="tt-card__body">
+<ul class="tt-specs">
+<li class="tt-specs--img">
+<img alt="Produto" decoding="async" src="assets/darwin-33.png"/>
+</li>
+<li><span>Potência</span><strong>15W</strong></li>
+<li><span>Grau de Proteção</span><strong>IP67</strong></li>
+<li><span>Fluxo Luminoso</span><strong>790lm</strong></li>
+<li><span>Eficiência Luminosa</span><strong>52 lm/W</strong></li>
+<li><span>Intensidade Luminosa</span><strong>6635 cd (-15°) / 1440 cd (-45°)</strong></li>
+<li><span>Ângulo</span><strong>15° a 45°</strong></li>
+<li><span>Alcance do Facho Luminoso</span><strong>6,3m</strong></li>
+<li><span>Fator de Potência</span><strong>&gt;0.95</strong></li>
+<li><span>Temperatura de Cor</span><strong>3000K</strong></li>
+<li><span>IRC</span><strong>&gt;90</strong></li>
+<li><span>Dimensão</span><strong>85 * 119mm</strong></li>
+<li><span>Código de Barras</span><strong>7898696189511</strong></li>
+</ul>
+</div>
+</div>
+<!-- CARD 4 - 30W | OPS 89528 -->
+<div class="tt-card">
+<button aria-expanded="false" class="tt-card__head" type="button">
+<span class="tt-left">
+<span class="tt-name">Darwin Solo</span>
+</span>
+<span class="tt-right">
+<span class="tt-sku-badge">OPS 89528</span>
+<span aria-hidden="true" class="tt-chevron">▾</span>
+</span>
+</button>
+<div class="tt-card__body">
+<ul class="tt-specs">
+<li class="tt-specs--img">
+<img alt="Produto" decoding="async" src="assets/darwin-34.png"/>
+</li>
+<li><span>Potência</span><strong>30W</strong></li>
+<li><span>Grau de Proteção</span><strong>IP67</strong></li>
+<li><span>Fluxo Luminoso</span><strong>1500lm</strong></li>
+<li><span>Eficiência Luminosa</span><strong>50 lm/W</strong></li>
+<li><span>Intensidade Luminosa</span><strong>13223 cd (-15°) / 2011 cd (-45°)</strong></li>
+<li><span>Ângulo</span><strong>15° a 45°</strong></li>
+<li><span>Alcance do Facho Luminoso</span><strong>11,5m</strong></li>
+<li><span>Fator de Potência</span><strong>&gt;0.95</strong></li>
+<li><span>Temperatura de Cor</span><strong>3000K</strong></li>
+<li><span>IRC</span><strong>&gt;90</strong></li>
+<li><span>Dimensão</span><strong>115 * 142mm</strong></li>
+<li><span>Código de Barras</span><strong>7898696189528</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- ===== ESPAÇO ENTRE GRUPOS ===== -->
+<div class="tt-group-gap"></div>
+<!-- ===== GRUPO 2 ===== -->
+<div class="tt-group">
+<h3 class="tt-group-title">Espetos de Jardim</h3>
+<div class="tt-acc" data-tt-acc="">
+<!-- CARD 1 - 3W | OPS 89399 -->
+<div class="tt-card">
+<button aria-expanded="false" class="tt-card__head" type="button">
+<span class="tt-left">
+<span class="tt-name">Espetos Darwin</span>
+</span>
+<span class="tt-right">
+<span class="tt-sku-badge">OPS 89399</span>
+<span aria-hidden="true" class="tt-chevron">▾</span>
+</span>
+</button>
+<div class="tt-card__body">
+<ul class="tt-specs">
+<li class="tt-specs--img">
+<img alt="Produto" decoding="async" src="assets/darwin-35.png"/>
+</li>
+<li><span>Potência</span><strong>3W</strong></li>
+<li><span>Grau de Proteção</span><strong>IP67</strong></li>
+<li><span>Fluxo Luminoso</span><strong>180lm</strong></li>
+<li><span>Eficiência Luminosa</span><strong>60 lm/W</strong></li>
+<li><span>Intensidade Luminosa</span><strong>358 cd</strong></li>
+<li><span>Ângulo</span><strong>36°</strong></li>
+<li><span>Alcance do Facho Luminoso</span><strong>2,5 m</strong></li>
+<li><span>Fator de Potência</span><strong>&gt;0.90</strong></li>
+<li><span>Temperatura de Cor</span><strong>3000K</strong></li>
+<li><span>IRC</span><strong>&gt;90</strong></li>
+<li><span>Dimensão</span><strong>32 * 79 * 275 mm</strong></li>
+<li><span>Código de Barras</span><strong>7898696189399</strong></li>
+</ul>
+</div>
+</div>
+<!-- CARD 2 - 7W | OPS 89535 -->
+<div class="tt-card">
+<button aria-expanded="false" class="tt-card__head" type="button">
+<span class="tt-left">
+<span class="tt-name">Darwin Espeto</span>
+</span>
+<span class="tt-right">
+<span class="tt-sku-badge">OPS 89535</span>
+<span aria-hidden="true" class="tt-chevron">▾</span>
+</span>
+</button>
+<div class="tt-card__body">
+<ul class="tt-specs">
+<li class="tt-specs--img">
+<img alt="Produto" decoding="async" src="assets/darwin-36.png"/>
+</li>
+<li><span>Potência</span><strong>7W</strong></li>
+<li><span>Grau de Proteção</span><strong>IP67</strong></li>
+<li><span>Fluxo Luminoso</span><strong>350lm</strong></li>
+<li><span>Eficiência Luminosa</span><strong>50 lm/W</strong></li>
+<li><span>Intensidade Luminosa</span><strong>1682 cd (-15°) / 468 cd (-45°)</strong></li>
+<li><span>Ângulo</span><strong>15° a 45°</strong></li>
+<li><span>Alcance do Facho Luminoso</span><strong>2,8 m</strong></li>
+<li><span>Fator de Potência</span><strong>&gt;0.95</strong></li>
+<li><span>Temperatura de Cor</span><strong>3000K</strong></li>
+<li><span>IRC</span><strong>&gt;90</strong></li>
+<li><span>Dimensão</span><strong>42 * 96 * 393mm</strong></li>
+<li><span>Código de Barras</span><strong>7898696189535</strong></li>
+</ul>
+</div>
+</div>
+<!-- CARD 3 - 10W | OPS 89542 -->
+<div class="tt-card">
+<button aria-expanded="false" class="tt-card__head" type="button">
+<span class="tt-left">
+<span class="tt-name">Espeto Darwin</span>
+</span>
+<span class="tt-right">
+<span class="tt-sku-badge">OPS 89542</span>
+<span aria-hidden="true" class="tt-chevron">▾</span>
+</span>
+</button>
+<div class="tt-card__body">
+<ul class="tt-specs">
+<li class="tt-specs--img">
+<img alt="Produto" decoding="async" src="assets/darwin-37.png"/>
+</li>
+<li><span>Potência</span><strong>10W</strong></li>
+<li><span>Grau de Proteção</span><strong>IP67</strong></li>
+<li><span>Fluxo Luminoso</span><strong>490lm</strong></li>
+<li><span>Eficiência Luminosa</span><strong>49 lm/W</strong></li>
+<li><span>Intensidade Luminosa</span><strong>1780 cd (-15°) / 700 cd (-45°)</strong></li>
+<li><span>Ângulo</span><strong>15° a 45°</strong></li>
+<li><span>Alcance do Facho Luminoso</span><strong>3,6 m</strong></li>
+<li><span>Fator de Potência</span><strong>&gt;0.95</strong></li>
+<li><span>Temperatura de Cor</span><strong>3000K</strong></li>
+<li><span>IRC</span><strong>&gt;90</strong></li>
+<li><span>Dimensão</span><strong>52 * 100 H397mm</strong></li>
+<li><span>Código de Barras</span><strong>7898696189542</strong></li>
+</ul>
+</div>
+</div>
+<!-- CARD 4 - 15W | OPS 89559 -->
+<div class="tt-card">
+<button aria-expanded="false" class="tt-card__head" type="button">
+<span class="tt-left">
+<span class="tt-name">Espeto Darwin</span>
+</span>
+<span class="tt-right">
+<span class="tt-sku-badge">OPS 89559</span>
+<span aria-hidden="true" class="tt-chevron">▾</span>
+</span>
+</button>
+<div class="tt-card__body">
+<ul class="tt-specs">
+<li class="tt-specs--img">
+<img alt="Produto" decoding="async" src="assets/darwin-38.png"/>
+</li>
+<li><span>Potência</span><strong>15W</strong></li>
+<li><span>Grau de Proteção</span><strong>IP67</strong></li>
+<li><span>Fluxo Luminoso</span><strong>790lm</strong></li>
+<li><span>Eficiência Luminosa</span><strong>52 lm/W</strong></li>
+<li><span>Intensidade Luminosa</span><strong>6635 cd (-15°) / 1440 cd (-45°)</strong></li>
+<li><span>Ângulo</span><strong>15° a 45°</strong></li>
+<li><span>Alcance do Facho Luminoso</span><strong>5,2 m</strong></li>
+<li><span>Fator de Potência</span><strong>&gt;0.95</strong></li>
+<li><span>Temperatura de Cor</span><strong>3000K</strong></li>
+<li><span>IRC</span><strong>&gt;90</strong></li>
+<li><span>Dimensão</span><strong>70 * 120 * 483mm</strong></li>
+<li><span>Código de Barras</span><strong>7898696189559</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<style>
+/* ===== BASE ===== */
+.tt-mobile-only{
+  font-family: Poppins, sans-serif;
+  color:#fff;
+}
+
+/* ===== TITULO DO GRUPO ===== */
+.tt-group-title{
+  text-align: center;
+  color: #f1f1f1;
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  opacity: .95;
+}
+
+/* Espaço entre grupos (16–20px) */
+.tt-group-gap{
+  height: 20px;
+}
+
+/* ===== ACC ===== */
+.tt-acc{ width:100%; }
+
+/* ===== CARD ===== */
+.tt-card{
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+/* HEADER */
+.tt-card__head{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 14px;
+  background: rgba(0,0,0,0.28);
+  color:#fff;
+  border: none;
+  cursor: pointer;
+}
+
+.tt-left{ display:flex; flex-direction:column; align-items:flex-start; }
+.tt-name{ font-weight:600; font-size:14px; letter-spacing:.2px; }
+
+.tt-right{ display:flex; align-items:center; gap:10px; }
+
+.tt-sku-badge{
+  font-size:12px;
+  padding:6px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0);
+  white-space:nowrap;
+  opacity:.95;
+}
+
+.tt-chevron{
+  font-size: 16px;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform .22s ease;
+  opacity:.9;
+}
+
+/* BODY */
+.tt-card__body{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .28s ease;
+  background: rgba(0,0,0,0.20);
+}
+
+.tt-specs{
+  list-style:none;
+  margin:0;
+  padding:10px 14px 12px;
+}
+
+.tt-specs li{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  padding:10px 0;
+  border-top: 1px solid rgba(255,255,255,0.10);
+  font-size:13px;
+}
+
+.tt-specs li:first-child{ border-top:none; }
+.tt-specs span{ opacity:.85; }
+.tt-specs strong{ font-weight:600; white-space:nowrap; }
+
+/* ====== LINHA DA IMAGEM (corrigida) ====== */
+.tt-specs li.tt-specs--img{
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0 !important;
+  border-top: none !important;
+  padding: 18px 0 16px !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* imagem maior + central */
+.tt-specs li.tt-specs--img img{
+  height: 200px;
+  width: auto;
+  display: block;
+  margin: 0 auto !important;
+  opacity: 0.98;
+}
+
+/* separador discreto depois da imagem */
+.tt-specs li.tt-specs--img + li{
+  border-top: 1px solid rgba(255,255,255,0.10) !important;
+}
+
+/* ===== GLOW SÓ QUANDO SELECIONADO ===== */
+.tt-card.is-open{
+  border-color: rgba(211,0,0,0.55);
+  box-shadow:
+    0 0 0 1px rgba(211,0,0,0.35) inset,
+    0 0 14px rgba(211,0,0,0.25),
+    0 0 34px rgba(211,0,0,0.12);
+}
+
+/* Mobile micro ajustes */
+@media (max-width: 480px){
+  .tt-specs li{ font-size:12.5px; }
+  .tt-specs--img img{ height: 50px; }
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-tt-acc]').forEach((acc) => {
+    const cards = acc.querySelectorAll('.tt-card');
+
+    cards.forEach(card => {
+      const btn = card.querySelector('.tt-card__head');
+      const body = card.querySelector('.tt-card__body');
+      const chev = card.querySelector('.tt-chevron');
+      btn.setAttribute('aria-expanded', 'false');
+      body.style.maxHeight = 0;
+      chev.style.transform = 'rotate(0deg)';
+      card.classList.remove('is-open');
+    });
+
+    acc.addEventListener('click', function (e) {
+      const btn = e.target.closest('.tt-card__head');
+      if (!btn) return;
+
+      const card = btn.closest('.tt-card');
+      const body = card.querySelector('.tt-card__body');
+      const chev = card.querySelector('.tt-chevron');
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      cards.forEach(other => {
+        const obtn = other.querySelector('.tt-card__head');
+        const obody = other.querySelector('.tt-card__body');
+        const ochev = other.querySelector('.tt-chevron');
+        obtn.setAttribute('aria-expanded', 'false');
+        obody.style.maxHeight = 0;
+        ochev.style.transform = 'rotate(0deg)';
+        other.classList.remove('is-open');
+      });
+
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        body.style.maxHeight = body.scrollHeight + 'px';
+        chev.style.transform = 'rotate(180deg)';
+        card.classList.add('is-open');
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      cards.forEach(card => {
+        const btn = card.querySelector('.tt-card__head');
+        const body = card.querySelector('.tt-card__body');
+        if (btn.getAttribute('aria-expanded') === 'true') {
+          body.style.maxHeight = body.scrollHeight + 'px';
+        }
+      });
+    });
+  });
+});
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-fb5c965 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="fb5c965" data-widget_type="html.default">
+<div class="elementor-widget-container">
+
+<section class="opus-adapta">
+<div class="opus-adapta__wrap">
+<h2 class="opus-adapta__title">LUZ QUE SE ADAPTA</h2>
+<div class="opus-adapta__divider"></div>
+<p class="opus-adapta__text">
+      A <strong>linha Darwin</strong> foi desenvolvida para oferecer<br/> versatilidade e eficiência em projetos
+      de iluminação externa.
+    </p>
+<a aria-label="Conheça a linha Darwin" class="opus-adapta__btn" href="https://opusled.com.br/categoria-produto/uso-externo/darwin/">
+      Conheça mais da linha Darwin
+    </a>
+</div>
+</section>
+<style>
+  .opus-adapta__divider{
+  width: 350px;
+  height: 2px;
+  background: #d21f2a; /* vermelho Opus */
+  margin: 0 auto 26px; /* espaço entre título e texto */
+  border-radius: 2px;
+}
+
+   
+  .opus-adapta{
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    padding: clamp(64px, 2vw, 120px) 0;
+    color: #ffffff;
+  }
+
+  .opus-adapta__wrap{
+    max-width: 4180px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 28px);
+    text-align: center;
+  }
+
+  .opus-adapta__title{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300; /* solicitado */
+    font-size: clamp(30px, 10vw, 60px);
+    letter-spacing: 0.04em;
+    margin: 0 0 20px;
+    color: #ffffff;
+  }
+
+  .opus-adapta__text{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    max-width: 720px;
+    margin: 0 auto 36px;
+  }
+
+  .opus-adapta__btn{
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: #ffffff;
+    padding: 14px 34px;
+    border: 1px solid #d21f2a;
+    border-radius: 999px;
+    text-decoration: none;
+
+    transition: 
+      background .3s ease,
+      color .3s ease,
+      transform .3s ease;
+  }
+
+  .opus-adapta__btn:hover{
+    background: #d21f2a;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px){
+    .opus-adapta__wrap{
+      text-align: center;
+    }
+
+    .opus-adapta__text{
+      max-width: 100%;
+    }
+  }
+</style>
+</div>
+</div><style>.opus-angle .opus-angle__copy{min-width:0}.opus-adapta__divider{max-width:100%}
+.opus-angle__container,.tt-mobile-only,.tabela-tecnica-container{
+ width:calc(100% - 2 * clamp(20px,4vw,64px));margin-inline:auto;
+}
+.opus-angle__container{max-width:1152px;column-gap:36px}
+.opus-scrub{min-width:0}
+.tabela-tecnica-container{max-width:1024px}
+.tabela-tecnica{width:100%;table-layout:fixed}
+.tabela-tecnica th,.tabela-tecnica td{padding-inline:6px;white-space:normal;font-size:12px;line-height:21px}
+.tabela-tecnica th:first-child{width:17%}
+.tabela-tecnica thead th img{height:54px}
+.tt-mobile-only{max-width:720px}
+@media(max-width:1024px){.opus-angle__container{max-width:720px;grid-template-columns:minmax(0,1fr)}}
+</style><script src="../js/video-loop.js"></script></body></html>

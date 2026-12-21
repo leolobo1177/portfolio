@@ -1,0 +1,39 @@
+/* V72 | hero closer to target reference: larger emblem above the name, with depth. */
+#inicio .victory-heading{top:52%;left:10%;width:80%;}
+#inicio .victory-specialties{margin-top:16px;}
+#inicio .victory-bottom{bottom:5.25%;}
+#inicio .victory-name-art{transform:scaleY(1.18);}
+@media(min-width:1300px){#inicio .victory-heading{top:53%;left:12%;width:76%;}}
+@media(max-width:700px){#inicio .victory-heading{top:54%;left:5%;width:90%;}#inicio .victory-bottom{bottom:8%;}}
+@media(max-height:500px) and (min-width:701px){#inicio .victory-heading{top:46%;}}
+
+/* V76 | Clean emblem: no luminous halo, no colored drop-shadows.
+   The existing scroll-driven transform remains on the outer #brand.
+   Only the image planes react to the same smoothed pointer as the title. */
+.brand{transform-style:preserve-3d;perspective:1200px;}
+html:is([data-brand-state="hero"],[data-brand-state="forming"]) .brand::before{content:none;display:none}
+html:is([data-brand-state="hero"],[data-brand-state="forming"]) .brand-fill{filter:none}
+html[data-brand-state="hero"] .brand-fill{
+  transform:translate3d(calc(var(--brand-mx,0)*-21px),calc(var(--brand-my,0)*-14px),0)
+    rotateY(calc(var(--brand-mx,0)*9deg)) rotateX(calc(var(--brand-my,0)*-7deg));
+  transform-origin:center;will-change:transform;
+}
+html[data-brand-state="hero"] .brand-ghost{
+  opacity:.26;filter:brightness(.30) saturate(.35);
+  transform:translate3d(calc(6px + var(--brand-mx,0)*-13px),calc(8px + var(--brand-my,0)*-8px),-12px)
+    rotateY(calc(var(--brand-mx,0)*9deg)) rotateX(calc(var(--brand-my,0)*-7deg)) scale(.985);
+  transform-origin:center;will-change:transform;
+}
+html[data-brand-state="forming"] .brand-fill{transform:none;transition:transform .18s ease-out}
+html[data-brand-state="forming"] .brand-ghost{opacity:0;filter:none;transform:none}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){
+  html[data-brand-state="hero"] .brand-fill{transform:none;will-change:auto}
+  html[data-brand-state="hero"] .brand-ghost{transform:translate(6px,8px) scale(.985);will-change:auto}
+}
+
+/* Keep the handwritten SVG words subordinate to the large titles. */
+#main .statement-graffiti{filter:drop-shadow(0 3px 8px rgba(0,0,0,.10));}
+#main .statement-graffiti--criativa{top:36%;width:min(22%,250px);}
+#main .statement-graffiti--design{top:71%;width:min(25%,290px);}
+@media(max-width:1100px){#main .statement-graffiti--criativa{width:min(24%,220px)}#main .statement-graffiti--design{width:min(28%,250px)}}
+@media(max-width:719px){#main .statement-graffiti--criativa{top:40%;width:min(31%,150px)}#main .statement-graffiti--design{top:72%;width:min(34%,170px)}}

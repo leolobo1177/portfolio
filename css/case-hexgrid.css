@@ -1,0 +1,46 @@
+/* V39 — fundo hexagonal exclusivo das fichas de projeto, sem interferir na capa. */
+.project-dialog{--case-base:#061327;--case-btn:#152e50;--case-btn-active:#206bce;--case-btn-hover:#255b98;color-scheme:dark}
+.project-dialog[data-case-theme=dark]{--case-base:#061327;--case-btn:#152e50;--case-btn-active:#206bce;--case-btn-hover:#255b98;color-scheme:dark}
+.project-dialog:not(.is-travel){background:var(--case-base)}
+.project-dialog .case-hexgrid{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:transparent}
+.case-hexgrid .hex-visual,.case-hexgrid canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.case-hexgrid .gpu{opacity:0}.case-hexgrid .gpu.ready{opacity:1}
+.project-dialog.is-travel .case-hexgrid,.project-dialog:not([open]) .case-hexgrid{visibility:hidden}
+.project-dialog .project-modal-shell{position:relative;z-index:1;background:none}
+.project-dialog[data-case-theme=dark] .project-modal-shell{background-image:none}
+.project-dialog #project-modal-link[hidden],.project-dialog #project-link-note[hidden]{display:none!important}
+.project-dialog.case-web #project-modal-link:not([hidden]){display:flex;width:100%;justify-content:center;align-items:center;text-align:center;min-height:48px}
+/* Corrige a cascata anterior (:hover:not([aria-current=true])) e o hover persistente do toque. */
+.project-dialog .case-navigation button[aria-pressed]{background:var(--case-btn);color:#fff;border:0;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.project-dialog .case-navigation button[aria-pressed=true]{background:var(--case-btn-active);color:#fff}
+.project-dialog .case-navigation button[aria-pressed=false]:hover:not([aria-current=true]){background:var(--case-btn);color:#fff}
+.project-dialog .case-navigation button[aria-pressed=true]:hover{background:var(--case-btn-active);color:#fff}
+@media(hover:hover) and (pointer:fine){.project-dialog .case-navigation button[aria-pressed=false]:hover:not([aria-current=true]){background:var(--case-btn-hover);color:#fff}}
+.project-dialog .case-navigation button[aria-pressed]:active{background:#2675c7;color:#fff}
+.project-dialog .case-navigation button[aria-pressed]:focus-visible{color:#fff;outline:none;box-shadow:inset 0 0 0 3px #99dfff;filter:brightness(1.12)}
+@media(max-width:900px){.project-dialog.case-web .case-navigation{grid-template-columns:repeat(2,minmax(0,1fr))}.project-dialog.case-web #project-modal-link:not([hidden]){width:100%}}
+
+
+
+/* V42 — recorte verdadeiro no banner, sem placa opaca. O canvas permanece atrás da capa. */
+.project-dialog {--case-cut-ink:#89ceff;--case-cut-accent:#43bfff;--case-cut-half:clamp(100px,14vw,160px);--case-cut-depth:clamp(36px,5vw,56px)}
+.project-dialog[data-case-theme=dark]{--case-cut-ink:#89ceff;--case-cut-accent:#43bfff}
+.project-dialog .case-cover-stage{position:relative;isolation:isolate;background:transparent}
+.project-dialog .project-modal-visual{clip-path:polygon(0 0,100% 0,100% 100%,calc(50% + var(--case-cut-half) * .7625) 100%,calc(50% + var(--case-cut-half) * .4625) calc(100% - var(--case-cut-depth) * .875),calc(50% - var(--case-cut-half) * .4625) calc(100% - var(--case-cut-depth) * .875),calc(50% - var(--case-cut-half) * .7625) 100%,0 100%);position:relative}
+.case-cut-edge{position:absolute;inset:auto 0 0;height:var(--case-cut-depth);display:flex;align-items:flex-end;justify-content:center;pointer-events:none;z-index:2}
+.case-cut-edge::before,.case-cut-edge::after{content:'';flex:1;height:1px;background:var(--case-cut-ink);opacity:.65}
+.case-cut-edge svg{width:calc(var(--case-cut-half) * 2);height:100%;overflow:visible;flex:none;fill:none}
+.case-cut-outline{stroke:var(--case-cut-ink);stroke-width:1.4;opacity:.9}
+.case-cut-accent{stroke:var(--case-cut-accent);stroke-width:2.5}
+.case-cut-ticks{stroke:var(--case-cut-ink);stroke-width:1.5;opacity:.65}
+.project-dialog[data-case-theme=dark] .case-cut-accent{filter:drop-shadow(0 0 4px #26aaff)}
+.case-scroll-trigger{position:absolute;z-index:3;bottom:0;left:50%;transform:translateX(-50%);width:58px;height:calc(var(--case-cut-depth) * .875);display:grid;place-items:center;padding:0;background:none;border:0;color:var(--case-cut-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.case-scroll-trigger svg{width:30px;height:30px;animation:case-chevron 1.6s ease-in-out infinite}
+.case-scroll-trigger:hover,.case-scroll-trigger:focus-visible{color:var(--case-cut-accent)}
+.case-scroll-trigger:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+@keyframes case-chevron{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media(max-width:600px){.case-scroll-trigger{width:44px;height:34px}.case-scroll-trigger svg{width:24px;height:24px}.case-cut-ticks{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.case-scroll-trigger svg{animation:none}}
+/* Cor do fundo visível mesmo quando o canvas ainda não foi inicializado. */
+.project-dialog:not(.is-travel){background:var(--case-base)}
+.project-dialog .case-hexgrid{clip-path:none}

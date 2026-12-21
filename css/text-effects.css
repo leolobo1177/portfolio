@@ -1,0 +1,14 @@
+/* V33 — animações de texto independentes do layout e do navbar. */
+:root{--text-reveal-blue:#1376ed}
+[data-text-fx-state="pending"]{opacity:0!important}
+fx-unit{position:relative;display:inline-block;max-width:100%;vertical-align:baseline;white-space:inherit;text-align:inherit}
+fx-unit.fx-block{display:block;width:100%}
+fx-source{display:inline;white-space:inherit}
+fx-unit.fx-concealed>fx-source{opacity:0}
+fx-ink{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none;user-select:none;white-space:inherit;text-align:inherit;font:inherit;letter-spacing:inherit;color:inherit;text-transform:inherit;line-height:inherit}
+fx-bar{position:absolute;inset:-.025em -.035em;display:block;background:var(--text-reveal-blue);z-index:8;transform:scaleX(0);transform-origin:left center;pointer-events:none;will-change:transform}
+.fx-svg-host{position:relative}
+.fx-svg-host.fx-svg-concealed>svg{opacity:0}
+.fx-svg-host>fx-bar{inset:0 0 -20%}
+@media(max-width:700px){.fx-svg-host>fx-bar{bottom:-80%}}
+@media(prefers-reduced-motion:reduce){[data-text-fx-state="pending"]{opacity:1!important}fx-unit.fx-concealed>fx-source,.fx-svg-host.fx-svg-concealed>svg{opacity:1}fx-bar,fx-ink{display:none!important}}

@@ -1,0 +1,22 @@
+/* Responsive device view: the LP keeps its own natural scroll and scripts. */
+.project-dialog .lp-preview{width:100%;min-width:0;line-height:normal;background:var(--case-base);border:1px solid var(--case-line);isolation:isolate}
+.lp-preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;background:#091a32;scroll-margin-top:var(--case-sticky-top);border-bottom:1px solid #6287b355}
+.lp-preview-modes{display:flex;gap:3px}
+#case-gallery .lp-preview-toolbar button{cursor:pointer;font:700 12px/1.2 Arial,sans-serif;color:#e0eeff;background:transparent;border:1px solid transparent;padding:9px 12px;min-height:44px;border-radius:0;white-space:nowrap;touch-action:manipulation}
+#case-gallery .lp-preview-toolbar button[aria-pressed=true]{border-color:#72bcff;background:#204fa3;color:#fff}
+#case-gallery .lp-preview-toolbar button:hover{background:#244c83;color:#fff}
+#case-gallery .lp-preview-toolbar button:focus-visible{outline:2px solid #9ce8ff;outline-offset:1px}
+.lp-preview-stage{width:100%;height:clamp(340px,72dvh,820px);display:flex;justify-content:center;overflow:hidden;background:#07101e}
+.lp-preview-viewport{position:relative;flex:none;height:100%;max-width:100%;overflow:hidden;background:#fff}
+.lp-preview-frame{position:absolute;inset:0;border:0;max-width:none;max-height:none;background:#fff;display:block;transform-origin:0 0}
+.lp-preview-status{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;background:#091a32;color:#e0eeff;font:14px/1.5 Arial,sans-serif;text-align:center;pointer-events:none}
+.lp-preview-status[hidden]{display:none}
+.lp-preview-hint{font:12px/1.4 Arial,sans-serif;margin:0;padding:9px 12px;color:var(--case-muted)}
+@media(max-width:900px){
+ .lp-preview-stage{height:clamp(290px,65dvh,650px)}
+ #case-gallery .lp-preview-toolbar button{padding:8px 10px}
+}
+@media(max-width:360px){
+ .lp-preview-toolbar{padding:5px;gap:3px}
+ #case-gallery .lp-preview-toolbar button{font-size:11px;padding:6px}
+}

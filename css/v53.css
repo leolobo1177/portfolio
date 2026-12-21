@@ -1,0 +1,56 @@
+/* V53: centralização das seções, Silver original e popups por tópicos. */
+#main #sobre.about-section,#main #projetos.projects-section,.portfolio-finale{--silver-base:#ededed}
+#main #sobre.about-section{background:var(--silver-base)}
+.portfolio-finale{background:var(--silver-base)}
+#main #projetos.projects-section,#main #contato.contact-section{background:transparent}
+#sobre.about-section::before{display:none}
+#sobre .about-trace,.finale-trace,.project-dialog .case-hexgrid{opacity:1;mix-blend-mode:normal;filter:none}
+.project-dialog[data-case-theme=light]{--case-base:#ededed}
+#sobre .about-head,#habilidades .skills-head,#projetos .projects-heading{display:block;text-align:center;width:100%;padding-bottom:clamp(12px,2vw,28px)}
+#sobre .about-head h2,#habilidades .skills-head h2,#projetos .projects-heading h2,#contato .contact-heading h2{white-space:nowrap;max-width:100%;margin-inline:auto;line-height:1.03;text-align:center}
+#sobre .about-head h2{font-size:clamp(34px,6vw,92px)}
+#habilidades .skills-head h2{font-size:clamp(19px,4.5vw,65px)}
+#projetos .projects-heading h2{font-size:clamp(22px,5.1vw,84px)}
+#contato .contact-heading h2{font-size:clamp(19px,4.7vw,94px)}
+#habilidades .skills-head .skills-kicker{justify-self:auto;text-align:center;margin:0 0 12px}
+#projetos .projects-heading>div{width:100%;min-width:0}
+#projetos .projects-toolbar{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+#projetos .project-filters{display:flex;justify-content:center;flex-wrap:wrap;width:100%}
+#projetos .project-filters button{flex:0 0 auto;width:auto}
+#projetos .projects-footer{justify-content:center;text-align:center}
+#sobre .about-stage{display:block;max-width:1240px;margin:0 auto}
+#sobre .about-gallery{height:clamp(350px,39vw,640px);width:100%;margin:0 auto;--slice-gap:8px}
+#sobre .about-bottom{justify-content:center;text-align:center}
+#sobre .about-bottom>span:first-child{display:none}
+#sobre .about-card .about-slice-caption{opacity:1;transform:none;max-width:calc(100% - 34px);bottom:14px;padding:9px 16px}
+#sobre .about-card:not(.is-active) .about-slice-caption{left:9px;max-width:calc(100% - 18px);padding:9px 10px}
+#sobre .about-card:not(.is-active) .about-slice-caption strong{font-size:clamp(13px,1.8vw,25px);overflow-wrap:normal}
+#sobre .about-card:not(.is-active) .about-slice-caption small,#sobre .about-card:not(.is-active) .about-slice-caption>span{display:none}
+.about-dialog-header{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding-bottom:12px}
+.about-dialog-header>div{grid-column:2;text-align:center}
+.about-dialog-header h3{white-space:nowrap;text-align:center;font-size:clamp(23px,3.1vw,44px)}
+.about-dialog-header .about-dialog-close{grid-column:3;justify-self:end}
+.about-dialog-tabs{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;flex:none;padding:12px 0 14px;border-bottom:1px solid #8bbaf12e}
+.about-topic-tab,.project-brach-link{appearance:none;border:0;background:#142f50;color:#edf6ff;font:700 13px/1.2 Arial,sans-serif;min-height:40px;padding:10px 18px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.about-topic-tab[aria-selected=true]{background:#1765be;color:#fff;box-shadow:inset 0 -3px #92d5ff}
+.about-topic-tab:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(hover:hover){.about-topic-tab:hover{background:#235f9e}}
+.about-topic-title{font:800 clamp(19px,2vw,29px)/1.15 Arial,sans-serif;color:#fff;margin:0}
+.about-dialog-copy{gap:13px}
+.about-dialog-body{flex:1 1 auto;min-height:0}
+.project-brach-link{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;text-decoration:none;width:100%}
+.project-brach-link[hidden]{display:none!important}
+.cover-brach>img{object-fit:contain!important;background:#0b1a30}
+/* Only decorative loops are paused; entrances and actual controls remain intact. */
+.fx-offscreen .moving-light,.fx-offscreen .contact-marquee-track{animation-play-state:paused!important}
+@media(max-width:900px){#sobre .about-gallery{height:clamp(310px,57vw,490px)}#sobre .about-stage{max-width:100%}.about-dialog-header{grid-template-columns:minmax(0,1fr) auto}.about-dialog-header>div{grid-column:1}.about-dialog-header .about-dialog-close{grid-column:2}.about-dialog-header h3{font-size:clamp(20px,3.6vw,32px);white-space:normal}}
+@media(max-width:600px){#sobre .about-gallery{height:clamp(270px,83vw,380px);--slice-gap:5px}#sobre .about-card:not(.is-active) .about-slice-caption{left:4px;max-width:calc(100% - 7px);padding:6px 4px}#sobre .about-card:not(.is-active) .about-slice-caption strong{font-size:10px;overflow-wrap:anywhere}#sobre .about-card.is-active .about-slice-caption{max-width:calc(100% - 24px);padding:9px 10px}#sobre .about-card.is-active .about-slice-caption strong{font-size:clamp(18px,5vw,23px)}#sobre .about-head h2{font-size:clamp(32px,9vw,50px)}#habilidades .skills-head h2{font-size:clamp(16px,5vw,30px)}#projetos .projects-heading h2{font-size:clamp(18px,6vw,35px)}#contato .contact-heading h2{font-size:clamp(16px,5vw,29px)}#projetos .project-filters button{font-size:11px;padding:9px 11px}.about-dialog-tabs{justify-content:center;gap:5px;padding:9px 0}.about-topic-tab{font-size:11px;min-height:36px;padding:8px 11px}.about-dialog-header h3{font-size:clamp(16px,4.5vw,24px)}.about-dialog-body{padding:12px 3px 12px 0}.about-dialog-copy{padding-top:15px}.about-dialog-portrait{height:215px}.about-dialog-shell{padding-top:23px}}
+/* Explicit width prevents a centered grid parent from shrinking the gallery to the title. */
+#sobre .about-shell{width:100%;min-width:0;max-width:1600px}
+#sobre .about-head{margin-bottom:clamp(15px,2vw,30px)}
+#sobre .about-gallery{height:clamp(330px,35vw,565px)}
+#sobre .about-card.is-active{flex-grow:2.1}
+#sobre .about-card:not(.is-active) .about-slice-caption{left:clamp(5px,1.2vw,18px);max-width:calc(100% - 24px)}
+@media(max-width:600px){#sobre .about-gallery{height:clamp(280px,83vw,380px)}#sobre .about-card.is-active{flex-grow:2.25}#sobre .about-card:not(.is-active) .about-slice-caption{left:5px;max-width:calc(100% - 12px)}#sobre .about-card:not(.is-active) .about-slice-caption strong{font-size:clamp(10px,2.9vw,14px);letter-spacing:-.035em}}
+#sobre .about-bottom{display:none}
+@media(min-width:901px){#sobre .about-gallery{height:clamp(300px,min(35vw,52svh),565px)}}

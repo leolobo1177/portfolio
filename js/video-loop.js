@@ -1,0 +1,30 @@
+// Vídeos das demonstrações. A rolagem e as setas podem mudar o quadro.
+(() => {
+  const visible = new Set();
+  function play(video) {
+    if (video.matches('.genesis-video:not(.is-active)')) return;
+    if (visible.has(video) && !document.hidden && video.paused && !video.error &&
+        (video.currentSrc || video.hasAttribute('src') || video.querySelector('source'))) {
+      video.play().catch(() => {});
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const {target:v,isIntersecting} of entries) {
+      if (isIntersecting) { visible.add(v); play(v); }
+      else { visible.delete(v); v.pause(); }
+    }
+  });
+  for (const v of document.querySelectorAll('video')) {
+    v.controls = false;
+    v.loop = v.muted = v.defaultMuted = v.playsInline = true;
+    v.disablePictureInPicture = true;
+    v.disableRemotePlayback = true;
+    v.style.pointerEvents = 'none';
+    v.tabIndex = -1;
+    v.addEventListener('pause', () => requestAnimationFrame(() => play(v)));
+    v.addEventListener('loadeddata', () => play(v));
+    observer.observe(v);
+  }
+  document.addEventListener('visibilitychange', () => visible.forEach(v => document.hidden ? v.pause() : play(v)));
+  document.addEventListener('pointerdown', () => visible.forEach(play), {passive:true});
+})();

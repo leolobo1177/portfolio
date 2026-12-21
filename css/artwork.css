@@ -1,0 +1,37 @@
+/* OpusLED – fotografia em tela cheia, com tipografia independente do corte. */
+.art-photo,.art-graphic{container-type:inline-size;isolation:isolate}
+.opus-heading{
+ position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+ padding:0 9% 6%;color:white;z-index:4;pointer-events:none;
+ background:linear-gradient(90deg,rgba(7,10,17,.72),rgba(7,10,17,.35) 38%,transparent 78%);
+ font-family:Arial,sans-serif;text-transform:uppercase
+}
+.opus-heading>span{font-size:clamp(10px,2.6cqw,25px);font-weight:700;letter-spacing:-.04em}
+.opus-heading>span span{font-weight:400}
+.opus-heading strong{margin-top:.4em;font-size:min(8cqw,14vh);font-weight:300;line-height:1.03;letter-spacing:.105em;max-width:50%}
+.art-trilhos strong{font-size:min(5.6cqw,11vh)}
+.art-ecolite-sobrepor strong,.art-arandela-trapezio strong,.art-linha-soul-axis strong{font-size:min(6cqw,12vh);white-space:nowrap}
+.art-darwin>img,.art-arandela-trapezio>img{object-position:72% 50%}
+.art-linha-soul-axis>img,.art-ecolite-sobrepor>img{object-position:68% 50%}
+.art-linhas-genesis .opus-heading,.art-linha-spot-mimet .opus-heading,.art-linha-ether .opus-heading{justify-content:flex-end;padding-bottom:19%;background:linear-gradient(transparent 20%,#030610bb)}
+.project-modal-visual .opus-heading{padding-bottom:0}
+.project-modal-visual :is(.art-linhas-genesis,.art-linha-spot-mimet,.art-linha-ether) .opus-heading{padding-bottom:14svh}
+/* As artes gráficas mantêm a proporção original, inclusive no celular. */
+:is(.project-modal-visual,.project-modal-shell) .art-graphic::before,.project-flight.art-graphic::before{
+ content:"";position:absolute;inset:-12%;background:var(--art) center/cover;filter:blur(36px) brightness(.76);z-index:-1
+}
+.project-modal-visual .art-graphic>img,.project-flight.art-graphic>img{object-fit:contain;position:relative;z-index:1}
+@media(max-aspect-ratio:1/1){
+ .project-modal-visual .art-photo .opus-heading{justify-content:flex-end;padding:0 7% 18svh;background:linear-gradient(transparent 40%,#040910d9)}
+ .project-modal-visual .opus-heading strong{font-size:10cqw}
+ .project-modal-visual .art-trilhos strong{font-size:8cqw}
+}
+/* Margem de segurança para o recorte angular dos cards. */
+#projetos .hud-card__cover.art-milami{background:linear-gradient(155deg,#f1cfae,#ffe1b5 65%,#14374b 65%)}
+#projetos .hud-card__cover.art-milami-brand{background:#fff1cb}
+#projetos .hud-card__cover:is(.art-milami,.art-milami-brand)>img{object-fit:contain;width:94%;height:100%;margin:auto;inset:0;position:absolute}
+#projetos .hud-card__cover.art-motion-logo{background:#092557}
+#projetos .hud-card__cover.art-motion-logo>img{object-fit:contain;background:linear-gradient(135deg,#0b4579,#070e38)}
+#projetos .hud-card__cover.art-shopmulti{background:#7c29e1}
+#projetos .hud-card__cover.art-shopvinho{background:#090909}
+#projetos .hud-card__cover:is(.art-shopmulti,.art-shopvinho)>img{object-fit:contain;position:absolute;inset:0;margin:auto;width:85%;height:85%}

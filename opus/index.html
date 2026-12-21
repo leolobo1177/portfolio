@@ -1,0 +1,17 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Opus LED · Projetos digitais</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6e5e2;color:#222;font:14px Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}header,nav,aside{display:flex;align-items:center}header{background:white;padding:0 2%;justify-content:space-between;gap:8px;min-height:62px}b{letter-spacing:-1px;font-size:20px}b i{color:#cc1521;font-style:normal}button{font:inherit;background:none;border:0;cursor:pointer;color:#585858;padding:12px;white-space:nowrap}nav button{border-bottom:2px solid transparent}nav .on{color:black;border-color:#cc1521}aside{background:#f3f3f3;border-radius:9px;padding:3px}aside button{font-size:12px;padding:8px 10px;border-radius:6px}aside .on{background:white;color:black;box-shadow:0 1px 3px #0002}main{position:relative;overflow:hidden;flex:1}iframe{border:0;background:white;position:absolute;transform-origin:top left}button:hover{color:#cc1521}
+@media(max-width:880px){header{flex-wrap:wrap;padding:8px 10px 0;gap:2px}nav{order:3;width:100%;overflow:auto;justify-content:space-between}nav button{font-size:12px;padding:10px 5px}}
+</style><header><b>OPUS<i> LED</i></b><nav></nav><aside><button>Desktop</button><button>Celular</button><button title="Tela cheia" aria-label="Tela cheia">⛶</button></aside></header><main><iframe title="Página do projeto"></iframe></main>
+<script>
+const names=["darwin","linhas-genesis", "linha-spot-mimet", "linha-soul-axis", "linha-ether", "ecolite-sobrepor", "arandela-trapezio"],titles=["Darwin","Genesis", "Mimet", "Soul Axis", "Ether", "Ecolite", "Trap\u00e9zio"],docs=null,frame=document.querySelector('iframe'),main=document.querySelector('main'),nav=document.querySelector('nav'),modes=document.querySelectorAll('aside button')
+let mobile=innerWidth<768
+function size(){
+let w=main.clientWidth,h=main.clientHeight,fw=mobile?Math.min(390,w):Math.max(1280,w),fh=mobile&&w>600?844:h*fw/w,s=Math.min(w/fw,h/fh)
+Object.assign(frame.style,{width:fw+'px',height:fh+'px',left:(w-fw*s)/2+'px',top:(h-fh*s)/2+'px',transform:'scale('+s+')',borderRadius:mobile&&w>600?'22px':'0'})
+modes[0].classList.toggle('on',!mobile);modes[1].classList.toggle('on',mobile)}
+titles.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>location.hash=names[i];nav.append(b)})
+function show(){let i=Math.max(0,names.indexOf(location.hash.slice(1)));Array.from(nav.children).forEach((b,j)=>b.classList.toggle('on',i===j));document.title=titles[i]+' · Opus LED';size();if(docs)frame.srcdoc=docs[i];else frame.src=names[i]+'.html'}
+modes[0].onclick=()=>{mobile=false;size()};modes[1].onclick=()=>{mobile=true;size()};modes[2].onclick=()=>document.fullscreenElement?document.exitFullscreen():main.requestFullscreen()
+new ResizeObserver(size).observe(main);onhashchange=show;show()
+</script></html>

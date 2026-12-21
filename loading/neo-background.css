@@ -1,0 +1,15 @@
+/* V45 — arte SVG estática, composição acelerada e glitch localizado. */
+#loader{background:#03042e}
+#loader.neo-background-ready{background:transparent}
+.neo-load-background{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#03042e}
+.neo-load-background.nl-opening{background:transparent}
+.neo-load-background .nl-layer{position:absolute;top:0;height:100%;pointer-events:none;will-change:transform;contain:layout paint style}
+.neo-load-background .nl-layer img{display:block;position:absolute;top:0;height:100%;max-width:none;pointer-events:none}
+.neo-load-background .nl-art{left:0;width:100%}
+.neo-load-background .nl-signal{opacity:.55;animation:nl-signal 2.5s ease-in-out infinite;will-change:opacity}
+.neo-load-background .nl-jitter{opacity:0;will-change:opacity,transform}
+@keyframes nl-signal{0%,100%{opacity:.35}50%{opacity:.95}}
+.neo-load-background.nl-reduced .nl-signal,.neo-load-background.nl-opening .nl-signal{animation:none;opacity:.5}
+.neo-load-background.nl-reduced .nl-jitter{display:none}
+@media(prefers-reduced-motion:reduce){.neo-load-background .nl-signal{animation:none}.neo-load-background .nl-jitter{display:none}}
+#loader .loader-meta{z-index:2}

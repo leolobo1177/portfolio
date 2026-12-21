@@ -1,0 +1,35 @@
+/* V76: title and emblem share one damped pointer, with independent depth planes. */
+(()=>{
+'use strict';
+const hero=document.querySelector('.hero-inner'),brand=document.querySelector('#brand');
+if(!hero)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)');
+let x=0,y=0,tx=0,ty=0,raf=0,last=0,visible=true;
+const clamp=v=>Math.max(-1,Math.min(1,v));
+const active=()=>visible&&!document.hidden&&!document.body.classList.contains('is-loading')&&!document.body.classList.contains('project-opened')&&!document.body.classList.contains('about-opened')&&!document.body.classList.contains('skill-open')&&!document.documentElement.classList.contains('hero-covered')&&!reduced.matches&&fine.matches;
+function apply(){
+ hero.style.setProperty('--mx',x.toFixed(4));hero.style.setProperty('--my',y.toFixed(4));
+ brand?.style.setProperty('--brand-mx',x.toFixed(4));brand?.style.setProperty('--brand-my',y.toFixed(4));
+}
+function reset(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;tx=ty=x=y=0;apply();}
+function frame(now){
+ raf=0;if(!active()){reset();return;}
+ const dt=last?Math.min(50,Math.max(1,now-last)):16.7;last=now;
+ const alpha=1-Math.exp(-dt/180);
+ x+=(tx-x)*alpha;y+=(ty-y)*alpha;
+ if(Math.abs(tx-x)+Math.abs(ty-y)<.0015){x=tx;y=ty;apply();last=0;return;}
+ apply();raf=requestAnimationFrame(frame);
+}
+function wake(){if(active()&&!raf){last=0;raf=requestAnimationFrame(frame);}}
+hero.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||!active())return;
+ const r=hero.getBoundingClientRect();if(!r.width||!r.height)return;
+ tx=clamp((e.clientX-r.left)/r.width*2-1);ty=clamp((e.clientY-r.top)/r.height*2-1);wake();
+},{passive:true});
+hero.addEventListener('pointerleave',()=>{tx=ty=0;wake();});
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(!visible)reset();}).observe(hero);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
+window.addEventListener('blur',reset);
+reduced.addEventListener('change',reset);fine.addEventListener('change',reset);
+apply();
+})();

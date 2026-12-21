@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="google-site-verification" content="xFlqIcK5lc1Ny9bMdrmcoidnnGIlllG5YO1TRUPTTYw" />
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Agência Brach</title>
+<meta content="Agência Brach" name="application-name"/>
+<meta content="Agência Brach" name="apple-mobile-web-app-title"/>
+<meta content="Agência Brach" property="og:site_name"/>
+<meta content="Agência Brach" property="og:title"/>
+<meta content="website" property="og:type"/>
+<meta content="https://www.agenciabrach.com.br/" property="og:url"/>
+<meta content="Da identidade visual ao site, desenvolvemos presença digital com propósito, personalidade e resultado." name="description"/>
+<meta content="Da identidade visual ao site, desenvolvemos presença digital com propósito, personalidade e resultado." property="og:description"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Agência Brach" name="twitter:title"/>
+<meta content="Da identidade visual ao site, desenvolvemos presença digital com propósito, personalidade e resultado." name="twitter:description"/>
+<link href="./assets/brand-mark-512.png" rel="icon" sizes="512x512" type="image/png"/>
+<link href="./assets/brand-mark-512.png" rel="apple-touch-icon"/>
+
+
+
+<link href="./css/style.css?v=20261116-portfolio" rel="stylesheet"/>
+<link href="./css/brach-cases.css" rel="stylesheet"/>
+<link href="./js/dist/react-bits.css?v=20261125-tech-text" rel="stylesheet"/>
+<noscript></noscript>
+<noscript><style>.page-loader{display:none !important;} body{overflow:auto !important;}</style></noscript>
+<link rel="stylesheet" href="../brach/font/local.css"></head>
+<body class="is-loading">
+<div aria-hidden="false" aria-label="Tela de carregamento" class="page-loader" id="pageLoader" role="status">
+<div aria-hidden="true" class="page-loader__curtain">
+<span class="page-loader__bar"></span>
+<span class="page-loader__bar"></span>
+<span class="page-loader__bar"></span>
+<span class="page-loader__bar"></span>
+<span class="page-loader__bar"></span>
+<span class="page-loader__bar"></span>
+</div>
+<div class="page-loader__content">
+<div class="page-loader__top">
+<div class="page-loader__clip">
+<p class="page-loader__eyebrow page-loader__text">CARREGANDO</p>
+</div>
+<div class="page-loader__clip">
+<p class="page-loader__wait page-loader__text">AGUARDE</p>
+</div>
+</div>
+
+<div class="page-loader__center">
+<div class="page-loader__clip">
+<p class="page-loader__counter page-loader__text" id="pageLoaderCounter">0</p>
+</div>
+</div>
+
+<div class="page-loader__bottom">
+<div aria-hidden="true" class="page-loader__progress">
+<span class="page-loader__progress-fill" id="pageLoaderBar"></span>
+</div>
+<div class="page-loader__meta">
+<div class="page-loader__clip">
+<p class="page-loader__meta-copy page-loader__text">PREPARANDO A EXPERIÊNCIA</p>
+</div>
+<div class="page-loader__clip">
+<p class="page-loader__meta-copy page-loader__text">PRONTO</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<a class="skip-link" href="#topo">Pular para o conteúdo</a>
+<header class="topbar">
+<div class="topbar__inner">
+<a aria-label="Início" class="brand" href="#topo">
+<div aria-hidden="true" class="brand__mark">
+<img alt="" class="brand__logo" decoding="async" fetchpriority="high" height="457" src="./assets/brand-mark-512.png" width="512"/>
+</div>
+</a>
+<div class="lang-switcher" id="langSwitcher">
+<div class="lang-switcher__surface">
+<div aria-label="Selecionar idioma" class="lang-switcher__options" id="languageOptions" role="listbox">
+<button aria-selected="true" class="lang-switcher__option is-active" data-lang="pt-BR" role="option" type="button">
+<span class="hover-gsap">BR</span>
+</button>
+<button aria-selected="false" class="lang-switcher__option" data-lang="en" role="option" type="button">
+<span class="hover-gsap">EN</span>
+</button>
+<button aria-selected="false" class="lang-switcher__option" data-lang="es" role="option" type="button">
+<span class="hover-gsap">ES</span>
+</button>
+</div>
+<button aria-controls="languageOptions" aria-expanded="false" aria-label="Selecionar idioma" class="lang-switcher__toggle" id="languageToggle" type="button">
+<img alt="" aria-hidden="true" class="lang-switcher__icon" decoding="async" height="128" src="./assets/globo-128.png" width="128"/>
+</button>
+</div>
+</div>
+<!-- BOTÃO MENU (slot único) -->
+<button aria-controls="menuPanel" aria-expanded="false" aria-label="Abrir menu" class="menu-slot menu-open" id="openMenu" type="button">
+<span class="hover-gsap" id="menuLabel">MENU</span>
+</button>
+</div>
+</header>
+<div aria-hidden="true" class="overlay" id="overlay">
+<!-- ✅ FECHAR AGORA É FILHO DIRETO DO OVERLAY (fora do painel transformado) -->
+<button aria-label="Fechar menu" class="menu-slot menu-close" id="closeMenu" type="button">
+<span class="hover-gsap" id="closeLabel">FECHAR</span>
+</button>
+<div aria-labelledby="menuTitle" aria-modal="true" class="overlay__panel" id="menuPanel" role="dialog">
+<h2 class="sr-only" id="menuTitle">Menu principal</h2>
+<div class="overlay__inner">
+<div aria-hidden="true" class="overlay__art">
+<img alt="" class="svg-mark" src="./assets/logo.svg"/>
+</div>
+<div class="overlay__right">
+<nav aria-label="Menu" class="overlay__nav">
+<a class="navlink" data-text="SOBRE" href="#sobre">
+<span class="navtext hover-gsap">SOBRE</span>
+</a>
+<a class="navlink" data-text="SERVIÇOS" href="#servicos">
+<span class="navtext hover-gsap">SERVIÇOS</span>
+</a>
+<a class="navlink" data-text="CASOS" href="#trabalhos">
+<span class="navtext hover-gsap">CASOS</span>
+</a>
+<a class="navlink" data-text="CONTATO" href="./contato/index.html">
+<span class="navtext hover-gsap">CONTATO</span>
+</a>
+</nav>
+<div class="overlay__contact">
+<div>
+<div class="kicker">(E-MAIL)</div>
+<div class="email-row">
+<a class="email underline" href="mailto:agenciabrach@gmail.com" id="emailLink">
+<span class="u">agenciabrach@gmail.com</span>
+</a>
+<button aria-label="Copiar e-mail" class="copy-btn" id="copyEmailBtn" type="button">
+<svg aria-hidden="true" class="copy-ico" fill="none" viewbox="0 0 24 24">
+<path d="M9 9h10v12H9V9Z" stroke="currentColor" stroke-width="2"></path>
+<path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="2"></path>
+</svg>
+<span class="sr-only">Copiar</span>
+</button>
+<span aria-atomic="true" aria-live="polite" class="copy-toast" id="copyToast" role="status">Copiado!</span>
+</div>
+</div>
+<div>
+<div class="kicker">(REDES SOCIAIS)</div>
+<div class="social-grid">
+<a class="social underline" href="https://www.instagram.com/agenciabrach/" rel="noopener" target="_blank">
+<span class="u">Instagram</span>
+<img alt="" aria-hidden="true" class="social-ico" decoding="async" height="24" loading="lazy" src="./assets/instagram.svg" width="24"/>
+</a>
+<a class="social underline" href="https://www.linkedin.com/in/ag%C3%AAncia-brach-undefined-a35317325/" rel="noopener" target="_blank">
+<span class="u">LinkedIn</span>
+<img alt="" aria-hidden="true" class="social-ico" decoding="async" height="24" loading="lazy" src="./assets/linkedin.svg" width="24"/>
+</a>
+<a class="social underline" href="https://www.behance.net/agenciabrach" rel="noopener" target="_blank">
+<span class="u">Behance</span>
+<img alt="" aria-hidden="true" class="social-ico" decoding="async" height="24" loading="lazy" src="./assets/behance.svg" width="24"/>
+</a>
+<a class="social underline" href="https://br.pinterest.com/agenciabrach/" rel="noopener" target="_blank">
+<span class="u">Pinterest</span>
+<img alt="" aria-hidden="true" class="social-ico" decoding="async" height="128" loading="lazy" src="./assets/pinterest-128.png" width="128"/>
+</a>
+</div>
+<div aria-label="Redes sociais (ícones)" class="social-icons">
+<a aria-label="Instagram" class="icon-link" href="https://www.instagram.com/agenciabrach/" rel="noopener" target="_blank">
+<img alt="" aria-hidden="true" decoding="async" height="20" loading="lazy" src="./assets/instagram.svg" width="20"/>
+</a>
+<a aria-label="LinkedIn" class="icon-link" href="https://www.linkedin.com/in/ag%C3%AAncia-brach-undefined-a35317325/" rel="noopener" target="_blank">
+<img alt="" aria-hidden="true" decoding="async" height="20" loading="lazy" src="./assets/linkedin.svg" width="20"/>
+</a>
+<a aria-label="Behance" class="icon-link" href="https://www.behance.net/agenciabrach" rel="noopener" target="_blank">
+<img alt="" aria-hidden="true" decoding="async" height="20" loading="lazy" src="./assets/behance.svg" width="20"/>
+</a>
+<a aria-label="Pinterest" class="icon-link" href="https://br.pinterest.com/agenciabrach/" rel="noopener" target="_blank">
+<img alt="" aria-hidden="true" decoding="async" height="128" loading="lazy" src="./assets/pinterest-128.png" width="128"/>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main id="topo">
+
+<section aria-describedby="heroIntro" aria-labelledby="heroTitle" class="hero-banner">
+  <div aria-hidden="true" class="hero-banner__grid"></div>
+  <div class="hero-banner__inner">
+    <div aria-label="Brach" class="hero-banner__brand">
+      <span class="hero-banner__brand-tag hero-reveal">agência</span>
+      <div class="hero-banner__brand-letter brach-tech-word" data-tech-text>
+        <span class="brach-tech-fallback">BRACH</span>
+      </div>
+    </div>
+
+    <div class="hero-banner__top">
+      <div class="hero-banner__headline-wrap">
+        <h1 class="hero-banner__title hero-banner__title--desktop" id="heroTitle">
+          <span class="hero-banner__line hero-banner__line--accent hero-reveal">CONSTRUINDO MARCAS COM PRESENÇA</span>
+        </h1>
+        <div aria-hidden="true" class="hero-banner__title-mobile">
+          <span class="hero-banner__mobile-kicker hero-reveal">AGÊNCIA BRACH</span>
+          <span class="hero-banner__mobile-line hero-banner__mobile-line--cream hero-reveal">CONSTRUINDO</span>
+          <span class="hero-banner__mobile-line hero-banner__mobile-line--blue hero-reveal"><span class="hero-banner__mobile-word" data-hero-scramble="MARCAS|SITES|REDES SOCIAIS">MARCAS</span></span>
+          <span class="hero-banner__mobile-line hero-banner__mobile-line--cream hero-reveal">COM</span>
+          <span class="hero-banner__mobile-line hero-banner__mobile-line--cream hero-reveal">PRESENÇA</span>
+        </div>
+        <p class="hero-banner__mobile-copy hero-reveal">Da identidade visual ao site, desenvolvemos presença digital com propósito, personalidade e resultado.</p>
+      </div>
+    </div>
+
+    <p class="hero-banner__intro sr-only" id="heroIntro">
+      Criamos presença digital para marcas que precisam ser vistas, lembradas e escolhidas. Menos excesso. Mais direção, clareza e força visual para crescer.
+    </p>
+
+    <div class="hero-banner__info">
+      <a aria-label="Quero falar com a Brach" class="hero-banner__cta hero-reveal letter-swap" data-text="QUERO FALAR COM A BRACH" href="https://acesse.one/agenciabrach" target="_blank" rel="noopener noreferrer"></a>
+
+      <div aria-label="Marcas atendidas pela Brach" class="hero-banner__logos hero-reveal">
+        <div class="hero-banner__logos-track">
+          <div class="hero-banner__logos-group">
+            <img alt="MiláMi Musicalização Infantil" class="hero-banner__logo" decoding="async" fetchpriority="low" height="220" src="./assets/hero-logos/frente-553.png" width="553"/>
+            <img alt="Studio de Beleza Giovana Fortunato" class="hero-banner__logo" decoding="async" fetchpriority="low" height="220" src="./assets/hero-logos/gi-541.png" width="541"/>
+            <img alt="Ensinarte" class="hero-banner__logo" decoding="async" fetchpriority="low" height="220" src="./assets/hero-logos/ensi-309.png" width="309"/>
+            <img alt="Fabiane Costa Mentoria &amp; EstratÃ©gia" class="hero-banner__logo" decoding="async" fetchpriority="low" height="440" loading="lazy" src="./assets/hero-logos/fabiane-costa-848.png" width="848"/>
+            <img alt="Moreira Tattoo" class="hero-banner__logo" decoding="async" fetchpriority="low" height="874" loading="lazy" src="./assets/hero-logos/moreira-tattoo-novo.webp" width="1000"/>
+            <img alt="Ainda Assim, Aqui Podcast" class="hero-banner__logo" decoding="async" fetchpriority="low" height="2000" loading="lazy" src="./assets/hero-logos/ainda-assim-carousel.png" width="2673"/>
+          </div>
+          <div aria-hidden="true" class="hero-banner__logos-group">
+            <img alt="" class="hero-banner__logo" decoding="async" fetchpriority="low" height="220" loading="lazy" src="./assets/hero-logos/frente-553.png" width="553"/>
+            <img alt="" class="hero-banner__logo" decoding="async" fetchpriority="low" height="220" loading="lazy" src="./assets/hero-logos/gi-541.png" width="541"/>
+            <img alt="" class="hero-banner__logo" decoding="async" fetchpriority="low" height="220" loading="lazy" src="./assets/hero-logos/ensi-309.png" width="309"/>
+            <img alt="" class="hero-banner__logo" decoding="async" fetchpriority="low" height="440" loading="lazy" src="./assets/hero-logos/fabiane-costa-848.png" width="848"/>
+            <img alt="" class="hero-banner__logo" decoding="async" fetchpriority="low" height="874" loading="lazy" src="./assets/hero-logos/moreira-tattoo-novo.webp" width="1000"/>
+            <img alt="" class="hero-banner__logo" decoding="async" fetchpriority="low" height="2000" loading="lazy" src="./assets/hero-logos/ainda-assim-carousel.png" width="2673"/>
+          </div>
+        </div>
+      </div>
+
+      <a aria-label="Descer para a próxima seção" class="hero-banner__scroll hero-reveal" href="#sobre">
+        <span class="hero-banner__scroll-chevron"></span>
+        <span class="hero-banner__scroll-chevron"></span>
+        <span class="hero-banner__scroll-chevron"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="teamTitle" class="parallax-section about-team" id="sobre">
+  <div class="about-team__inner">
+    <header class="about-team__intro about-reveal">
+      <p aria-hidden="true" class="about-team__kicker">SOBRE NÓS</p>
+      <h2 class="about-team__title" id="teamTitle"><span>QUEM ESTÁ POR</span><span>TRÁS DA BRACH</span></h2>
+      <div class="about-team__copy">
+        <p>A Brach existe para dar visibilidade a marcas que querem crescer no digital com mais clareza, presença e direção. Unimos <strong>branding</strong>, <strong>design</strong> e <strong>performance</strong> para transformar ideias em marcas mais percebidas, mais lembradas e mais preparadas para vender.</p>
+      </div>
+    </header>
+
+    <div class="about-team__people" role="list" aria-label="Membros da equipe">
+      <article class="about-person about-reveal" role="listitem">
+        <div class="about-person__media">
+          <img alt="Leonardo Lobo, fundador e designer" decoding="async" fetchpriority="low" height="1350" loading="lazy" src="assets/leo-2026.png" width="1080">
+        </div>
+        <div class="about-person__content">
+          <h3 class="about-person__name">LEONARDO LOBO</h3>
+          <p class="about-person__role">Fundador | Designer</p>
+          <p class="about-person__bio">Designer com olhar estratégico e repertório técnico para transformar ideias em experiências visuais consistentes, funcionais e relevantes para o crescimento da marca.</p>
+          <a class="about-person__link footer-link underline" href="https://www.linkedin.com/in/leonardolobo117/" target="_blank" rel="noopener noreferrer"><span class="u hover-gsap" data-text="Linkedin">Linkedin</span></a>
+        </div>
+      </article>
+
+      <article class="about-person about-reveal" role="listitem">
+        <div class="about-person__media">
+          <img alt="Amanda Fortunato, fundadora e responsável por marketing" decoding="async" fetchpriority="low" height="1347" loading="lazy" src="assets/amanda-2026.png" width="1167">
+        </div>
+        <div class="about-person__content">
+          <h3 class="about-person__name">AMANDA FORTUNATO</h3>
+          <p class="about-person__role">Fundadora | Marketing</p>
+          <p class="about-person__bio">Profissional voltada para posicionamento, estratégia e comunicação, conectando análise e sensibilidade criativa para gerar presença digital com propósito e resultado.</p>
+          <a class="about-person__link footer-link underline" href="https://www.linkedin.com/in/amanda-fortunato/" target="_blank" rel="noopener noreferrer"><span class="u hover-gsap" data-text="Linkedin">Linkedin</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="brandsTitle" class="brand-roster parallax-section" id="marcas">
+  <div class="brand-roster__inner">
+    <p class="brand-roster__kicker brand-reveal">QUEM JÁ CONSTRÓI COM A GENTE</p>
+    <h2 class="brand-roster__title brand-reveal" id="brandsTitle">Marcas que já fazem parte da Brach</h2>
+    <div aria-label="Marcas que fazem parte da Brach" class="brand-roster__stage brand-reveal" data-brand-roster-stage>
+      <div data-circular-carousel>
+        <ul class="brach-brands-fallback">
+          <li><img src="./assets/hero-logos/gi.png" alt="Studio Giovana Fortunato" loading="lazy"/></li>
+          <li><img src="./assets/hero-logos/frente.png" alt="MiláMi" loading="lazy"/></li>
+          <li><img src="./assets/hero-logos/ensi.png" alt="Ensinarte" loading="lazy"/></li>
+          <li><img src="./assets/hero-logos/fabiane-costa-848.png" alt="Fabiane Costa" loading="lazy"/></li>
+          <li><img src="./assets/hero-logos/moreira-tattoo-novo.webp" alt="Moreira Tattoo" loading="lazy"/></li>
+          <li><img src="./assets/hero-logos/ainda-assim.png" alt="Ainda Assim, Aqui" loading="lazy"/></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="brand-roster__lead brand-reveal">
+      Cada projeto tem uma energia, um público e um ritmo próprios. A Brach entra para traduzir tudo isso em presença visual com estratégia, personalidade e clareza.
+    </p>
+    <a class="hero-banner__cta brand-roster__cta letter-swap brand-reveal" data-text="QUERO FAZER PARTE DISSO" href="https://acesse.one/agenciabrach" target="_blank" rel="noopener noreferrer">QUERO FAZER PARTE DISSO</a>
+  </div>
+</section>
+<section aria-labelledby="servicesTitle" class="services-section" id="servicos">
+  <div class="services-shell">
+    <h2 class="sr-only" id="servicesTitle">SERVIÇOS</h2>
+    <ol class="services-list" role="list">
+      <li class="services-row" data-service-row="0">
+        <div class="services-row__clip">
+          <div class="services-row__front">
+            <h3 class="services-row__name" data-service-name>Branding</h3>
+          </div>
+          <div class="services-row__back" aria-hidden="true">
+            <span class="services-row__keyword" data-service-keyword="0">Estratégia</span>
+            <span class="services-row__name" data-service-name>Branding</span>
+            <span class="services-row__keyword" data-service-keyword="1">Identidade</span>
+          </div>
+        </div>
+      </li>
+      <li class="services-row" data-service-row="1">
+        <div class="services-row__clip">
+          <div class="services-row__front">
+            <h3 class="services-row__name" data-service-name>UX/UI Design</h3>
+          </div>
+          <div class="services-row__back" aria-hidden="true">
+            <span class="services-row__keyword" data-service-keyword="0">Experiência</span>
+            <span class="services-row__name" data-service-name>UX/UI Design</span>
+            <span class="services-row__keyword" data-service-keyword="1">Interface</span>
+          </div>
+        </div>
+      </li>
+      <li class="services-row" data-service-row="2">
+        <div class="services-row__clip">
+          <div class="services-row__front">
+            <h3 class="services-row__name" data-service-name>Web & Desenvolvimento</h3>
+          </div>
+          <div class="services-row__back" aria-hidden="true">
+            <span class="services-row__keyword" data-service-keyword="0">Presença</span>
+            <span class="services-row__name" data-service-name>Web & Desenvolvimento</span>
+            <span class="services-row__keyword" data-service-keyword="1">Performance</span>
+          </div>
+        </div>
+      </li>
+      <li class="services-row" data-service-row="3">
+        <div class="services-row__clip">
+          <div class="services-row__front">
+            <h3 class="services-row__name" data-service-name>3D / Motion</h3>
+          </div>
+          <div class="services-row__back" aria-hidden="true">
+            <span class="services-row__keyword" data-service-keyword="0">Movimento</span>
+            <span class="services-row__name" data-service-name>3D / Motion</span>
+            <span class="services-row__keyword" data-service-keyword="1">Expressão</span>
+          </div>
+        </div>
+      </li>
+      <li class="services-row" data-service-row="4">
+        <div class="services-row__clip">
+          <div class="services-row__front">
+            <h3 class="services-row__name" data-service-name>Gestão de mídias sociais</h3>
+          </div>
+          <div class="services-row__back" aria-hidden="true">
+            <span class="services-row__keyword" data-service-keyword="0">Conteúdo</span>
+            <span class="services-row__name" data-service-name>Gestão de mídias sociais</span>
+            <span class="services-row__keyword" data-service-keyword="1">Conexão</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<section aria-labelledby="trabalhosTitle" class="cases-section" id="trabalhos">
+<div class="cases-wrap">
+<div class="cases-head">
+<h2 class="cases-title" id="trabalhosTitle">Cases de sucesso</h2>
+</div>
+<ul class="cases-list" role="list">
+<li class="case-row">
+<a aria-describedby="caseHint" class="case-link" data-case-color="#2f146c" data-preview="./assets/cases/giovana.png" data-title="Studio de Beleza Giovana Fortunato" href="./cases/giovana-fortunato/index.html">
+<span aria-hidden="true" class="case-card__media">
+<span class="case-card__media-inner">
+<img alt="" class="case-card__image" decoding="async" loading="lazy" src="./assets/cases/giovana.png"/>
+</span>
+</span>
+<span class="case-text">
+<span class="case-meta">Identidade &#8226; Conte&uacute;do</span>
+<span class="case-title-row">
+<span aria-hidden="true" class="case-arrow">
+<svg fill="none" viewBox="0 0 24 24">
+<path d="M7 17L17 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M9 7H17V15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<span class="case-name case-name--nowrap">Studio de Beleza Giovana Fortunato</span>
+</span>
+</span>
+</a>
+</li>
+<li class="case-row">
+<a aria-describedby="caseHint" class="case-link" data-case-color="#9f6221" data-preview="./assets/cases/milami.png" data-title="Mil&aacute;Mi musicaliza&ccedil;&atilde;o infantil" href="./cases/milami/index.html">
+<span aria-hidden="true" class="case-card__media">
+<span class="case-card__media-inner">
+<img alt="" class="case-card__image" decoding="async" loading="lazy" src="./assets/cases/milami.png"/>
+</span>
+</span>
+<span class="case-text">
+<span class="case-meta">Brand Marca &#8226; Educa&ccedil;&atilde;o</span>
+<span class="case-title-row">
+<span aria-hidden="true" class="case-arrow">
+<svg fill="none" viewBox="0 0 24 24">
+<path d="M7 17L17 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M9 7H17V15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<span class="case-name">Mil&aacute;Mi musicaliza&ccedil;&atilde;o infantil</span>
+</span>
+</span>
+</a>
+</li>
+<li class="case-row">
+<a aria-describedby="caseHint" class="case-link" data-case-color="#6742b1" data-preview="./assets/cases/ensinarte.png" data-title="Ensinarte" href="./cases/ensinarte-aprendizagem-criativa/index.html" rel="noopener noreferrer">
+<span aria-hidden="true" class="case-card__media">
+<span class="case-card__media-inner">
+<img alt="" class="case-card__image" decoding="async" loading="lazy" src="./assets/cases/ensinarte.png"/>
+</span>
+</span>
+<span class="case-text">
+<span class="case-meta">Brand Marca &#8226; Educa&ccedil;&atilde;o</span>
+<span class="case-title-row">
+<span aria-hidden="true" class="case-arrow">
+<svg fill="none" viewBox="0 0 24 24">
+<path d="M7 17L17 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M9 7H17V15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<span class="case-name">Ensinarte</span>
+</span>
+</span>
+</a>
+</li>
+<li class="case-row">
+<a aria-describedby="caseHint" class="case-link" data-case-color="#0f5d77" data-preview="./assets/cases/milami-web.png" data-title="Landing Page Musicaliza&ccedil;&atilde;o infantil" href="./cases/milami-landing-page/index.html">
+<span aria-hidden="true" class="case-card__media">
+<span class="case-card__media-inner">
+<img alt="" class="case-card__image" decoding="async" loading="lazy" src="./assets/cases/milami-web.png"/>
+</span>
+</span>
+<span class="case-text">
+<span class="case-meta">Web &#8226; Educa&ccedil;&atilde;o</span>
+<span class="case-title-row">
+<span aria-hidden="true" class="case-arrow">
+<svg fill="none" viewBox="0 0 24 24">
+<path d="M7 17L17 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M9 7H17V15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<span class="case-name">Landing Page Musicaliza&ccedil;&atilde;o infantil</span>
+</span>
+</span>
+</a>
+</li>
+<li class="case-row">
+<a class="case-link" href="./cases/fabiane-costa/index.html" data-title="Fabiane Costa" data-case-color="#8f2c00" data-preview="./assets/cases/fabiane-costa-cover.jpg">
+<span class="case-card__media"><span class="case-card__media-inner"><img class="case-card__image" src="./assets/cases/fabiane-costa-cover.jpg" alt="" loading="lazy" decoding="async"></span></span>
+<span class="case-text"><span class="case-meta">Rebranding · Mentoria e Estratégia</span><span class="case-title-row"><span class="case-arrow" aria-hidden="true">↗</span><span class="case-name">Fabiane Costa</span></span></span>
+</a>
+</li>
+<li class="case-row">
+<a class="case-link" href="./cases/ainda-assim-aqui/index.html" data-title="Ainda Assim, Aqui" data-case-color="#844407" data-preview="./assets/cases/ainda-assim-aqui.png">
+<span class="case-card__media"><span class="case-card__media-inner"><img class="case-card__image" src="./assets/cases/ainda-assim-aqui.png" alt="" loading="lazy" decoding="async"></span></span>
+<span class="case-text"><span class="case-meta">Identidade visual · Podcast</span><span class="case-title-row"><span class="case-arrow" aria-hidden="true">↗</span><span class="case-name">Ainda Assim, Aqui</span></span></span>
+</a>
+</li>
+</ul>
+<p class="sr-only" id="caseHint">
+          Passe o mouse ou use Tab para destacar o projeto. Pressione Enter para abrir o projeto.
+        </p>
+</div>
+</section>
+<section class="contact-section" id="contato" aria-labelledby="contactTitle">
+  <div class="contact-wrap">
+    <div class="contact-copy">
+      <p class="contact-kicker">Fale conosco</p>
+      <h2 class="contact-title" id="contactTitle"><span>BORA CRIAR</span><span>SUA MARCA</span></h2>
+      <p class="contact-lead">
+        Conte sua ideia no <a class="contact-email-link" href="https://docs.google.com/forms/d/1Pix3kfzHybrRiMCyaRCO4wTU7XBI_g4xaynCdtazOis/edit?pli=1" rel="noopener noreferrer" target="_blank">formulário</a> ou envie um e-mail para
+        <a class="contact-email-link" href="mailto:agenciabrach@gmail.com">agenciabrach@gmail.com</a>.
+      </p>
+    </div>
+
+    <div class="contact-card">
+      <p class="contact-feedback contact-feedback--success" id="contato-enviado" tabindex="-1">
+        Mensagem enviada. Em breve retornamos.
+      </p>
+      <p class="contact-feedback contact-feedback--error" id="contato-erro" tabindex="-1">
+        Não foi possível enviar agora. Tente novamente em alguns instantes ou use o e-mail acima.
+      </p>
+      <p class="contact-feedback contact-feedback--error" id="contato-invalido" tabindex="-1">
+        Revise nome, empresa, e-mail e mensagem antes de enviar.
+      </p>
+
+      <form class="contact-form" name="contact" method="POST" action="https://formsubmit.co/2cc44920131dff1d0c41e5de5be987cf" data-form-provider="formsubmit" data-ajax-action="https://formsubmit.co/ajax/2cc44920131dff1d0c41e5de5be987cf" accept-charset="UTF-8">
+        <input type="hidden" name="_subject" value="Novo contato pelo site da Brach">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_blacklist" value="crypto,cassino,casino,bet,betting,viagra,backlink,seo package,loan,forex,porn,adult,hack,malware,telegram,whatsapp spam,free money,ganhe dinheiro,aposta,empréstimo">
+        <input type="hidden" name="_url" value="https://github.com/leolobo1177/brach">
+        <div class="contact-hp" aria-hidden="true">
+          <label for="contato-website">Website</label>
+          <input id="contato-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          <label for="contato-honey">Não preencha este campo</label>
+          <input id="contato-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="contact-row">
+          <label class="sr-only" for="contato-nome">Nome</label>
+          <input id="contato-nome" name="nome" type="text" placeholder="Deixe seu nome" autocomplete="name" minlength="2" maxlength="120" required>
+
+          <label class="sr-only" for="contato-email">E-mail</label>
+          <input id="contato-email" name="email" type="email" placeholder="Deixe seu e-mail" autocomplete="email" maxlength="160" required>
+        </div>
+
+        <label class="sr-only" for="contato-empresa">Nome da empresa</label>
+        <input id="contato-empresa" name="empresa" type="text" placeholder="Nome da empresa ou do projeto" autocomplete="organization" minlength="2" maxlength="160" required>
+
+        <label class="sr-only" for="contato-mensagem">Mensagem</label>
+        <textarea id="contato-mensagem" name="mensagem" placeholder="Deixe sua mensagem" minlength="10" maxlength="3000" required></textarea>
+
+        <div class="contact-meta">
+          <p class="contact-terms">
+            <span class="contact-terms__lead">Ao enviar, você concorda com nossos</span>
+            <button type="button" class="policy-link" data-modal="terms">Termos de uso</button>
+            <span class="contact-terms__connector">e</span>
+            <button type="button" class="policy-link" data-modal="privacy">Políticas de Privacidade</button>
+          </p>
+
+          <button class="contact-submit" type="submit">
+            <span class="contact-submit__label">Enviar Mensagem</span>
+            <span class="contact-submit__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="policy-modal" id="policyModal" aria-hidden="true">
+  <div class="policy-modal__backdrop" data-close-modal></div>
+  <div class="policy-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <button type="button" class="policy-modal__close" aria-label="Fechar" data-close-modal>×</button>
+    <h3 class="policy-modal__title" id="policyModalTitle">Termos</h3>
+    <div class="policy-modal__body" id="policyModalBody"></div>
+  </div>
+</div>
+
+</main>
+<footer aria-labelledby="footerTitle" class="site-footer">
+<h2 class="sr-only" id="footerTitle">Rodapé</h2>
+<!-- Faixa animada -->
+<div aria-label="Web design, branding, marketing, design" class="footer-ticker">
+<div aria-hidden="true" class="ticker">
+<div class="ticker__track">
+<span class="ticker__text">WEB DESIGN • BRANDING • MARKETING • DESIGN • WEB DESIGN • BRANDING • MARKETING • DESIGN •</span>
+<span aria-hidden="true" class="ticker__text">WEB DESIGN • BRANDING • MARKETING • DESIGN • WEB DESIGN • BRANDING • MARKETING • DESIGN •</span>
+</div>
+</div>
+</div>
+<div class="footer-inner">
+<div class="footer-brand">
+<img alt="Brach" class="footer-logo" decoding="async" fetchpriority="low" height="457" loading="lazy" src="./assets/brand-mark-512.png" width="512"/>
+<p class="footer-tagline">Dando visibilidade<br/>ao seu sonho no digital</p>
+</div>
+<div class="footer-cols">
+<div class="footer-col">
+<div class="footer-col__title">Navegação</div>
+<nav aria-label="Navegação do rodapé" class="footer-nav">
+<a class="footer-link underline" href="#topo"><span class="u hover-gsap" data-text="Home">Home</span></a>
+<a class="footer-link underline" href="#sobre"><span class="u hover-gsap" data-text="Sobre">Sobre</span></a>
+<a class="footer-link underline" href="#servicos"><span class="u hover-gsap" data-text="Serviços">Serviços</span></a>
+<!-- "Casos" direciona para a seção de trabalhos -->
+<a class="footer-link underline" href="#trabalhos"><span class="u hover-gsap" data-text="Casos">Casos</span></a>
+</nav>
+</div>
+<div class="footer-col">
+<div class="footer-col__title">Redes Sociais</div>
+<div class="footer-social">
+<a class="footer-link underline" href="https://www.instagram.com/agenciabrach/" rel="noopener" target="_blank"><span class="u hover-gsap" data-text="Instagram">Instagram</span></a>
+<a class="footer-link underline" href="https://www.linkedin.com/in/ag%C3%AAncia-brach-undefined-a35317325/" rel="noopener" target="_blank"><span class="u hover-gsap" data-text="LinkedIn">LinkedIn</span></a>
+<a class="footer-link underline" href="https://br.pinterest.com/agenciabrach/" rel="noopener" target="_blank"><span class="u hover-gsap" data-text="Pinterest">Pinterest</span></a>
+<a class="footer-link underline" href="https://www.behance.net/agenciabrach" rel="noopener" target="_blank"><span class="u hover-gsap" data-text="Behance">Behance</span></a>
+</div>
+<div aria-label="Redes sociais (ícones)" class="footer-social-icons">
+<a aria-label="Instagram" class="icon-link" href="https://www.instagram.com/agenciabrach/" rel="noopener" target="_blank"><img alt="" aria-hidden="true" decoding="async" height="22" loading="lazy" src="./assets/instagram.svg" width="22"/></a>
+<a aria-label="LinkedIn" class="icon-link" href="https://www.linkedin.com/in/ag%C3%AAncia-brach-undefined-a35317325/" rel="noopener" target="_blank"><img alt="" aria-hidden="true" decoding="async" height="22" loading="lazy" src="./assets/linkedin.svg" width="22"/></a>
+<a aria-label="Pinterest" class="icon-link" href="https://br.pinterest.com/agenciabrach/" rel="noopener" target="_blank"><img alt="" aria-hidden="true" decoding="async" height="128" loading="lazy" src="./assets/pinterest-128.png" width="128"/></a>
+<a aria-label="Behance" class="icon-link" href="https://www.behance.net/agenciabrach" rel="noopener" target="_blank"><img alt="" aria-hidden="true" decoding="async" height="22" loading="lazy" src="./assets/behance.svg" width="22"/></a>
+</div>
+</div>
+<div class="footer-col">
+<div class="footer-col__title">Fale conosco</div>
+<div aria-label="Contato" class="footer-contactlist">
+<a class="footer-link underline" href="./contato/index.html">
+<span class="u hover-gsap" data-text="Formulário">Formulário</span>
+</a>
+<a class="footer-link underline footer-email" data-copy-email="" href="mailto:agenciabrach@gmail.com">
+<span class="u hover-gsap" data-text="agenciabrach@gmail.com">agenciabrach@gmail.com</span>
+</a>
+<span aria-atomic="true" aria-live="polite" class="sr-only" id="footerEmailToast" role="status"></span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script defer src="../opus/assets/1.js"></script>
+<script defer src="../opus/assets/13.js"></script>
+<script defer src="./js/main.js?v=20261116-portfolio"></script>
+<script defer src="./js/brach-cases.js?v=20261008-page-ready"></script>
+<script defer src="./js/dist/react-bits.js?v=20261125-tech-text"></script>
+<script>
+  (function () {
+    function releaseStuckLoader() {
+      var body = document.body;
+      var loader = document.getElementById('pageLoader');
+      if (!body || !loader || !body.classList.contains('is-loading')) return;
+
+      loader.classList.add('is-exiting');
+      loader.classList.add('is-done');
+      body.classList.remove('is-loading');
+
+      window.setTimeout(function () {
+        var activeLoader = document.getElementById('pageLoader');
+        if (activeLoader && activeLoader.parentNode) {
+          activeLoader.parentNode.removeChild(activeLoader);
+        }
+
+        try {
+          document.dispatchEvent(new CustomEvent('brach:loadercomplete'));
+        } catch (error) {
+          // noop
+        }
+      }, 120);
+    }
+
+    window.setTimeout(function () {
+      if (window.__brachLoaderCompleted) return;
+      releaseStuckLoader();
+    }, 3200);
+
+    window.addEventListener('error', function () {
+      if (window.__brachLoaderCompleted) return;
+      window.setTimeout(releaseStuckLoader, 0);
+    });
+
+    window.addEventListener('unhandledrejection', function () {
+      if (window.__brachLoaderCompleted) return;
+      window.setTimeout(releaseStuckLoader, 0);
+    });
+  })();
+</script>
+</body></html>

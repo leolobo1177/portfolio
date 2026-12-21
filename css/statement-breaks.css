@@ -1,0 +1,59 @@
+/* V65 | A cor muda no tempo da rolagem, não de cima para baixo. */
+#main>.statement-break{
+  --statement-bg:#07162c;
+  --statement-ink:#f4f7fc;
+  --statement-accent:#79c9ff;
+  --statement-grid:.52;
+  position:relative;top:auto;display:block;isolation:isolate;
+  overflow:clip;min-height:0;padding:0;margin:0;
+  background:var(--statement-bg);color:var(--statement-ink);
+  text-align:center;border:0;box-shadow:none;
+}
+#main>.statement-break--sobre{z-index:2}
+#main>.statement-break--projetos{z-index:4}
+#main>.statement-break.statement-scroll-enabled{min-height:calc(100svh + clamp(420px,72svh,780px))}
+.statement-break .statement-trace{opacity:var(--statement-grid);pointer-events:none;mask-image:none;mix-blend-mode:normal}
+.statement-inner{
+  position:relative;z-index:2;width:100%;min-height: min(82svh,760px);
+  margin:0 auto;padding:clamp(64px,8vh,110px) clamp(20px,5vw,80px) clamp(105px,13vh,150px);
+  display:grid;place-items:center;box-sizing:border-box;
+}
+.statement-scroll-enabled .statement-inner{position:sticky;top:0;min-height:100svh}
+.statement-quote{
+  width:100%;max-width:1280px;margin:0 auto;text-align:center;
+  font:900 clamp(30px,5.65vw,90px)/1.08 Arial,Helvetica,sans-serif;
+  letter-spacing:-.058em;text-transform:uppercase;color:var(--statement-ink);
+  text-wrap:balance;
+}
+.statement-line{display:block}
+.statement-line+.statement-line{margin-top:.025em}
+.statement-quote em{color:var(--statement-accent);font-style:normal;font-weight:inherit;letter-spacing:inherit}
+@media(prefers-reduced-motion:no-preference){
+  .statement-break.statement-play .statement-line{animation:statement-line-in .72s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i,0)*115ms)}
+  .statement-break.statement-play .statement-line:nth-child(2){--i:1}
+  .statement-break.statement-play .statement-line:nth-child(3){--i:2}
+  @keyframes statement-line-in{from{opacity:0;transform:translateY(.24em)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:700px){
+  #main>.statement-break.statement-scroll-enabled{min-height:calc(100svh + clamp(300px,60svh,560px))}
+  .statement-inner{padding:54px 20px 100px;min-height:66svh}
+  .statement-quote{font-size:clamp(25px,7.4vw,48px);line-height:1.1;letter-spacing:-.045em}
+}
+@media(prefers-reduced-motion:reduce){
+  #main>.statement-break.statement-scroll-enabled{min-height:0}
+  .statement-scroll-enabled .statement-inner{position:relative;min-height: min(82svh,760px)}
+}
+
+/* V66: uma superfície única. A cor muda no tempo, não por faixas espaciais. */
+#main {--site-bg:#05080c;--site-ink:#f4f7fc;--site-accent:#79c9ff;position:relative;}
+#main>.continuous-trace{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:var(--site-bg);opacity:1;pointer-events:none;}
+#main>#inicio{position:relative;top:auto;background:transparent;}
+#main #inicio .hero-inner{background:transparent;}
+#main #sobre.about-section,#main #habilidades.skills-section,#main>.statement-break,#main .portfolio-finale,#main #projetos.projects-section,#main #contato.contact-section{background:transparent;box-shadow:none;border:0;}
+#main #sobre .about-head h2,#main #habilidades .skills-head h2{color:var(--site-ink);}
+#main #sobre .about-head h2 span{color:var(--site-accent);}
+#main #sobre .about-head .eyebrow,#main #habilidades .skills-head .skills-kicker,#main #sobre .profile-toolbar{color:var(--site-ink);}
+#main>.statement-break{--statement-ink:var(--site-ink);--statement-accent:var(--site-accent);}
+
+
+/* V70: o texto dos respiros usa o mesmo sistema de animação dos títulos via text-effects.js. */

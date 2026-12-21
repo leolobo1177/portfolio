@@ -1,0 +1,7 @@
+/* V59: finite side entrances and cursor-responsive portrait, no permanent render loop. */
+(()=>{'use strict';const media=matchMedia('(prefers-reduced-motion: reduce)');const animations=new WeakMap();
+function reveal(elements,side=1){if(media.matches)return;[...elements].forEach((el,i)=>{animations.get(el)?.cancel();const a=el.animate([{opacity:0,transform:`translateX(${side*Math.min(26,innerWidth*.035)}px)`},{opacity:1,transform:'translateX(0)'}],{duration:400,delay:Math.min(i,7)*48,easing:'cubic-bezier(.22,.75,.24,1)',fill:'backwards'});animations.set(el,a);});}
+window.PortfolioProfileMotion={reveal};
+for(const [id,left,right] of [['sobre','.profile-nav','.profile-summary,.profile-details'],['habilidades','.skills-sidebar','.skills-summary,.skills-radar']]){const section=document.getElementById(id);if(!section)continue;const art=section.querySelector('.profile-art,.skills-showcase');if('IntersectionObserver'in window){const ob=new IntersectionObserver(([e])=>{if(e.isIntersecting){reveal(section.querySelectorAll(left),-1);reveal(section.querySelectorAll(right),1);ob.disconnect();}},{threshold:.12});ob.observe(section);}
+if(art){art.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||media.matches)return;const r=art.getBoundingClientRect();art.style.setProperty('--portrait-x',`${((e.clientX-r.left)/r.width-.5)*12}px`);art.style.setProperty('--portrait-y',`${((e.clientY-r.top)/r.height-.5)*8}px`);});art.addEventListener('pointerleave',()=>{art.style.setProperty('--portrait-x','0px');art.style.setProperty('--portrait-y','0px');});}}
+})();

@@ -1,0 +1,1 @@
+Coloque aqui as imagens do case. Edite a lista media do projeto em js/case-content.js e informe o caminho relativo em src. Exemplo: assets/cases/trilhos/produto.webp

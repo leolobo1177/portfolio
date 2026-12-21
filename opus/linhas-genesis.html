@@ -1,0 +1,3359 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Opus LED · Genesis</title><style>@font-face{font-family:Poppins;font-weight:300;src:url(assets/font1.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:400;src:url(assets/font2.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:500;src:url(assets/font3.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:600;src:url(assets/font4.ttf);font-display:swap}@font-face{font-family:Poppins;font-weight:700;src:url(assets/font5.ttf);font-display:swap}
+*,:before,:after{box-sizing:border-box}body{margin:0;font:16px/1.5 Poppins,sans-serif}html{overflow-x:clip}img{max-width:100%;height:auto}h1,h2,h3,p,figure{margin:0}button{font:inherit;cursor:pointer}a{text-decoration:none;color:inherit}
+@media(max-width:767px){.elementor-hidden-mobile{display:none!important}}@media(min-width:768px) and (max-width:1024px){.elementor-hidden-tablet{display:none!important}}@media(min-width:1025px){.elementor-hidden-desktop{display:none!important}}
+</style><script src="assets/1.js"></script><script src="assets/13.js"></script><body><div class="elementor-element elementor-element-a3c71f5 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="a3c71f5" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- =========================
+     OPUS | GENESIS INTRO
+========================= -->
+<section id="genesis-intro">
+<div class="genesis-video-wrapper">
+<!-- DESKTOP -->
+<video loop muted playsinline disablepictureinpicture class="genesis-video genesis-desktop" id="genesis-video-desktop" preload="auto">
+<source src="assets/55.mp4" type="video/mp4"/>
+</video>
+<!-- MOBILE -->
+<video loop muted playsinline disablepictureinpicture class="genesis-video genesis-mobile" id="genesis-video-mobile" preload="metadata">
+<source src="assets/56.mp4" type="video/mp4"/>
+</video>
+<!-- INDICADOR DE SCROLL -->
+<button aria-label="Continuar página" id="genesis-scroll">
+<span class="genesis-scroll-text">
+                DESCUBRA
+            </span>
+<span class="genesis-mouse">
+<span class="genesis-wheel"></span>
+</span>
+<span class="genesis-arrow">
+                ↓
+            </span>
+</button>
+</div>
+</section>
+<style>
+
+/* ========================================
+   INTRO
+======================================== */
+
+#genesis-intro {
+
+    position: relative;
+
+    width: 100vw;
+
+    height: 100vh;
+    height: 100svh;
+    height: 100dvh;
+
+    margin-left: calc(50% - 50vw);
+
+    background: #000;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+
+/* ========================================
+   WRAPPER
+======================================== */
+
+.genesis-video-wrapper {
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    background: #000;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   VIDEOS
+======================================== */
+
+.genesis-video {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    background: #000;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition:
+        opacity .6s cubic-bezier(.16,1,.3,1);
+
+    will-change: opacity;
+}
+
+
+/* vídeo atualmente visível */
+
+.genesis-video.is-active {
+
+    opacity: 1;
+
+    z-index: 2;
+}
+
+
+/* vídeo reserva */
+
+.genesis-video:not(.is-active) {
+
+    z-index: 1;
+}
+
+
+/* ========================================
+   SCROLL
+======================================== */
+
+#genesis-scroll {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 38px;
+
+    transform:
+        translate(-50%, 25px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+
+    color: #fff;
+
+    cursor: pointer;
+
+
+    opacity: 0;
+
+    visibility: hidden;
+
+
+    transition:
+
+        opacity .8s ease,
+
+        transform .8s
+        cubic-bezier(.16,1,.3,1),
+
+        visibility .8s;
+
+
+    z-index: 20;
+}
+
+
+/* aparece depois do vídeo */
+
+#genesis-scroll.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translate(-50%,0);
+}
+
+
+/* ========================================
+   TEXTO
+======================================== */
+
+.genesis-scroll-text {
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 400;
+
+    letter-spacing: 4px;
+
+    color: #fff;
+
+    opacity: .85;
+}
+
+
+/* ========================================
+   MOUSE
+======================================== */
+
+.genesis-mouse {
+
+    position: relative;
+
+    display: block;
+
+    width: 22px;
+
+    height: 35px;
+
+    border:
+
+        1px solid
+
+        rgba(255,255,255,.85);
+
+    border-radius: 20px;
+}
+
+
+/* bolinha */
+
+.genesis-wheel {
+
+    position: absolute;
+
+    top: 7px;
+
+    left: 50%;
+
+    width: 3px;
+
+    height: 6px;
+
+    background: #fff;
+
+    border-radius: 4px;
+
+    transform:
+        translateX(-50%);
+
+    animation:
+
+        genesisWheel
+
+        1.7s
+
+        ease
+
+        infinite;
+}
+
+
+@keyframes genesisWheel {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%,0);
+    }
+
+
+    20% {
+
+        opacity: 1;
+    }
+
+
+    70% {
+
+        opacity: 1;
+    }
+
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%,10px);
+    }
+
+}
+
+
+/* ========================================
+   SETA
+======================================== */
+
+.genesis-arrow {
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size: 17px;
+
+    line-height: 1;
+
+    animation:
+
+        genesisArrow
+
+        1.5s
+
+        ease-in-out
+
+        infinite;
+}
+
+
+@keyframes genesisArrow {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+        opacity: .5;
+    }
+
+
+    50% {
+
+        transform:
+            translateY(5px);
+
+        opacity: 1;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width:767px) {
+
+    #genesis-scroll {
+
+        bottom: 28px;
+    }
+
+
+    .genesis-scroll-text {
+
+        font-size: 9px;
+
+        letter-spacing: 3px;
+    }
+
+
+    .genesis-mouse {
+
+        width: 20px;
+
+        height: 32px;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (
+    prefers-reduced-motion: reduce
+) {
+
+    .genesis-wheel,
+    .genesis-arrow {
+
+        animation: none;
+    }
+
+
+    .genesis-video {
+
+        transition: none;
+    }
+
+}
+
+</style>
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* ===================================
+           ELEMENTOS
+        =================================== */
+
+        const desktopVideo =
+            document.getElementById(
+                "genesis-video-desktop"
+            );
+
+
+        const mobileVideo =
+            document.getElementById(
+                "genesis-video-mobile"
+            );
+
+
+        const scrollButton =
+            document.getElementById(
+                "genesis-scroll"
+            );
+
+
+        const mediaQuery =
+            window.matchMedia(
+                "(max-width: 767px)"
+            );
+
+
+        let introFinished = false;
+
+        let currentVideo = null;
+
+
+
+        /* ===================================
+           IDENTIFICA VIDEO CORRETO
+        =================================== */
+
+        function getCorrectVideo() {
+
+            return mediaQuery.matches
+
+                ? mobileVideo
+
+                : desktopVideo;
+
+        }
+
+
+
+        /* ===================================
+           MOSTRAR VIDEO
+        =================================== */
+
+        function showVideo(video) {
+
+            desktopVideo.classList.remove(
+                "is-active"
+            );
+
+            mobileVideo.classList.remove(
+                "is-active"
+            );
+
+
+            video.classList.add(
+                "is-active"
+            );
+
+
+            currentVideo = video;
+
+        }
+
+
+
+        function finishIntro() {
+          if (introFinished) return;
+          introFinished=true;
+          scrollButton.classList.add("active");
+        }
+        [desktopVideo,mobileVideo].forEach(v=>v.addEventListener('playing',finishIntro,{once:true}));
+
+        function startIntro() {
+
+
+            currentVideo =
+                getCorrectVideo();
+
+
+            showVideo(
+                currentVideo
+            );
+
+
+            currentVideo.currentTime = 0;
+
+
+            const playPromise =
+                currentVideo.play();
+
+
+            if (
+                playPromise !== undefined
+            ) {
+
+
+                playPromise.catch(
+                    function () {
+
+
+                        /*
+                         * Fallback caso autoplay
+                         * seja bloqueado.
+                         */
+
+                        document.addEventListener(
+
+                            "click",
+
+                            function startVideo() {
+
+
+                                currentVideo.play();
+
+
+                            },
+
+                            {
+                                once: true
+                            }
+
+                        );
+
+                    }
+                );
+
+            }
+
+        }
+
+
+
+        /* ===================================
+           QUANDO DESKTOP TERMINAR
+        =================================== */
+
+        desktopVideo.addEventListener(
+            "ended",
+            function () {
+
+                if (
+                    currentVideo ===
+                    desktopVideo
+                ) {
+
+                    finishIntro();
+
+                }
+
+            }
+        );
+
+
+
+        /* ===================================
+           QUANDO MOBILE TERMINAR
+        =================================== */
+
+        mobileVideo.addEventListener(
+            "ended",
+            function () {
+
+                if (
+                    currentVideo ===
+                    mobileVideo
+                ) {
+
+                    finishIntro();
+
+                }
+
+            }
+        );
+
+
+
+        /* ===================================
+           RESPONSIVIDADE APÓS FINAL
+        =================================== */
+
+        function handleScreenChange() {
+
+
+            /*
+             * Durante a animação inicial
+             * não trocamos o vídeo.
+             *
+             * Depois que terminou,
+             * desktop/mobile passam a
+             * responder dinamicamente.
+             */
+
+            if (!introFinished) {
+
+                return;
+
+            }
+
+
+            const correctVideo =
+                getCorrectVideo();
+
+
+            /*
+             * Já estamos no correto.
+             */
+
+            if (
+                correctVideo ===
+                currentVideo
+            ) {
+
+                return;
+
+            }
+
+
+            /*
+             * Garante que a nova versão
+             * esteja exatamente no final.
+             */
+
+            currentVideo.pause();
+
+
+            /*
+             * Faz crossfade entre
+             * desktop e mobile.
+             */
+
+            showVideo(
+                correctVideo
+            );
+            correctVideo.play().catch(()=>{});
+
+        }
+
+
+
+        /* ===================================
+           BREAKPOINT
+        =================================== */
+
+        if (
+            mediaQuery.addEventListener
+        ) {
+
+            mediaQuery.addEventListener(
+                "change",
+                handleScreenChange
+            );
+
+        } else {
+
+            /*
+             * Safari antigo.
+             */
+
+            mediaQuery.addListener(
+                handleScreenChange
+            );
+
+        }
+
+
+
+        /* ===================================
+           RESIZE EXTRA
+        =================================== */
+
+        let resizeTimer;
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+
+                clearTimeout(
+                    resizeTimer
+                );
+
+
+                resizeTimer =
+                    setTimeout(
+
+                        handleScreenChange,
+
+                        100
+
+                    );
+
+            }
+        );
+
+
+
+        /* ===================================
+           BOTÃO SCROLL
+        =================================== */
+
+        scrollButton.addEventListener(
+            "click",
+            function () {
+
+
+                const section =
+                    document.getElementById(
+                        "genesis-intro"
+                    );
+
+
+                const nextSection =
+                    section.nextElementSibling;
+
+
+                if (nextSection) {
+
+
+                    nextSection.scrollIntoView({
+
+                        behavior:
+                            "smooth",
+
+                        block:
+                            "start"
+
+                    });
+
+
+                } else {
+
+
+                    window.scrollBy({
+
+                        top:
+                            window.innerHeight,
+
+                        behavior:
+                            "smooth"
+
+                    });
+
+                }
+
+            }
+        );
+
+
+
+        /* ===================================
+           INICIA
+        =================================== */
+
+        startIntro();
+
+    }
+);
+
+</script> </div>
+</div>
+<div class="elementor-element elementor-element-dec70e8 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="dec70e8" data-widget_type="html.default">
+<div class="elementor-widget-container">
+
+<style>
+  .opus-patente-banner {
+    position: relative;
+    display: block;
+    width: 100vw;
+    max-width: none;
+    margin: 0 calc(50% - 50vw);
+    padding: 0;
+    overflow: hidden;
+    background: #181818;
+  }
+
+  .opus-patente-banner picture,
+  .opus-patente-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Desktop */
+  .opus-patente-banner .opus-patente-titulo {
+    position: absolute;
+    top: 16%;
+    right: 7%;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(28px, 4.1vw, 80px);
+    font-weight: 200;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-align: right;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .opus-patente-banner .opus-patente-titulo strong {
+    font-family: inherit;
+    font-weight: 600;
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .opus-patente-banner .opus-patente-titulo {
+      top: 19%;
+      right: 0;
+      left: 0;
+      font-size: clamp(22px, 7.2vw, 48px);
+      text-align: center;
+    }
+  }
+</style>
+<section class="opus-patente-banner" data-opus-patente="">
+<picture>
+<source height="16" media="(max-width: 767px)" srcset="assets/57.png" width="9"/>
+<img alt="Detalhe do produto com o logotipo OPUS em relevo." decoding="async" height="9" src="assets/58.png" width="16"/>
+</picture>
+<h2 class="opus-patente-titulo">Patentado <strong>OPUS</strong></h2>
+</section>
+<script>
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  function iniciarBanners() {
+    if (!window.gsap) return;
+
+    const banners = document.querySelectorAll(
+      '[data-opus-patente]:not([data-animacao-iniciada])'
+    );
+
+    banners.forEach((banner) => {
+      const titulo = banner.querySelector('.opus-patente-titulo');
+      if (!titulo) return;
+
+      banner.setAttribute('data-animacao-iniciada', '');
+
+      const animacao = window.gsap.from(titulo, {
+        opacity: 0,
+        y: 16,
+        duration: 0.9,
+        ease: 'power2.out',
+        paused: true,
+        clearProps: 'opacity,transform'
+      });
+
+      const observador = new IntersectionObserver(([entrada]) => {
+        if (!entrada.isIntersecting) return;
+        observador.disconnect();
+        animacao.play();
+      });
+
+      observador.observe(banner);
+    });
+  }
+
+  if (window.gsap) {
+    iniciarBanners();
+    return;
+  }
+
+  if (document.querySelector('script[data-opus-patente-gsap]')) return;
+
+  const script = document.createElement('script');
+  script.src = 'assets/1.js';
+  script.setAttribute('data-opus-patente-gsap', '');
+  script.addEventListener('load', iniciarBanners, { once: true });
+  document.head.appendChild(script);
+})();
+</script> </div>
+</div>
+<div class="elementor-element elementor-element-b7d8dfd elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="b7d8dfd" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- =====================================================
+     OPUS | GENESIS - LINHA COMPLETA
+===================================================== -->
+<section id="genesis-modelos">
+<!-- =================================================
+         INTRO
+    ================================================== -->
+<div class="genesis-modelos-intro">
+<span class="genesis-eyebrow">
+            LINHA GENESIS
+        </span>
+<h2 class="genesis-modelos-title">
+            Infinitas formas de transformar a luz.
+        </h2>
+<div class="genesis-title-line"></div>
+<p class="genesis-modelos-description">
+            Uma família criada para diferentes projetos,
+            unindo precisão, versatilidade e personalidade.
+        </p>
+</div>
+<!-- =================================================
+         ÁREA DO VÍDEO
+    ================================================== -->
+<div class="genesis-media-section">
+<div class="genesis-media-stage" id="genesis-media-stage">
+<!-- Imagem somente para desktop, mantida inerte no mobile -->
+<template id="genesis-desktop-cover">
+<img alt="Linha Genesis" class="genesis-modelos-image" decoding="async" src="assets/59.png"/>
+</template>
+<!-- VÍDEO -->
+<!-- Fonte selecionada via JavaScript conforme a tela: sem carregar os dois arquivos -->
+<video loop muted playsinline disablepictureinpicture autoplay="" class="genesis-modelos-video" data-src-desktop="assets/60.mp4" data-src-mobile="assets/61.mp4" id="genesis-modelos-video" preload="auto" webkit-playsinline=""></video>
+<!-- Se o navegador bloquear o autoplay, permite iniciar por toque, sem imagem de abertura -->
+<button aria-label="Reproduzir vídeo Genesis" class="genesis-video-play" hidden="" type="button">
+<span aria-hidden="true">▶</span>
+</button>
+<!-- GRADIENTE FINAL -->
+<div class="genesis-final-gradient"></div>
+<!-- LINK FINAL -->
+<a target="_blank" rel="noopener" class="genesis-final-link" href="https://opusled.com.br/categoria-produto/uso-interno/genesis/">
+<span>
+                    DESCUBRA A LINHA COMPLETA
+                </span>
+<span class="genesis-link-arrow">
+                    ↗
+                </span>
+</a>
+</div>
+</div>
+</section>
+<style>
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+#genesis-modelos {
+
+    position: relative;
+
+    /* Largura total sem forçar rolagem horizontal em páginas com scrollbar. */
+    width: var(--genesis-real-vw, 100vw);
+
+    margin-left:
+        calc(50% - var(--genesis-half-vw, 50vw));
+
+    background: #000;
+
+    color: #fff;
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   INTRO
+   MAIS COMPACTA
+===================================================== */
+
+.genesis-modelos-intro {
+
+    position: relative;
+
+    width: min(92%, 1450px);
+
+    /*
+     * Antes estava em 70vh.
+     * Agora a área fica bem mais enxuta.
+     */
+    min-height: 48vh;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding:
+
+        60px
+
+        30px
+
+        45px;
+
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.genesis-eyebrow {
+
+    display: block;
+
+    margin-bottom: 16px;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 400;
+
+    letter-spacing: 6px;
+
+    color:
+
+        rgba(
+            255,
+            255,
+            255,
+            .55
+        );
+
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.genesis-modelos-title {
+
+    margin: 0;
+
+    padding: 0;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size:
+
+        clamp(
+            32px,
+            3vw,
+            52px
+        );
+
+    line-height: 1.15;
+
+    font-weight: 400;
+
+    letter-spacing: -.035em;
+
+    color: #fff;
+
+    /*
+     * Mantém uma linha no desktop.
+     */
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   RED LINE
+===================================================== */
+
+.genesis-title-line {
+
+    width: 0;
+
+    height: 2px;
+
+    margin-top: 22px;
+
+    background: #e31b23;
+
+    transition:
+
+        width
+
+        1.2s
+
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        );
+
+}
+
+
+.genesis-modelos-intro.is-visible
+.genesis-title-line {
+
+    width: 62px;
+
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.genesis-modelos-description {
+
+    max-width: 670px;
+
+    margin:
+
+        20px
+
+        auto
+
+        0;
+
+    padding: 0;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size:
+
+        clamp(
+            13px,
+            1vw,
+            16px
+        );
+
+    line-height: 1.7;
+
+    font-weight: 300;
+
+    color:
+
+        rgba(
+            255,
+            255,
+            255,
+            .52
+        );
+
+}
+
+
+/* =====================================================
+   INTRO ANIMATION
+===================================================== */
+
+.genesis-eyebrow,
+.genesis-modelos-title,
+.genesis-modelos-description {
+
+    opacity: 0;
+
+    transform:
+        translateY(30px);
+
+    transition:
+
+        opacity
+        1s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        ),
+
+        transform
+        1s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        );
+
+}
+
+
+.genesis-modelos-title {
+
+    transition-delay: .08s;
+
+}
+
+
+.genesis-modelos-description {
+
+    transition-delay: .18s;
+
+}
+
+
+.genesis-modelos-intro.is-visible
+.genesis-eyebrow,
+
+.genesis-modelos-intro.is-visible
+.genesis-modelos-title,
+
+.genesis-modelos-intro.is-visible
+.genesis-modelos-description {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =====================================================
+   MEDIA SECTION
+===================================================== */
+
+.genesis-media-section {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #000;
+
+}
+
+
+/* =====================================================
+   MEDIA STAGE
+===================================================== */
+
+.genesis-media-stage {
+
+    position: relative;
+
+    width: 86vw;
+
+    height:
+        min(
+            75vh,
+            48.375vw
+        );
+
+    overflow: hidden;
+
+    background: #050505;
+
+    border-radius: 14px;
+
+    transform:
+        scale(.94);
+
+    opacity: .75;
+
+    will-change:
+        width,
+        height,
+        transform,
+        border-radius;
+
+    transition:
+
+        width
+        1.35s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        ),
+
+        height
+        1.35s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        ),
+
+        border-radius
+        1.2s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        ),
+
+        transform
+        1.35s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        ),
+
+        opacity
+        .8s
+        ease;
+
+}
+
+
+/* =====================================================
+   EXPANSÃO FULLSCREEN
+===================================================== */
+
+.genesis-media-stage.is-expanded {
+
+    width: var(--genesis-real-vw, 100vw);
+
+    height: 100vh;
+    height: 100dvh;
+
+    border-radius: 0;
+
+    transform:
+        scale(1);
+
+    opacity: 1;
+
+}
+
+
+/* =====================================================
+   IMAGEM
+===================================================== */
+
+.genesis-modelos-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    z-index: 1;
+
+    opacity: 1;
+
+    transform:
+        scale(1);
+
+    transition:
+
+        opacity
+        .8s
+        ease,
+
+        transform
+        2s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        );
+
+}
+
+
+/* leve zoom na expansão */
+
+.genesis-media-stage.is-expanded
+.genesis-modelos-image {
+
+    transform:
+        scale(1.02);
+
+}
+
+
+/* imagem desaparece quando o vídeo começa */
+
+.genesis-media-stage.video-started
+.genesis-modelos-image {
+
+    opacity: 0;
+
+}
+
+
+/* =====================================================
+   VÍDEO
+===================================================== */
+
+.genesis-modelos-video {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    background: #000;
+
+    z-index: 2;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+
+        opacity
+        .8s
+        ease;
+
+}
+
+
+/* vídeo entra */
+
+.genesis-media-stage.video-started
+.genesis-modelos-video {
+
+    opacity: 1;
+
+}
+
+
+/* =====================================================
+   GRADIENTE FINAL
+===================================================== */
+
+.genesis-final-gradient {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    background:
+
+        linear-gradient(
+
+            to top,
+
+            rgba(
+                0,
+                0,
+                0,
+                .48
+            )
+
+            0%,
+
+            rgba(
+                0,
+                0,
+                0,
+                .10
+            )
+
+            22%,
+
+            transparent
+
+            45%
+
+        );
+
+    transition:
+
+        opacity
+        1s
+        ease;
+
+}
+
+
+.genesis-media-stage.is-finished
+.genesis-final-gradient {
+
+    opacity: 1;
+
+}
+
+
+/* =====================================================
+   LINK FINAL
+===================================================== */
+
+.genesis-final-link {
+
+    position: absolute;
+
+    left: 50%;
+
+    /*
+     * Mais próximo da parte inferior.
+     */
+    bottom:
+
+        clamp(
+            14px,
+            1.5vw,
+            24px
+        );
+
+    z-index: 10;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding:
+
+        10px
+
+        8px;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 400;
+
+    letter-spacing: 5px;
+
+    text-decoration:
+        none !important;
+
+    color:
+        #fff !important;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+
+        translate(
+            -50%,
+            18px
+        );
+
+    transition:
+
+        opacity
+        .9s
+        ease,
+
+        transform
+        1s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        ),
+
+        visibility
+        1s;
+
+}
+
+
+/* =====================================================
+   UNDERLINE
+===================================================== */
+
+.genesis-final-link::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 8px;
+
+    right: 8px;
+
+    bottom: 3px;
+
+    height: 1px;
+
+    background:
+
+        rgba(
+            255,
+            255,
+            255,
+            .55
+        );
+
+    transform:
+        scaleX(0);
+
+    transform-origin:
+        right center;
+
+    transition:
+
+        transform
+        .5s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        );
+
+}
+
+
+/* =====================================================
+   LINK APARECE NO FINAL
+===================================================== */
+
+.genesis-media-stage.is-finished
+.genesis-final-link {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+
+        translate(
+            -50%,
+            0
+        );
+
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.genesis-final-link:hover::after {
+
+    transform:
+        scaleX(1);
+
+    transform-origin:
+        left center;
+
+}
+
+
+/* =====================================================
+   SETA
+===================================================== */
+
+.genesis-link-arrow {
+
+    display: inline-block;
+
+    font-size: 15px;
+
+    letter-spacing: 0;
+
+    transition:
+
+        transform
+        .4s
+        cubic-bezier(
+            .16,
+            1,
+            .3,
+            1
+        );
+
+}
+
+
+.genesis-final-link:hover
+.genesis-link-arrow {
+
+    transform:
+
+        translate(
+            3px,
+            -3px
+        );
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (
+    min-width: 768px
+)
+and
+(
+    max-width: 1100px
+) {
+
+    .genesis-modelos-intro {
+
+        min-height: 45vh;
+
+    }
+
+
+    .genesis-modelos-title {
+
+        font-size:
+            clamp(
+                31px,
+                4.4vw,
+                46px
+            );
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (
+    max-width: 767px
+) {
+
+    .genesis-modelos-intro {
+
+        min-height: auto;
+
+        width: 100%;
+
+        padding: 5px 24px 28px;
+
+    }
+
+
+    .genesis-eyebrow {
+
+        font-size: 8px;
+
+        letter-spacing: 4px;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .genesis-modelos-title {
+
+        font-size:
+
+            clamp(
+                28px,
+                8vw,
+                38px
+            );
+
+        line-height: 1.15;
+
+        white-space: normal;
+
+        max-width: 520px;
+
+    }
+
+
+    .genesis-title-line {
+
+        margin-top: 20px;
+
+    }
+
+
+    .genesis-title-line {
+
+        height: 2px;
+
+    }
+
+
+    .genesis-modelos-description {
+
+        max-width: 390px;
+
+        font-size: 13px;
+
+        line-height: 1.65;
+
+        margin-top: 18px;
+
+    }
+
+
+    /* Mobile: sem imagem inicial ou etapa de expansão; vídeo ocupa a área desde o início. */
+    #genesis-modelos .genesis-media-stage,
+    #genesis-modelos .genesis-media-stage.is-expanded {
+        width: var(--genesis-real-vw, 100vw);
+        height: 100vh;
+        height: 100dvh;
+        border-radius: 0;
+        transform: none;
+        opacity: 1;
+        transition: none;
+    }
+
+    #genesis-modelos .genesis-modelos-image {
+        display: none !important;
+    }
+
+    #genesis-modelos .genesis-modelos-video {
+        display: block;
+        opacity: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: none;
+    }
+
+    /* link mais baixo no mobile */
+
+    .genesis-final-link {
+
+        bottom: 14px;
+
+        max-width: 94%;
+
+        font-size: 8px;
+
+        letter-spacing: 3px;
+
+        gap: 9px;
+
+        padding:
+
+            8px
+
+            6px;
+
+    }
+
+
+    .genesis-link-arrow {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (
+    prefers-reduced-motion: reduce
+) {
+
+    .genesis-modelos-title,
+    .genesis-modelos-description,
+    .genesis-eyebrow,
+    .genesis-title-line,
+    .genesis-media-stage,
+    .genesis-modelos-image,
+    .genesis-modelos-video,
+    .genesis-final-link {
+
+        transition-duration:
+            .01ms !important;
+
+    }
+
+}
+
+
+/* Mobile: não existe poster/imagem. O elemento video é a primeira camada visível. */
+@media (max-width:767px) {
+  #genesis-modelos .genesis-modelos-image { display:none !important; }
+  #genesis-modelos .genesis-modelos-video,
+  #genesis-modelos .genesis-media-stage:not(.video-started) .genesis-modelos-video {
+    display:block !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    transition:none !important;
+  }
+  #genesis-modelos .genesis-media-stage { background:#000; }
+}
+#genesis-modelos .genesis-video-play {
+  position:absolute; z-index:11; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:64px; height:64px; border-radius:50%;
+  display:grid; place-items:center; cursor:pointer;
+  color:#fff; background:rgba(0,0,0,.62);
+  border:1px solid rgba(255,255,255,.62);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+#genesis-modelos .genesis-video-play[hidden] { display:none !important; }
+#genesis-modelos .genesis-video-play span {font-size:21px; margin-left:3px; }
+
+</style>
+<script>
+(function () {
+    "use strict";
+    function iniciarGenesis() {
+        const section = document.getElementById('genesis-modelos');
+        if (!section || section.dataset.genesisMounted === '1') return;
+        section.dataset.genesisMounted = '1';
+
+        const intro = section.querySelector('.genesis-modelos-intro');
+        const mediaSection = section.querySelector('.genesis-media-section');
+        const stage = section.querySelector('.genesis-media-stage');
+        const video = section.querySelector('.genesis-modelos-video');
+        const playButton = section.querySelector('.genesis-video-play');
+        const isMobile = window.matchMedia('(max-width: 767px)').matches;
+        let started = false;
+        let finished = false;
+        let expanded = false;
+
+        function syncWidth() {
+            const w = document.documentElement.clientWidth || window.innerWidth;
+            section.style.setProperty('--genesis-real-vw', w + 'px');
+            section.style.setProperty('--genesis-half-vw', w / 2 + 'px');
+        }
+        syncWidth();
+        window.addEventListener('resize', syncWidth, {passive:true});
+
+        function iniciarIntroTexto() { intro.classList.add('is-visible'); }
+        if ('IntersectionObserver' in window) {
+            const ob = new IntersectionObserver(entries => {
+                if(entries.some(entry => entry.isIntersecting)) {
+                    iniciarIntroTexto(); ob.disconnect();
+                }
+            }, {threshold:.25});
+            ob.observe(intro);
+        } else iniciarIntroTexto();
+
+        function exibirPlay() {
+            if (!finished && playButton) playButton.hidden = false;
+        }
+        function ocultarPlay() {
+            if (playButton) playButton.hidden = true;
+        }
+        function tentarReproduzir() {
+            video.muted = true;
+            video.defaultMuted = true;
+            video.playsInline = true;
+            video.setAttribute('playsinline','');
+            video.setAttribute('webkit-playsinline','');
+            const attempt = video.play();
+            if(attempt && typeof attempt.then === 'function') {
+                attempt.then(ocultarPlay).catch(exibirPlay);
+            }
+        }
+
+        video.addEventListener('playing', () => {
+            stage.classList.add('video-started');
+            ocultarPlay();
+        });
+        video.addEventListener('ended', () => {
+            if(finished) return;
+            finished = true;
+            ocultarPlay();
+            // Pause on last frame, but avoid seeking if this would leave the frame blank.
+            video.pause();
+            stage.classList.add('is-finished');
+        });
+        if(playButton) playButton.addEventListener('click', tentarReproduzir);
+
+        if (isMobile) {
+            // No mobile, NÃO cria a imagem inicial nem aguarda IntersectionObserver.
+            // A seção apresenta o video desde o primeiro paint.
+            stage.classList.add('is-expanded','video-started');
+            video.autoplay = true;
+            video.preload = 'auto';
+            video.src = video.dataset.srcMobile;
+            video.load();
+            started = true;
+            tentarReproduzir();
+            return;
+        }
+
+        // Desktop inalterado: imagem inicial -> expansão -> vídeo depois da expansão.
+        video.autoplay = true;
+        video.preload = 'none';
+        const template = section.querySelector('#genesis-desktop-cover');
+        if(template) stage.insertBefore(template.content.cloneNode(true), stage.firstChild);
+        function expandir() {
+            if(expanded) return;
+            expanded = true;
+            stage.classList.add('is-expanded');
+            window.setTimeout(() => {
+                if(started) return;
+                started = true;
+                video.src = video.dataset.srcDesktop;
+                video.load();
+                tentarReproduzir();
+            }, 1150);
+        }
+        if ('IntersectionObserver' in window) {
+            const ob = new IntersectionObserver(entries => {
+                if(entries.some(entry => entry.isIntersecting)) {
+                    expandir(); ob.disconnect();
+                }
+            }, {threshold:0, rootMargin:'-34% 0px -34% 0px'});
+            ob.observe(mediaSection);
+        } else expandir();
+    }
+
+    // Script vem após a seção HTML: pode iniciar imediatamente, sem aguardar imagens,
+    // window.load ou o detector de rolagem no mobile.
+    if (document.getElementById('genesis-modelos')) iniciarGenesis();
+    else document.addEventListener('DOMContentLoaded', iniciarGenesis, {once:true});
+    if(window.elementorFrontend && window.elementorFrontend.hooks) {
+        window.elementorFrontend.hooks.addAction('frontend/element_ready/global', iniciarGenesis);
+    }
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-7e21d63 elementor-hidden-mobile elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="7e21d63" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<style>
+  .opus-gsap-section {
+    position: relative;
+    display: block;
+    max-width: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    background: #f8f5f6;
+  }
+
+  .opus-gsap-screen {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #f8f5f6;
+    z-index: 100;
+  }
+
+  /* Seletores independentes para funcionar com pinReparent. */
+  .opus-gsap-video {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .opus-gsap-status {
+    position: absolute;
+    bottom: 24px;
+    left: 20px;
+    right: 20px;
+    margin: 0;
+    text-align: center;
+    font: 14px/1.5 Arial, sans-serif;
+    color: #302927;
+    pointer-events: none;
+  }
+
+  .opus-gsap-status[hidden] {
+    display: none !important;
+  }
+  
+   /* Coloca o vídeo acima da estrutura do tema Arredo. */
+  .opus-gsap-screen {
+    z-index: 1001 !important;
+  }
+</style>
+<section class="opus-gsap-section">
+<div class="opus-gsap-screen">
+<video loop muted playsinline disablepictureinpicture aria-label="Componentes das lâmpadas Opus" class="opus-gsap-video" preload="auto" src="assets/62.mp4" webkit-playsinline=""></video>
+<p class="opus-gsap-status">
+      Carregando vídeo…
+    </p>
+</div>
+<script>
+  (() => {
+    const section = document.currentScript.closest(".opus-gsap-section");
+    if (!section || section.dataset.started) return;
+    section.dataset.started = "true";
+
+    const screen = section.querySelector(".opus-gsap-screen");
+    const video = section.querySelector("video");
+    const status = section.querySelector(".opus-gsap-status");
+
+    // Quantidade de telas de rolagem para a animação.
+    const SCROLL_TELAS = 4;
+
+    // Trecho adicional mantendo o quadro final.
+    const PAUSA_FINAL = 0.6;
+
+    const state = { time: 0 };
+    let timeline;
+    let scrollPixels = 0;
+    let running = false;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    function message(text) {
+      status.textContent = text;
+      status.hidden = !text;
+    }
+
+    function editorActive() {
+      return (
+        document.body.classList.contains("elementor-editor-active") ||
+        !!(
+          window.elementorFrontend &&
+          typeof window.elementorFrontend.isEditMode === "function" &&
+          window.elementorFrontend.isEditMode()
+        )
+      );
+    }
+
+    function loadScript(url, globalName) {
+      if (window[globalName]) return Promise.resolve();
+
+      window.opusGsapLoads = window.opusGsapLoads || {};
+      if (window.opusGsapLoads[url]) {
+        return window.opusGsapLoads[url];
+      }
+
+      window.opusGsapLoads[url] = new Promise((resolve, reject) => {
+        const tag = document.createElement("script");
+        tag.src = url;
+        tag.onload = () => {
+          window[globalName]
+            ? resolve()
+            : reject(new Error("Biblioteca indisponível"));
+        };
+        tag.onerror = () => reject(new Error("Falha no carregamento"));
+        document.head.appendChild(tag);
+      });
+
+      return window.opusGsapLoads[url];
+    }
+
+    function waitForVideo() {
+      return new Promise((resolve, reject) => {
+        if (video.readyState >= 2 && Number.isFinite(video.duration)) {
+          resolve();
+          return;
+        }
+
+        function cleanup() {
+          video.removeEventListener("loadeddata", ready);
+          video.removeEventListener("error", failed);
+        }
+
+        function ready() {
+          if (!Number.isFinite(video.duration)) return;
+          cleanup();
+          resolve();
+        }
+
+        function failed() {
+          cleanup();
+          reject(new Error("Não foi possível carregar o MP4"));
+        }
+
+        video.addEventListener("loadeddata", ready);
+        video.addEventListener("error", failed);
+
+        if (video.error) failed();
+        else video.load();
+      });
+    }
+
+    function measure() {
+      // Calcula a largura real da janela, sem a barra de rolagem.
+      section.style.width = "100%";
+      section.style.marginLeft = "0";
+      section.style.marginRight = "0";
+
+      const left = section.getBoundingClientRect().left;
+      const width = document.documentElement.clientWidth;
+
+      section.style.width = width + "px";
+      section.style.marginLeft = -left + "px";
+
+      const height = screen.offsetHeight;
+      scrollPixels = height * (SCROLL_TELAS + PAUSA_FINAL);
+
+      // Reserva o scroll explicitamente, inclusive dentro de flex.
+      section.style.height = running
+        ? height + scrollPixels + "px"
+        : height + "px";
+    }
+
+    function updateVideo() {
+      if (video.seeking || video.readyState < 2) return;
+
+      if (Math.abs(video.currentTime - state.time) > 0.02) {
+        try {
+          video.currentTime = state.time;
+        } catch (_) {}
+      }
+    }
+
+    video.addEventListener("seeked", updateVideo);
+
+    async function init() {
+      measure();
+
+      // Mantém o widget editável no Elementor.
+      if (editorActive()) {
+        message("Prévia: teste o scroll na página publicada.");
+        return;
+      }
+
+      // Mantém controles para quem prefere menos movimento.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        message("");
+        return;
+      }
+
+      try {
+        await Promise.all([
+          waitForVideo(),
+          (async () => {
+            await loadScript(
+              "assets/1.js",
+              "gsap"
+            );
+            await loadScript(
+              "assets/13.js",
+              "ScrollTrigger"
+            );
+          })()
+        ]);
+
+        if (!section.isConnected) return;
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        video.controls = false;
+        message("");
+
+        running = true;
+        measure();
+
+        const endTime = Math.max(0, video.duration - 0.04);
+
+        timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => "+=" + scrollPixels,
+
+            pin: screen,
+            pinType: "fixed",
+            pinReparent: true,
+            pinSpacing: false,
+
+            scrub: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true
+          }
+        });
+
+        timeline.to(state, {
+          time: endTime,
+          duration: SCROLL_TELAS,
+          ease: "none",
+          onUpdate: updateVideo
+        });
+
+        // Mantém o quadro final antes de liberar a seção.
+        timeline.to({}, {
+          duration: PAUSA_FINAL
+        });
+
+        ScrollTrigger.addEventListener("refreshInit", measure);
+        ScrollTrigger.refresh();
+
+        if (document.readyState !== "complete") {
+          window.addEventListener("load", () => {
+            ScrollTrigger.refresh();
+          }, { once: true });
+        }
+
+        if (document.fonts) {
+          document.fonts.ready.then(() => ScrollTrigger.refresh());
+        }
+      } catch (error) {
+        video.controls = false;
+        message("Falha ao carregar a animação. Verifique o vídeo e o acesso ao CDN.");
+        console.error("Opus — vídeo com scroll:", error);
+      }
+    }
+
+    init();
+  })();
+  </script>
+</section> </div>
+</div>
+<div class="elementor-element elementor-element-57870f8 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="57870f8" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- OPUS Genesis V9 | Elementor HTML | Mobile compacto | Sem bibliotecas externas -->
+<style>
+/* Todos os estilos pertencem somente a esta vitrine. */
+.opus-genesis-fast {
+  --og-red:#cc1521;
+  --og-light:#efede9;
+  --og-dark:#171717;
+  --og-view-width:100vw;
+  --og-view-half:50vw;
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  width:var(--og-view-width);
+  max-width:var(--og-view-width);
+  margin-left:calc(50% - var(--og-view-half));
+  margin-right:calc(50% - var(--og-view-half));
+  overflow:hidden;
+  background:var(--og-light);
+  font-family:'Poppins',Arial,sans-serif;
+}
+.opus-genesis-fast *, .opus-genesis-fast *::before, .opus-genesis-fast *::after {box-sizing:border-box;}
+.opus-genesis-fast button {font:inherit;}
+.opus-genesis-fast .og-stage {
+  --og-text:#302927;
+  --og-glass:rgba(255,255,255,.62);
+  --og-border:rgba(48,41,39,.14);
+  position:relative;
+  width:100%;
+  height:100vh;
+  min-height:640px;
+  max-height:980px;
+  overflow:hidden;
+  background-color:var(--og-light);
+  background-image:radial-gradient(ellipse at 50% 14%,rgba(255,255,255,.55),rgba(255,255,255,.08) 43%,transparent 68%);
+  color:var(--og-text);
+  transition:background-color 1.05s ease;
+}
+.opus-genesis-fast .og-stage.og-is-dark {
+  --og-text:#f6f2ed;
+  --og-glass:rgba(255,255,255,.08);
+  --og-border:rgba(255,255,255,.16);
+  background-color:var(--og-dark);
+  background-image:radial-gradient(ellipse at 50% 15%,rgba(255,255,255,.09),rgba(255,255,255,.02) 42%,transparent 68%);
+}
+.opus-genesis-fast .og-stage::before {
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(255,255,255,.08),transparent 18%,transparent 82%,rgba(0,0,0,.04));
+}
+.opus-genesis-fast .og-visual {position:absolute;inset:0;z-index:1;pointer-events:none;}
+.opus-genesis-fast.og-intro-pending .og-visual {opacity:0;transform:translate3d(0,150px,0);}
+.opus-genesis-fast.og-intro-done .og-visual {
+  opacity:1;transform:translate3d(0,0,0);
+  transition:transform 1.35s cubic-bezier(.22,1,.36,1),opacity 1.05s ease;
+}
+.opus-genesis-fast .og-product {
+  display:block;position:absolute;bottom:0;left:50%;
+  height:94%;width:auto;max-width:none;
+  object-fit:contain;transform:translate3d(-50%,0,0);
+  pointer-events:none;
+}
+.opus-genesis-fast .og-product.is-next {opacity:0;}
+.opus-genesis-fast .og-controls {
+  position:absolute;z-index:3;left:50%;bottom:28px;
+  transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:18px;
+}
+.opus-genesis-fast .og-picker {display:flex;flex-direction:row;align-items:center;gap:3px;}
+.opus-genesis-fast .og-display {
+  appearance:none;display:flex;align-items:center;justify-content:center;
+  position:relative;isolation:isolate;overflow:visible;width:58px;height:58px;padding:0;border-radius:50%;
+  border:1px solid var(--og-border);background:var(--og-glass);
+  color:var(--og-text);box-shadow:0 14px 34px rgba(42,35,31,.10);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;
+}
+.opus-genesis-fast .og-stage.og-is-dark .og-display {box-shadow:0 18px 44px rgba(0,0,0,.26);}
+/* Eco suave: dois círculos discretos, sem imagens ou bibliotecas adicionais. */
+.opus-genesis-fast .og-display::before,
+.opus-genesis-fast .og-display::after {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border:1px solid rgba(204,21,33,.34);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+  opacity:0;
+  animation:og-soft-echo 4.8s ease-out infinite;
+}
+.opus-genesis-fast .og-display::after {animation-delay:1.25s;}
+.opus-genesis-fast .og-picker-color .og-display::before,
+.opus-genesis-fast .og-picker-color .og-display::after {border-color:rgba(204,21,33,.29);}
+@keyframes og-soft-echo {
+  0% {transform:scale(1);opacity:0;}
+  8% {opacity:.65;}
+  36% {transform:scale(1.42);opacity:0;}
+  100% {transform:scale(1.42);opacity:0;}
+}
+.opus-genesis-fast .og-display:hover::before,
+.opus-genesis-fast .og-display:hover::after {animation-duration:3.5s;}
+
+.opus-genesis-fast .og-display:focus-visible {outline:2px solid var(--og-red);outline-offset:3px;}
+.opus-genesis-fast .og-face {position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;}
+.opus-genesis-fast .og-model-icon {display:block;width:29px;height:29px;object-fit:contain;filter:contrast(1) brightness(.82);opacity:.92;}
+.opus-genesis-fast .og-stage.og-is-dark .og-model-icon {filter:invert(1) brightness(1.35) contrast(.94);opacity:.96;}
+.opus-genesis-fast .og-picker-color .og-display {border:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;}
+.opus-genesis-fast .og-chip {display:block;width:100%;height:100%;border-radius:50%;}
+.opus-genesis-fast .og-chip.is-black {background:#252426;}
+.opus-genesis-fast .og-chip.is-white {background:#fcfbf8;}
+@media(max-width:991px) {
+  .opus-genesis-fast .og-stage {min-height:560px;}
+  .opus-genesis-fast .og-product {height:86%;}
+  .opus-genesis-fast .og-controls {bottom:22px;gap:16px;}
+}
+@media(max-width:767px) {
+  /* Mobile: vitrine compacta (aprox. 63% da altura disponível), sem ocupar uma tela inteira. */
+  .opus-genesis-fast .og-stage {
+    height:clamp(410px, 63svh, 550px);
+    min-height:0;
+    max-height:550px;
+  }
+  .opus-genesis-fast .og-product {height:76%;}
+  .opus-genesis-fast .og-controls {bottom:16px;gap:14px;}
+  .opus-genesis-fast .og-display {width:54px;height:54px;}
+  .opus-genesis-fast .og-model-icon {width:26px;height:26px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .opus-genesis-fast .og-stage {transition:none!important;}
+  .opus-genesis-fast .og-display::before,
+  .opus-genesis-fast .og-display::after {animation:none!important;opacity:0!important;}
+  .opus-genesis-fast.og-intro-pending .og-visual {opacity:1;transform:none;}
+  .opus-genesis-fast.og-intro-done .og-visual {transition:none;}
+}
+</style>
+<section aria-label="Vitrine interativa Genesis" class="opus-genesis-fast og-intro-pending">
+<div aria-label="Visualização dos spots Genesis" class="og-stage og-is-dark" role="group">
+<div aria-hidden="true" class="og-visual">
+<!-- Começa com o modelo branco de uma entrada; as demais imagens carregam sob demanda. -->
+<img alt="" class="og-product is-current" decoding="async" loading="lazy" src="assets/63.png"/>
+<img alt="" class="og-product is-next" decoding="async"/>
+</div>
+<div aria-label="Configurações do Genesis" class="og-controls" role="group">
+<div aria-label="Modelo" class="og-picker">
+<button aria-label="Modelo: uma entrada. Alternar modelo." class="og-display" data-kind="variant" type="button">
+<span class="og-face"><img alt="" class="og-model-icon" decoding="async" src="assets/64.png"/></span>
+</button>
+</div>
+<div aria-label="Acabamento" class="og-picker og-picker-color">
+<button aria-label="Acabamento: branco. Alternar cor." class="og-display" data-kind="color" type="button">
+<span class="og-face"><span class="og-chip is-white"></span></span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<script>
+/* Carregamento sob demanda + animações nativas, sem GSAP ou Three.js. */
+(function () {
+  'use strict';
+  const BASE = 'assets/';
+  const assets = {
+    'single:black': BASE + 'genesis_preto_pequeno.png',
+    'single:white': BASE + 'genesis_branco_pequeno.png',
+    'double:black': BASE + 'genesis_preto_dupla.png',
+    'double:white': BASE + 'genesis_branco_dupla.png'
+  };
+  const icons = {single:BASE + 'icone_um_so.png',double:BASE + 'icone_duplo.png'};
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function init(root) {
+    if (root.dataset.ogFastMounted) return;
+    root.dataset.ogFastMounted = '1';
+    const stage = root.querySelector('.og-stage');
+    const displays = {
+      variant:root.querySelector('.og-display[data-kind="variant"]'),
+      color:root.querySelector('.og-display[data-kind="color"]')
+    };
+    const state = {variant:'single',color:'white'};
+    let currentKey = 'single:white';
+    let current = root.querySelector('.og-product.is-current');
+    let spare = root.querySelector('.og-product.is-next');
+    let busy = false;
+    let started = false;
+
+    // Compensa a largura da barra vertical do navegador sem criar rolagem horizontal.
+    function syncFullBleed() {
+      const w = document.documentElement.clientWidth || window.innerWidth;
+      root.style.setProperty('--og-view-width', w + 'px');
+      root.style.setProperty('--og-view-half', (w / 2) + 'px');
+    }
+    syncFullBleed();
+    window.addEventListener('resize', syncFullBleed, {passive:true});
+
+    // Animação inicial: somente quando a vitrine entrar na área visível.
+    function intro() {
+      if (started) return;
+      started = true;
+      if (reduceMotion) {
+        root.classList.remove('og-intro-pending');
+        root.classList.add('og-intro-done');
+        return;
+      }
+      // Aguarda a imagem principal ficar pronta antes de começar a subir.
+      const ready = current.complete && current.naturalWidth
+        ? (current.decode ? current.decode().catch(() => {}) : Promise.resolve())
+        : new Promise(resolve => {
+            current.addEventListener('load',resolve,{once:true});
+            current.addEventListener('error',resolve,{once:true});
+          });
+      ready.then(() => {
+        requestAnimationFrame(() => {
+          root.classList.add('og-intro-done');
+          root.classList.remove('og-intro-pending');
+        });
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { observer.disconnect(); intro(); }
+      }, {threshold:0.08});
+      observer.observe(stage);
+    } else intro();
+
+    function key() {return state.variant + ':' + state.color;}
+    function label(kind) {
+      return kind === 'variant'
+        ? 'Modelo: ' + (state.variant === 'single' ? 'uma entrada' : 'duas entradas') + '. Alternar modelo.'
+        : 'Acabamento: ' + (state.color === 'black' ? 'preto' : 'branco') + '. Alternar cor.';
+    }
+
+    function changePicker(kind) {
+      const display = displays[kind];
+      const face = display.querySelector('.og-face');
+      const outgoing = face.firstElementChild;
+      const incoming = kind === 'variant' ? document.createElement('img') : document.createElement('span');
+      if (kind === 'variant') {
+        incoming.className = 'og-model-icon';
+        incoming.alt = '';
+        incoming.decoding = 'async';
+        incoming.src = icons[state.variant];
+      } else {
+        incoming.className = 'og-chip is-' + state.color;
+      }
+      display.setAttribute('aria-label',label(kind));
+      if (!outgoing) {face.replaceChildren(incoming);return;}
+      if (face._anims) {face._anims.forEach(a => a.cancel());face._anims = null;}
+      face.replaceChildren(incoming);
+      if (!reduceMotion && incoming.animate) {
+        const anim = incoming.animate([
+          {transform:'translateY(35%)',opacity:0},
+          {transform:'translateY(0)',opacity:1}
+        ], {duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
+        face._anims = [anim];
+      }
+    }
+
+    async function transitionTo(targetKey) {
+      if (busy || targetKey === currentKey) return;
+      busy = true;
+      const url = assets[targetKey];
+      // Carrega diretamente na camada oculta para evitar solicitar o mesmo PNG duas vezes.
+      spare.src = url;
+      if (spare.decode) {
+        try {await spare.decode();} catch (_) {}
+      } else if (!spare.complete) {
+        await new Promise(resolve => {
+          spare.addEventListener('load',resolve,{once:true});
+          spare.addEventListener('error',resolve,{once:true});
+        });
+      }
+      // Se houve vários cliques durante o download, mostre apenas a escolha atual.
+      if (targetKey !== key()) {busy = false;transitionTo(key());return;}
+      spare.style.opacity = '1';
+      const oldKey = currentKey;
+      const prev = oldKey.split(':')[0];
+      const next = targetKey.split(':')[0];
+      const dir = prev !== next ? (next === 'double' ? 1 : -1) : (state.color === 'white' ? 1 : -1);
+      const distance = Math.max(stage.clientWidth * 1.12,600) * dir;
+
+      if (!reduceMotion && current.animate && spare.animate) {
+        const config = {duration:1080,easing:'cubic-bezier(.65,0,.21,1)',fill:'both'};
+        const outAnim = current.animate([
+          {transform:'translate3d(-50%,0,0)'},
+          {transform:'translate3d(calc(-50% - ' + distance + 'px),0,0)'}
+        ],config);
+        const inAnim = spare.animate([
+          {transform:'translate3d(calc(-50% + ' + distance + 'px),0,0)'},
+          {transform:'translate3d(-50%,0,0)'}
+        ],config);
+        await Promise.allSettled([outAnim.finished,inAnim.finished]);
+        // Restaurar a posição neutra antes de cancelar as animações.
+        current.style.opacity = '0';
+        spare.style.transform = 'translate3d(-50%,0,0)';
+        outAnim.cancel();inAnim.cancel();
+      } else {
+        current.style.opacity = '0';
+      }
+      spare.style.opacity = '1';
+      currentKey = targetKey;
+      [current,spare] = [spare,current];
+      busy = false;
+      if (key() !== currentKey) transitionTo(key());
+    }
+
+    function choose(kind) {
+      state[kind] = kind === 'variant'
+        ? (state.variant === 'single' ? 'double' : 'single')
+        : (state.color === 'black' ? 'white' : 'black');
+      changePicker(kind);
+      stage.classList.toggle('og-is-dark',state.color === 'white');
+      transitionTo(key());
+    }
+
+    root.querySelectorAll('.og-display').forEach(button => {
+      button.addEventListener('click',() => choose(button.dataset.kind));
+    });
+  }
+
+  function boot() {document.querySelectorAll('.opus-genesis-fast').forEach(init);}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+  if (window.elementorFrontend && window.elementorFrontend.hooks) {
+    window.elementorFrontend.hooks.addAction('frontend/element_ready/global',boot);
+  }
+})();
+</script>
+</div>
+</div>
+<div class="elementor-element elementor-element-669ee4e elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="669ee4e" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- OPUS Ambientes V3 | Elementor HTML otimizado | alto contraste + eco branco -->
+<style>
+.opus-ambientes-showcase {
+  --oa-red:#cc1521;
+  --oa-light:#efede9;
+  --oa-text:#f7f3ee;
+  --oa-view-width:100vw;
+  --oa-view-half:50vw;
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  width:var(--oa-view-width);
+  max-width:var(--oa-view-width);
+  margin-left:calc(50% - var(--oa-view-half));
+  margin-right:calc(50% - var(--oa-view-half));
+  overflow:hidden;
+  background:#111;
+  font-family:'Poppins',Arial,sans-serif;
+}
+.opus-ambientes-showcase *, .opus-ambientes-showcase *::before, .opus-ambientes-showcase *::after { box-sizing:border-box; }
+.opus-ambientes-showcase button { font:inherit; }
+.opus-ambientes-showcase .oa-stage {
+  position:relative;
+  width:100%;
+  height:100vh;
+  min-height:640px;
+  max-height:980px;
+  overflow:hidden;
+  color:var(--oa-text);
+  background:#151515;
+}
+.opus-ambientes-showcase .oa-stage::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.18),rgba(0,0,0,.04) 20%,rgba(0,0,0,.10) 56%,rgba(0,0,0,.52));
+}
+.opus-ambientes-showcase .oa-stage::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.opus-ambientes-showcase .oa-visual {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+}
+.opus-ambientes-showcase.oa-intro-pending .oa-visual { opacity:0; transform:translate3d(0,70px,0) scale(1.03); }
+.opus-ambientes-showcase.oa-intro-done .oa-visual {
+  opacity:1; transform:translate3d(0,0,0) scale(1);
+  transition:transform 1.2s cubic-bezier(.22,1,.36,1), opacity .95s ease;
+}
+.opus-ambientes-showcase .oa-image {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+  will-change:transform,opacity,clip-path,filter;
+}
+.opus-ambientes-showcase .oa-image.is-next { opacity:0; }
+.opus-ambientes-showcase .oa-controls {
+  position:absolute;
+  left:50%;
+  bottom:24px;
+  transform:translateX(-50%);
+  z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:10px 12px;
+  border-radius:999px;
+  background:rgba(14,15,17,.33);
+  border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(13px);
+  -webkit-backdrop-filter:blur(13px);
+  box-shadow:0 10px 36px rgba(0,0,0,.19);
+}
+.opus-ambientes-showcase .oa-button {
+  appearance:none;
+  position:relative;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.52);
+  background:rgba(18,20,22,.76);
+  box-shadow:0 7px 22px rgba(0,0,0,.28), inset 0 0 0 1px rgba(0,0,0,.10);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  overflow:visible;
+  cursor:pointer;
+  transition:transform .22s ease, background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.opus-ambientes-showcase .oa-button:hover { transform:translateY(-2px); }
+.opus-ambientes-showcase .oa-button:active { transform:translateY(1px); }
+.opus-ambientes-showcase .oa-button:focus-visible { outline:2px solid var(--oa-red); outline-offset:3px; }
+.opus-ambientes-showcase .oa-button::before,
+.opus-ambientes-showcase .oa-button::after {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:50%;
+  border:1.8px solid rgba(255,255,255,.96);
+  box-shadow:0 0 12px rgba(255,255,255,.34);
+  opacity:0;
+  pointer-events:none;
+  animation:oa-echo 3.8s ease-out infinite;
+}
+.opus-ambientes-showcase .oa-button::after { animation-delay:1.15s; }
+.opus-ambientes-showcase .oa-button.is-active {
+  background:rgba(24,26,28,.90);
+  border-color:#fff;
+  box-shadow:0 10px 28px rgba(0,0,0,.29),0 0 0 2px rgba(255,255,255,.20);
+}
+.opus-ambientes-showcase .oa-icon {
+  display:block;
+  width:36px;
+  height:36px;
+  object-fit:contain;
+  /* Força branco puro e reforça levemente os traços finos dos PNGs originais. */
+  filter:brightness(0) invert(1)
+         drop-shadow(.65px 0 0 #fff)
+         drop-shadow(-.65px 0 0 #fff)
+         drop-shadow(0 .65px 0 #fff)
+         drop-shadow(0 -.65px 0 #fff);
+  opacity:1;
+  pointer-events:none;
+}
+.opus-ambientes-showcase .oa-button.is-active .oa-icon {
+  opacity:1;
+}
+@keyframes oa-echo {
+  0% { transform:scale(1); opacity:0; }
+  10% { transform:scale(1.04); opacity:.92; }
+  48% { transform:scale(1.58); opacity:0; }
+  100% { transform:scale(1.58); opacity:0; }
+}
+@media (max-width: 991px) {
+  .opus-ambientes-showcase .oa-stage { min-height:560px; }
+  .opus-ambientes-showcase .oa-controls { bottom:20px; gap:10px; }
+}
+@media (max-width: 767px) {
+  .opus-ambientes-showcase .oa-stage {
+    height:clamp(410px,63svh,550px);
+    min-height:0;
+    max-height:550px;
+  }
+  .opus-ambientes-showcase .oa-controls {
+    bottom:14px;
+    gap:8px;
+    padding:8px 10px;
+  }
+  .opus-ambientes-showcase .oa-button {
+    width:50px;
+    height:50px;
+  }
+  .opus-ambientes-showcase .oa-icon {
+    width:32px;
+    height:32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opus-ambientes-showcase .oa-button,
+  .opus-ambientes-showcase .oa-button::before,
+  .opus-ambientes-showcase .oa-button::after,
+  .opus-ambientes-showcase.oa-intro-done .oa-visual,
+  .opus-ambientes-showcase .oa-image { transition:none !important; animation:none !important; }
+  .opus-ambientes-showcase.oa-intro-pending .oa-visual { opacity:1; transform:none; }
+}
+</style>
+<section aria-label="Ambientes Opus" class="opus-ambientes-showcase oa-intro-pending">
+<div aria-label="Visualização de ambientes" class="oa-stage" role="group">
+<div aria-hidden="true" class="oa-visual">
+<img alt="" class="oa-image is-current" decoding="async" loading="eager" src="assets/65.png"/>
+<img alt="" class="oa-image is-next" decoding="async"/>
+</div>
+<div aria-label="Selecionar ambiente" class="oa-controls" role="group">
+<button aria-label="Ambiente residencial" aria-pressed="true" class="oa-button is-active" data-env="residencial" type="button">
+<img alt="" class="oa-icon" decoding="async" src="assets/66.png"/>
+</button>
+<button aria-label="Ambiente empresarial" aria-pressed="false" class="oa-button" data-env="empresa" type="button">
+<img alt="" class="oa-icon" decoding="async" src="assets/67.png"/>
+</button>
+<button aria-label="Ambiente comercial" aria-pressed="false" class="oa-button" data-env="comercio" type="button">
+<img alt="" class="oa-icon" decoding="async" src="assets/68.png"/>
+</button>
+<button aria-label="Ambiente museu" aria-pressed="false" class="oa-button" data-env="museu" type="button">
+<img alt="" class="oa-icon" decoding="async" src="assets/69.png"/>
+</button>
+</div>
+</div>
+</section>
+<script>
+(function(){
+  'use strict';
+  const DATA = {
+    residencial: {
+      name:'Residencial',
+      desktop:'assets/65.png',
+      mobile:'assets/70.png'
+    },
+    empresa: {
+      name:'Empresa',
+      desktop:'assets/71.png',
+      mobile:'assets/72.png'
+    },
+    comercio: {
+      name:'Comércio',
+      desktop:'assets/73.png',
+      mobile:'assets/74.png'
+    },
+    museu: {
+      name:'Museu',
+      desktop:'assets/75.png',
+      mobile:'assets/76.png'
+    }
+  };
+  const ORDER = ['residencial','empresa','comercio','museu'];
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function currentViewportUrl(key) {
+    const item = DATA[key];
+    return window.matchMedia('(max-width: 767px)').matches ? item.mobile : item.desktop;
+  }
+
+  function init(root){
+    if(root.dataset.oaMounted) return;
+    root.dataset.oaMounted='1';
+    const stage = root.querySelector('.oa-stage');
+    const buttons = Array.from(root.querySelectorAll('.oa-button'));
+    let current = root.querySelector('.oa-image.is-current');
+    let spare = root.querySelector('.oa-image.is-next');
+    let active = 'residencial';
+    current.src = currentViewportUrl(active);
+    let busy = false;
+    let queued = null;
+    let started = false;
+
+    function syncFullBleed(){
+      const w = document.documentElement.clientWidth || window.innerWidth;
+      root.style.setProperty('--oa-view-width', w + 'px');
+      root.style.setProperty('--oa-view-half', (w/2) + 'px');
+    }
+    syncFullBleed();
+    window.addEventListener('resize', syncFullBleed, {passive:true});
+
+    function setActiveButton(key){
+      buttons.forEach(btn => {
+        const on = btn.dataset.env === key;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function intro(){
+      if(started) return;
+      started = true;
+      if(reduceMotion){
+        root.classList.remove('oa-intro-pending');
+        root.classList.add('oa-intro-done');
+        return;
+      }
+      const ready = current.complete && current.naturalWidth ?
+        (current.decode ? current.decode().catch(() => {}) : Promise.resolve()) :
+        new Promise(resolve => {
+          current.addEventListener('load', resolve, {once:true});
+          current.addEventListener('error', resolve, {once:true});
+        });
+      ready.then(() => {
+        requestAnimationFrame(() => {
+          root.classList.add('oa-intro-done');
+          root.classList.remove('oa-intro-pending');
+        });
+      });
+    }
+
+    if('IntersectionObserver' in window){
+      const observer = new IntersectionObserver(entries => {
+        if(entries.some(e => e.isIntersecting)) { observer.disconnect(); intro(); }
+      }, {threshold:0.08});
+      observer.observe(stage);
+    } else intro();
+
+    async function preload(img, url){
+      img.src = url;
+      if(img.decode){
+        try { await img.decode(); } catch(_) {}
+      } else if(!img.complete){
+        await new Promise(resolve => {
+          img.addEventListener('load', resolve, {once:true});
+          img.addEventListener('error', resolve, {once:true});
+        });
+      }
+    }
+
+    async function transitionTo(key){
+      if(busy || key === active) {
+        if(key !== active) queued = key;
+        return;
+      }
+      busy = true;
+      const targetUrl = currentViewportUrl(key);
+      await preload(spare, targetUrl);
+      if(key !== queued && key !== active && key !== (queued || key)) {
+        // noop safe guard
+      }
+      spare.style.opacity = '1';
+
+      if(!reduceMotion && current.animate && spare.animate){
+        const oldIndex = ORDER.indexOf(active);
+        const newIndex = ORDER.indexOf(key);
+        const dir = newIndex >= oldIndex ? 1 : -1;
+        const outAnim = current.animate([
+          { clipPath:'inset(0 0 0 0)', transform:'scale(1)', filter:'blur(0px)', opacity:1 },
+          { clipPath: dir > 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)', transform:'scale(1.05)', filter:'blur(5px)', opacity:.4 }
+        ], { duration: 860, easing:'cubic-bezier(.65,0,.21,1)', fill:'both' });
+        const inAnim = spare.animate([
+          { clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', transform:'scale(1.08)', filter:'blur(7px)', opacity:.35 },
+          { clipPath:'inset(0 0 0 0)', transform:'scale(1)', filter:'blur(0px)', opacity:1 }
+        ], { duration: 860, easing:'cubic-bezier(.22,1,.36,1)', fill:'both' });
+        await Promise.allSettled([outAnim.finished, inAnim.finished]);
+        outAnim.cancel();
+        inAnim.cancel();
+      }
+      current.style.opacity = '0';
+      current.style.clipPath = 'inset(0 0 0 0)';
+      current.style.transform = 'scale(1)';
+      current.style.filter = 'none';
+      spare.style.opacity = '1';
+      spare.style.clipPath = 'inset(0 0 0 0)';
+      spare.style.transform = 'scale(1)';
+      spare.style.filter = 'none';
+      [current, spare] = [spare, current];
+      active = key;
+      const nextQueued = queued && queued !== active ? queued : null;
+      queued = null;
+      busy = false;
+      setActiveButton(key);
+      if(nextQueued) transitionTo(nextQueued);
+    }
+
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      const key = btn.dataset.env;
+      if(key === active) return;
+      queued = key;
+      transitionTo(key);
+    }));
+
+    window.addEventListener('resize', (() => {
+      let raf = 0;
+      return () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const desired = currentViewportUrl(active);
+          if(current.getAttribute('src') !== desired) current.src = desired;
+        });
+      };
+    })(), {passive:true});
+
+    setActiveButton(active);
+  }
+
+  function boot(){ document.querySelectorAll('.opus-ambientes-showcase').forEach(init); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  if(window.elementorFrontend && window.elementorFrontend.hooks){
+    window.elementorFrontend.hooks.addAction('frontend/element_ready/global', boot);
+  }
+})();
+</script> </div>
+</div>
+<div class="elementor-element elementor-element-0718967 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="0718967" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<!-- OPUS GENESIS | COMPARATIVO TÉCNICO | DARK | Elementor HTML - miniaturas oficiais -->
+<style>
+#opus-genesis-tech{
+ --gt-bg:#090909;--gt-red:#cc1521;--gt-ink:#f3f2ef;--gt-muted:#999;--gt-border:#272727;
+ --gt-width:100vw;--gt-half:50vw;
+ box-sizing:border-box;position:relative;isolation:isolate;width:var(--gt-width);max-width:var(--gt-width);
+ margin-left:calc(50% - var(--gt-half));margin-right:calc(50% - var(--gt-half));
+ background:var(--gt-bg);color:var(--gt-ink);font-family:Poppins,Arial,sans-serif;
+ padding:clamp(40px,5vw,78px) clamp(18px,4vw,70px) clamp(44px,5vw,80px);overflow:hidden;
+}
+#opus-genesis-tech *,#opus-genesis-tech *::before,#opus-genesis-tech *::after{box-sizing:border-box}
+#opus-genesis-tech button,#opus-genesis-tech select{font:inherit}
+#opus-genesis-tech .gt-wrap{max-width:1510px;margin:0 auto}
+#opus-genesis-tech .gt-top{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:24px;flex-wrap:wrap}
+#opus-genesis-tech .gt-title{font-size:clamp(16px,3.4vw,46px);white-space:nowrap;font-weight:400;line-height:1.14;letter-spacing:-.05em;margin:0;color:var(--gt-ink)}
+#opus-genesis-tech .gt-tabs{display:flex;align-items:center;justify-content:flex-end;gap:24px;flex-wrap:wrap}
+#opus-genesis-tech .gt-tab{position:relative;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;color:#8c8c8c!important;cursor:pointer;padding:8px 0 12px!important;font-size:13px;font-weight:400;white-space:nowrap;transition:color .25s}
+#opus-genesis-tech .gt-tab[aria-pressed=true],#opus-genesis-tech .gt-tab:hover{color:#fff!important}
+#opus-genesis-tech .gt-tab::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--gt-red);transform:scaleX(0);transition:transform .32s cubic-bezier(.22,1,.36,1)}
+#opus-genesis-tech .gt-tab[aria-pressed=true]::after{transform:scaleX(1)}
+#opus-genesis-tech .gt-tab:focus-visible,#opus-genesis-tech .gt-select:focus-visible{outline:2px solid var(--gt-red)!important;outline-offset:4px!important}
+#opus-genesis-tech .gt-mobile-picker{display:none}
+#opus-genesis-tech .gt-scroll{overflow-x:auto;overflow-y:hidden;border-top:1px solid #3a3a3a;scrollbar-color:#4b4b4b #111;scrollbar-width:thin;transition:opacity .2s ease,transform .2s ease}
+#opus-genesis-tech .gt-scroll.is-changing{opacity:.28;transform:translateY(5px)}
+#opus-genesis-tech .gt-scroll::-webkit-scrollbar{height:7px}
+#opus-genesis-tech .gt-scroll::-webkit-scrollbar-thumb{background:#464646;border-radius:10px}
+#opus-genesis-tech .gt-table{width:100%;border-collapse:separate!important;border-spacing:0!important;table-layout:fixed!important;background:transparent!important;margin:0!important;color:var(--gt-ink)}
+#opus-genesis-tech .gt-table :is(thead,tbody,tr,th,td){background:transparent!important;border:0!important;box-shadow:none!important}
+#opus-genesis-tech .gt-table th,#opus-genesis-tech .gt-table td{box-sizing:border-box;padding:12px 14px;color:#dedede;vertical-align:middle;line-height:1.5}
+#opus-genesis-tech .gt-table thead th{padding-top:23px;padding-bottom:27px;text-align:center;vertical-align:bottom}
+#opus-genesis-tech .gt-table .gt-label-col{position:sticky;left:0;z-index:3;width:220px;min-width:220px;background:#090909!important;box-shadow:1px 0 #292929!important;text-align:left;font-size:11px;color:#acacac;letter-spacing:.06em;font-weight:500;text-transform:uppercase}
+#opus-genesis-tech .gt-table thead .gt-label-col{z-index:5}
+#opus-genesis-tech .gt-table .gt-model-col{width:206px;min-width:206px;max-width:206px}
+#opus-genesis-tech .gt-product-image{height:108px;width:fit-content;max-width:100%;margin:0 auto 13px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;border-radius:0;overflow:hidden}
+#opus-genesis-tech .gt-product-image.is-empty::after{content:"+";font-family:Arial,sans-serif;font-size:23px;font-weight:200;color:#555}
+#opus-genesis-tech .gt-product-image img{width:auto;height:100%;max-width:100%;object-fit:contain;display:block;border:0;border-radius:0;box-shadow:none}
+#opus-genesis-tech .gt-model{display:block;font-size:14px;font-weight:500;letter-spacing:-.02em;color:#fff}
+#opus-genesis-tech .gt-format{display:block;font-size:11px;font-weight:400;color:#a6a6a6;margin-top:4px}
+#opus-genesis-tech .gt-sku{display:block;color:#7f7f7f;font-size:10px;font-weight:400;margin-top:6px}
+#opus-genesis-tech .gt-link{display:inline-block;margin-top:10px;color:#d8d8d8!important;font-size:10px;text-decoration:none!important;border-bottom:1px solid #666;padding-bottom:2px;line-height:1.3}
+#opus-genesis-tech .gt-link:hover{color:#fff!important;border-bottom-color:var(--gt-red)}
+#opus-genesis-tech .gt-table tbody tr:not(.gt-group) :is(th,td){border-bottom:1px solid var(--gt-border)!important}
+#opus-genesis-tech .gt-table tbody tr:not(.gt-group) th{background:#090909!important;color:#aaa;font-size:11px;text-align:left;font-weight:400}
+#opus-genesis-tech .gt-table tbody tr:not(.gt-group) td{font-size:11px;text-align:center;white-space:normal;color:#e8e8e8}
+#opus-genesis-tech .gt-table tbody tr:not(.gt-group):hover td{background:#151515!important}
+#opus-genesis-tech .gt-table .gt-group th{padding-top:27px;padding-bottom:12px;text-align:left;color:#e9e9e9;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #3e3e3e!important;background:#101010!important}
+#opus-genesis-tech .gt-table .gt-group:first-child th{padding-top:15px}
+@media(max-width:900px){
+  #opus-genesis-tech .gt-top{align-items:flex-start;flex-direction:column;gap:18px}
+  #opus-genesis-tech .gt-tabs{justify-content:flex-start;gap:22px}
+}
+@media(max-width:767px){
+  #opus-genesis-tech{padding:37px 16px 45px}
+  #opus-genesis-tech .gt-title{font-size:clamp(14px,4.05vw,30px)}
+  #opus-genesis-tech .gt-tabs{gap:19px}
+  #opus-genesis-tech .gt-tab{font-size:12px;padding-bottom:10px!important}
+  #opus-genesis-tech .gt-mobile-picker{display:block;margin:0 0 18px}
+  #opus-genesis-tech .gt-mobile-picker label{display:block;margin:0 0 8px;color:#929292;font-size:10px;text-transform:uppercase;letter-spacing:.14em}
+  #opus-genesis-tech .gt-select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;border:1px solid #3c3c3c!important;border-radius:3px;background:#181818!important;color:#fff!important;padding:10px 36px 10px 13px;font-size:13px;outline:none}
+  #opus-genesis-tech .gt-mobile-picker{position:relative}
+  #opus-genesis-tech .gt-mobile-picker::after{content:"";position:absolute;right:16px;bottom:19px;width:8px;height:8px;border-right:1.5px solid #ddd;border-bottom:1.5px solid #ddd;transform:rotate(45deg);pointer-events:none}
+  #opus-genesis-tech .gt-scroll{overflow-x:hidden}
+  #opus-genesis-tech .gt-table{width:100%!important;min-width:0!important}
+  #opus-genesis-tech .gt-table .gt-label-col{width:45%;min-width:0;position:static;box-shadow:none!important;padding-left:8px!important}
+  #opus-genesis-tech .gt-table .gt-model-col{width:55%;min-width:0;max-width:none}
+  #opus-genesis-tech .gt-table thead th{padding:15px 8px 20px}
+  #opus-genesis-tech .gt-product-image{height:92px;width:fit-content}
+  #opus-genesis-tech .gt-model{font-size:13px}
+  #opus-genesis-tech .gt-table td,#opus-genesis-tech .gt-table th{padding:11px 8px}
+  #opus-genesis-tech .gt-table .gt-group th{padding:20px 8px 8px}
+}
+@media(prefers-reduced-motion:reduce){#opus-genesis-tech .gt-scroll,#opus-genesis-tech .gt-tab::after{transition:none}}
+#opus-genesis-tech .gt-scroll{overflow:visible}
+#opus-genesis-tech .gt-table{width:100%;min-width:0}
+#opus-genesis-tech .gt-table + .gt-table{margin-top:30px!important;border-top:1px solid #444}
+#opus-genesis-tech .gt-table .gt-label-col{position:static;width:clamp(108px,16%,180px);min-width:0}
+#opus-genesis-tech .gt-table .gt-model-col{width:auto;min-width:0;max-width:none}
+#opus-genesis-tech .gt-table :is(th,td,span,a){white-space:normal;overflow-wrap:anywhere}
+</style>
+<section aria-label="Comparativo técnico dos spots Genesis" id="opus-genesis-tech">
+<div class="gt-wrap">
+<div class="gt-top">
+<div><h2 class="gt-title">Comparativo técnico dos modelos.</h2></div>
+<div aria-label="Selecionar tipo de spot" class="gt-tabs" role="group">
+<button aria-pressed="true" class="gt-tab" data-gt-filter="microborda" type="button">Microborda</button>
+<button aria-pressed="false" class="gt-tab" data-gt-filter="noframe" type="button">No Frame</button>
+</div>
+</div>
+<div class="gt-scroll"></div>
+</div>
+</section>
+<script>
+(function(){
+ 'use strict';
+ const ROOT_ID='opus-genesis-tech';
+ const products=[
+  {"style": "Microborda", "lamp": "MR11", "format": "1 entrada", "sku": "OPS 89788", "skuPreto": "OPS 89849", "dims": "75 × 75 × 41 mm", "nicho": "65 × 65 mm", "peso": "85 g", "potencia": "50 W", "soquete": "GU10", "imagem": "assets/77.png", "cor": "Branco e preto microtexturizados", "codigo": "7898696189788", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-microborda-mr11-br-pt/", "codigoPreto": "7898696189849", "forma": "Quadrado", "instalacao": "Embutir", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete GU10", "validade": "Indeterminada"},
+  {"style": "Microborda", "lamp": "MR16", "format": "1 entrada", "sku": "OPS 89795", "skuPreto": "OPS 89856", "dims": "90 × 90 × 41 mm", "nicho": "80 × 80 mm", "peso": "115 g", "potencia": "50 W", "soquete": "GU10", "imagem": "assets/77.png", "cor": "Branco e preto microtexturizados", "codigo": "7898696189795", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-microborda-mr16/", "codigoPreto": "7898696189856", "forma": "Quadrado", "instalacao": "Embutir", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete GU10", "validade": "Indeterminada"},
+  {"style": "Microborda", "lamp": "PAR20 / AR70", "format": "1 entrada", "sku": "OPS 89801", "skuPreto": "OPS 89863", "dims": "115 × 115 × 41 mm", "nicho": "105 × 105 mm", "peso": "160 g", "potencia": "100 W", "soquete": "GU10 e E27", "imagem": "assets/78.png", "cor": "Branco e preto microtexturizados", "codigo": "7898696189801", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-microbordas-par20-ar70-2/", "codigoPreto": "7898696189863", "forma": "Quadrado", "instalacao": "Embutir", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete GU10 + 1 soquete E27", "validade": "Indeterminada"},
+  {"style": "Microborda", "lamp": "PAR30", "format": "1 entrada", "sku": "OPS 89825", "skuPreto": "OPS 89887", "dims": "155 × 155 × 41 mm", "nicho": "145 × 145 mm", "peso": "260 g", "potencia": "150 W", "soquete": "E27", "imagem": "assets/79.png", "cor": "Branco e preto microtexturizados", "codigo": "7898696189825", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-microborda-par30/", "codigoPreto": "7898696189887", "forma": "Quadrado", "instalacao": "Embutir", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete E27", "validade": "Indeterminada"},
+  {"style": "Microborda", "lamp": "AR111", "format": "1 entrada", "sku": "OPS 89832", "skuPreto": "OPS 89894", "dims": "155 × 155 × 41 mm", "nicho": "145 × 145 mm", "peso": "240 g", "potencia": "100 W", "soquete": "GU10", "imagem": "assets/80.png", "cor": "Branco e preto microtexturizados", "codigo": "7898696189832", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-microborda-ar111/", "codigoPreto": "7898696189894", "forma": "Quadrado", "instalacao": "Embutir", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete GU10", "validade": "Indeterminada"},
+  {"style": "Microborda", "lamp": "MR16", "format": "2 entradas", "sku": "OPS 00002", "skuPreto": "OPS 00019", "dims": "175 × 90 × 41 mm", "nicho": "165 × 80 mm", "peso": "246 g", "potencia": "50 W", "soquete": "GU10", "imagem": "assets/81.png", "cor": "Branco e preto microtexturizados", "codigo": "7901053100002", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/genesis-microborda-duplo-mr16/", "codigoPreto": "7901053100019", "forma": "Retangular", "instalacao": "Embutir", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "2 soquetes GU10", "validade": "Indeterminada"},
+  {"style": "Microborda", "lamp": "PAR20 / AR70", "format": "2 entradas", "sku": "OPS 00217", "skuPreto": "OPS 00224", "dims": "225 × 115 × 41 mm", "nicho": "215 × 105 mm", "peso": "450 g", "potencia": "100 W", "soquete": "GU10 e E27", "imagem": "assets/81.png", "cor": "Branco e preto microtexturizados", "codigo": "7901053100217", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/genesis-microborda-duplo-par20-ar70/", "codigoPreto": "7901053100224", "forma": "Retangular", "instalacao": "Embutir", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "2 soquetes GU10 + 2 soquetes E27", "validade": "Indeterminada"},
+  {"style": "No Frame", "lamp": "MR11", "format": "1 entrada", "sku": "OPS 89726", "skuPreto": "", "dims": "114 × 64 × 35 mm", "nicho": "65 × 65 mm", "peso": "100 g", "potencia": "50 W", "soquete": "GU10", "imagem": "assets/82.png", "cor": "Branco microtexturizado", "codigo": "7898696189726", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-mr11/", "codigoPreto": "", "forma": "Quadrado", "instalacao": "Embutir No Frame", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete GU10 + 2 fixadores", "validade": "Indeterminada"},
+  {"style": "No Frame", "lamp": "MR16", "format": "1 entrada", "sku": "OPS 89733", "skuPreto": "", "dims": "130 × 79 × 35 mm", "nicho": "80 × 80 mm", "peso": "120 g", "potencia": "50 W", "soquete": "GU10", "imagem": "assets/82.png", "cor": "Branco microtexturizado", "codigo": "7898696189733", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-mr16/", "codigoPreto": "", "forma": "Quadrado", "instalacao": "Embutir No Frame", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete GU10 + 2 fixadores", "validade": "Indeterminada"},
+  {"style": "No Frame", "lamp": "PAR20 / AR70", "format": "1 entrada", "sku": "OPS 89740", "skuPreto": "", "dims": "154 × 104 × 38 mm", "nicho": "105 × 105 mm", "peso": "170 g", "potencia": "100 W", "soquete": "GU10 e E27", "imagem": "assets/83.png", "cor": "Branco microtexturizado", "codigo": "7898696189740", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-par20-ar70/", "codigoPreto": "", "forma": "Quadrado", "instalacao": "Embutir No Frame", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete GU10 + 1 soquete E27 + 2 fixadores", "validade": "Indeterminada"},
+  {"style": "No Frame", "lamp": "PAR30", "format": "1 entrada", "sku": "OPS 89764", "skuPreto": "", "dims": "194 × 144 × 38 mm", "nicho": "145 × 145 mm", "peso": "265 g", "potencia": "150 W", "soquete": "E27", "imagem": "assets/84.png", "cor": "Branco microtexturizado", "codigo": "7898696189764", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-par30/", "codigoPreto": "", "forma": "Quadrado", "instalacao": "Embutir No Frame", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete E27 + 2 fixadores", "validade": "Indeterminada"},
+  {"style": "No Frame", "lamp": "AR111", "format": "1 entrada", "sku": "OPS 89771", "skuPreto": "", "dims": "194 × 144 × 38 mm", "nicho": "145 × 145 mm", "peso": "245 g", "potencia": "100 W", "soquete": "GU10", "imagem": "assets/85.png", "cor": "Branco microtexturizado", "codigo": "7898696189771", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/spot-genesis-ar111/", "codigoPreto": "", "forma": "Quadrado", "instalacao": "Embutir No Frame", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "1 soquete GU10 + 2 fixadores", "validade": "Indeterminada"},
+  {"style": "No Frame", "lamp": "MR16", "format": "2 entradas", "sku": "OPS 00231", "skuPreto": "", "dims": "164 × 129 × 35 mm", "nicho": "165 × 80 mm", "peso": "252 g", "potencia": "50 W", "soquete": "GU10", "imagem": "assets/86.png", "cor": "Branco microtexturizado", "codigo": "7901053100231", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/genesis-no-frame-duplo/", "codigoPreto": "", "forma": "Retangular", "instalacao": "Embutir No Frame", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "2 soquetes GU10", "validade": "Indeterminada"},
+  {"style": "No Frame", "lamp": "PAR20 / AR70", "format": "2 entradas", "sku": "OPS 00248", "skuPreto": "", "dims": "214 × 154 × 38 mm", "nicho": "215 × 105 mm", "peso": "454 g", "potencia": "100 W", "soquete": "GU10 e E27", "imagem": "assets/86.png", "cor": "Branco microtexturizado", "codigo": "7901053100248", "mat": "Alumínio", "garantia": "3 anos", "ip": "IP20", "link": "https://opusled.com.br/produto/genesis-no-frame-duplo-par20-ar70/", "codigoPreto": "", "forma": "Retangular", "instalacao": "Embutir No Frame", "temperatura": "0 °C a 40 °C", "direcionamento": "Direcionável até 20°", "conteudo": "2 soquetes GU10 + 2 soquetes E27", "validade": "Indeterminada"}
+ ];
+ const filters=[
+  {id:'microborda',label:'Microborda',description:'Modelos Genesis Microborda: simples e duplos.',predicate:p=>p.style==='Microborda'},
+  {id:'noframe',label:'No Frame',description:'Modelos Genesis No Frame: simples e duplos.',predicate:p=>p.style==='No Frame'}
+ ];
+ const fields=[
+  {group:'Configuração e compatibilidade'},
+  ['format','Entradas'],['lamp','Lâmpada compatível'],['potencia','Potência máxima do produto'],['soquete','Soquete'],['direcionamento','Direcionamento'],
+  {group:'Construção e instalação'},
+  ['forma','Formato do produto'],['instalacao','Instalação'],['dims','Dimensões'],['nicho','Nicho de instalação'],['peso','Peso do produto'],['cor','Acabamento'],['mat','Composição'],
+  {group:'Especificações gerais'},
+  ['ip','Grau de proteção'],['temperatura','Temperatura de operação'],['garantia','Garantia'],['validade','Validade'],['conteudo','Itens inclusos'],
+  {group:'Identificação'},
+  ['sku','SKU branco'],['skuPreto','SKU preto'],['codigo','Código de barras (branco)'],['codigoPreto','Código de barras (preto)']
+ ];
+ const esc=x=>String(x===undefined||x===null||x===''?'—':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function mount(root){
+  if(root.dataset.ready==='yes')return;
+  root.dataset.ready='yes';
+
+  const shell=root.querySelector('.gt-scroll');
+  const buttons=[...root.querySelectorAll('[data-gt-filter]')];
+  let selected='microborda', sequence=0;
+  function list(){return products.filter(filters.find(x=>x.id===selected).predicate);}
+  function setFullWidth(){const w=document.documentElement.clientWidth||window.innerWidth;root.style.setProperty('--gt-width',w+'px');root.style.setProperty('--gt-half',(w/2)+'px');}
+  setFullWidth();window.addEventListener('resize',setFullWidth,{passive:true});
+  function redraw(){
+   const all=list();
+   const count=Math.max(1, Math.min(all.length, Math.floor((shell.clientWidth-120)/145)));
+   const batches=[];
+   for(let start=0; start<all.length; start+=count){
+   const visible=all.slice(start,start+count);
+   let out='<thead><tr><th scope="col" class="gt-label-col">Genesis · '+esc(filters.find(x=>x.id===selected).label)+'</th>';
+   for(const p of visible){
+    const image=p.imagem?'<img src="'+esc(p.imagem)+'" alt="Genesis '+esc(p.style+' '+p.lamp+' · '+p.format)+'" loading="lazy" decoding="async">':'';
+    out+='<th scope="col" class="gt-model-col"><div class="gt-product-image'+(image?'':' is-empty')+'">'+image+'</div><span class="gt-model">'+esc(p.lamp)+'</span><span class="gt-format">'+esc(p.style)+' · '+esc(p.format)+'</span><span class="gt-sku">'+esc(p.sku||'SKU disponível no produto')+'</span><a target="_blank" rel="noopener" class="gt-link" href="'+esc(p.link)+'" target="_self">Ver produto</a></th>';
+   }
+   out+='</tr></thead><tbody>';
+   for(const f of fields){
+    if(f.group){out+='<tr class="gt-group"><th colspan="'+(1+visible.length)+'">'+esc(f.group)+'</th></tr>';continue;}
+    if(!visible.some(p=>p[f[0]]!==undefined && p[f[0]]!==null && p[f[0]]!==''))continue;
+    out+='<tr><th scope="row" class="gt-label-col">'+esc(f[1])+'</th>';
+    for(const p of visible)out+='<td>'+esc(p[f[0]])+'</td>';
+    out+='</tr>';
+   }
+   batches.push('<table class="gt-table" aria-label="Genesis '+esc(selected)+'">'+out+'</tbody></table>');
+   }
+   shell.innerHTML=batches.join('');
+  }
+  function change(next){
+   if(!filters.some(x=>x.id===next))return;
+   selected=next;const ticket=++sequence;
+   buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.gtFilter===next)));
+   shell.classList.add('is-changing');
+   window.setTimeout(()=>{if(ticket!==sequence)return;redraw();shell.scrollLeft=0;requestAnimationFrame(()=>shell.classList.remove('is-changing'));},window.matchMedia('(prefers-reduced-motion:reduce)').matches?0:120);
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>change(b.dataset.gtFilter)));
+  redraw();
+  let lastWidth=shell.clientWidth;
+  function resizeTables(){
+    if(shell.clientWidth===lastWidth)return;
+    lastWidth=shell.clientWidth;
+    redraw();
+  }
+  if(window.ResizeObserver)new ResizeObserver(resizeTables).observe(shell);
+  else window.addEventListener('resize',resizeTables);
+ }
+ function boot(){const root=document.getElementById(ROOT_ID);if(root)mount(root)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+ if(window.elementorFrontend&&window.elementorFrontend.hooks){window.elementorFrontend.hooks.addAction('frontend/element_ready/global',boot)}
+})();
+</script> </div>
+</div>
+<div class="elementor-element elementor-element-01b4e4b elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="01b4e4b" data-widget_type="html.default">
+<div class="elementor-widget-container">
+<style>
+.opus-revendedor-cta {
+    position: relative;
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: #090909;
+    overflow: hidden;
+}
+
+.opus-revendedor-cta a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px 32px;
+    background: #cc1521;
+    color: #ffffff !important;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none !important;
+    border-radius: 4px;
+    transition: background .3s ease, transform .3s ease;
+}
+
+.opus-revendedor-cta a:hover {
+    background: #aa101a;
+    transform: translateY(-2px);
+}
+
+.opus-revendedor-cta .opus-arrow {
+    font-size: 20px;
+    transition: transform .3s ease;
+}
+
+.opus-revendedor-cta a:hover .opus-arrow {
+    transform: translateX(4px);
+}
+
+@media (max-width: 767px) {
+    .opus-revendedor-cta {
+        padding: 28px 16px;
+    }
+
+    .opus-revendedor-cta a {
+        padding: 14px 24px;
+        font-size: 13px;
+    }
+}
+</style>
+<section class="opus-revendedor-cta">
+<a target="_blank" rel="noopener" href="https://opusled.com.br/seja-revendedor/">
+        Seja um revendedor Opus
+        <span aria-hidden="true" class="opus-arrow">→</span>
+</a>
+</section>
+<script>
+(function(){
+    function ajustarLargura() {
+        const largura = document.documentElement.clientWidth;
+
+        document.querySelectorAll('.opus-revendedor-cta')
+        .forEach(section => {
+            section.style.width = largura + 'px';
+            section.style.maxWidth = largura + 'px';
+            section.style.marginLeft =
+                'calc(50% - ' + largura / 2 + 'px)';
+            section.style.marginRight =
+                'calc(50% - ' + largura / 2 + 'px)';
+        });
+    }
+
+    ajustarLargura();
+
+    window.addEventListener('resize', ajustarLargura, {
+        passive: true
+    });
+})();
+</script> </div>
+</div><script src="../js/video-loop.js"></script></body></html>
