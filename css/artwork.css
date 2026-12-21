@@ -35,3 +35,32 @@
 #projetos .hud-card__cover.art-shopmulti{background:#7c29e1}
 #projetos .hud-card__cover.art-shopvinho{background:#090909}
 #projetos .hud-card__cover:is(.art-shopmulti,.art-shopvinho)>img{object-fit:contain;position:absolute;inset:0;margin:auto;width:85%;height:85%}
+
+/* V96 — phone-only section rhythm and one-card project carousel. */
+@media(max-width:767px){
+  #main>.statement-break{display:none!important;min-height:0!important;height:0!important}
+  #main #habilidades .skills-showcase{display:none!important}
+  #main #habilidades .skills-layout{display:flex;flex-direction:column;align-items:stretch;gap:16px;min-height:0;margin-top:0}
+  #main #habilidades .skills-sidebar,#main #habilidades .skills-info{width:100%;min-width:0;grid-column:auto;order:0}
+  #main #habilidades .skills-info{display:flex;flex-direction:column;gap:12px}
+  #main #sobre.about-section,#main #habilidades.skills-section,#main #projetos.projects-section{position:relative;top:auto;min-height:0;padding-top:clamp(38px,9vw,68px);padding-bottom:clamp(70px,17vw,110px);padding-inline:clamp(16px,4.7vw,28px)}
+  #main #sobre .about-head,#main #habilidades .skills-head,#main #projetos .projects-heading{position:relative;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:18px 0 0;margin:0 0 24px;gap:12px}
+  #main #sobre .about-head::after,#main #habilidades .skills-head::after{top:0;right:0;max-width:52px;height:4px;pointer-events:none}
+  #main #sobre #about-title{font-size:clamp(34px,10vw,64px);line-height:1.15;gap:.15em;margin:0 auto;max-width:100%;min-width:0;flex-wrap:wrap}
+  #main #sobre #about-title .mim{max-width:47%;flex-shrink:1}
+  #main #habilidades #skills-title{font-size:clamp(22px,6.8vw,44px);line-height:1.16;margin:0;max-width:100%;white-space:normal;overflow-wrap:normal;text-align:center}
+  #main #sobre .about-head .eyebrow,#main #projetos .projects-eyebrow,#main #contato .contact-kicker{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px;line-height:1.5;text-align:center;max-width:100%}
+  #main #projetos .projects-heading>div{width:100%;min-width:0}
+  #main #projetos #projects-title{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(25px,7.5vw,44px);line-height:1.15;gap:9px;margin:0;max-width:100%;white-space:normal;text-align:center}
+  #main #projetos #projects-title .neo-word{width:min(7.4em,100%)!important;height:1em;max-width:100%;flex:none;transform:rotate(-2deg)}
+  #main #projetos .projects-toolbar{margin:0 0 20px;padding-top:14px;min-width:0}
+  #main #projetos .projects-grid{grid-template-columns:minmax(0,1fr);gap:0;max-width:440px;margin-inline:auto;touch-action:pan-y}
+  #main #projetos .project-card.hud-card{width:100%;max-width:440px;min-width:0}
+  #main #projetos .projects-pagination:not([hidden]){display:flex!important;justify-content:space-between;align-items:center;gap:8px;max-width:440px;margin:18px auto 0}
+  #main #projetos .projects-pagination button{flex:1 1 0;min-width:0;min-height:46px;padding:10px 8px;font-size:clamp(11px,3vw,13px);gap:4px;white-space:nowrap}
+  #main #projetos .projects-page-status{flex:none;font-size:clamp(10px,2.7vw,12px);white-space:nowrap}
+  #main #contato .contact-heading{width:100%;min-width:0;max-width:100%;padding:12px 0 6px;margin:0}
+  #main #contato #contact-title{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.22em .3em;font-size:clamp(22px,6.5vw,37px);line-height:1.2;max-width:100%;white-space:normal;margin:0}
+  #main #contato #contact-title .neo-lead:first-child{flex-basis:100%}
+  #main #contato #contact-title .neo-word{max-width:45%;flex:none}
+}

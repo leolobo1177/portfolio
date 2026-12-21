@@ -6,6 +6,7 @@
  if(!layer||sections.length!==2)return;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const [first,second]=sections,projects=document.querySelector('#projetos');
+ const phone=matchMedia('(max-width:767px)'),about=document.querySelector('#sobre'),skills=document.querySelector('#habilidades');
  const colors={hero:[5,8,12],silver:[237,237,237],skills:[9,39,90]};
  // Text animation for statement lines is delegated to text-effects.js so the respiro titles behave like the other section titles.
  const clamp=v=>Math.max(0,Math.min(1,v));
@@ -24,8 +25,9 @@
   const firstRect=first.getBoundingClientRect();
   const firstStage=first.querySelector('.statement-inner');
   const firstRun=Math.max(1,firstRect.height-(firstStage?.offsetHeight||vh));
-  const p1=motion.matches?progress(first,vh):clamp((vh*.64-firstRect.top)/(vh*.64+firstRun*.16));
-  const p2=progress(second,vh);
+  const enter=el=>clamp((vh*.66-el.getBoundingClientRect().top)/(vh*.66));
+  const p1=phone.matches?enter(about):motion.matches?progress(first,vh):clamp((vh*.64-firstRect.top)/(vh*.64+firstRun*.16));
+  const p2=phone.matches?enter(skills):progress(second,vh);
   const  projectTop=projects.getBoundingClientRect().top;
   const pProjects=clamp((vh*.72- projectTop)/(vh*.72));
   // The statement starts in exactly the previous section's palette; no independent entrance fade.
@@ -47,10 +49,11 @@
   if(position!==target)raf=requestAnimationFrame(paint);else last=0;
  }
  function schedule(){if(!raf)raf=requestAnimationFrame(paint);}
- function configure(){sections.forEach(s=>s.classList.toggle('statement-scroll-enabled',!motion.matches));position=null;painted=-1;schedule();}
+ function configure(){sections.forEach(s=>s.classList.toggle('statement-scroll-enabled',!motion.matches&&!phone.matches));position=null;painted=-1;schedule();}
  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('statement-play');io.unobserve(e.target);}},{threshold:.20});sections.forEach(s=>io.observe(s));}else{sections.forEach(s=>s.classList.add('statement-play'));}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});addEventListener('pageshow',schedule);document.addEventListener('visibilitychange',schedule);
  motion.addEventListener?.('change',configure);
+ phone.addEventListener?.('change',configure);
  if('ResizeObserver'in window)new ResizeObserver(schedule).observe(main);
  configure();
 })();

@@ -80,8 +80,8 @@
   const section=document.querySelector('#projetos'),dialog=document.querySelector('.project-dialog');if(!section||!dialog)return;
   Object.assign(data,{"linhas-genesis": {"title": "Linha Genesis", "area": "OPUSLED / UX • WEB", "description": "Como apresentar uma família de luminárias com várias combinações de módulos e acabamentos?", "scope": ["Design de interface", "Desenvolvimento responsivo", "Iluminação modular"], "localPage": "opus/linhas-genesis.html", "link": "Visitar a página", "note": "Abre a landing page interativa em uma nova aba."}, "linha-spot-mimet": {"title": "Spot Mimet", "area": "OPUSLED / UX • WEB", "description": "A abertura de um spot muda o que se destaca em um ambiente. A página apresenta essa diferença em três ângulos.", "scope": ["Design de interface", "Desenvolvimento responsivo", "Controle do facho"], "localPage": "opus/linha-spot-mimet.html", "link": "Visitar a página", "note": "Abre a landing page interativa em uma nova aba."}, "linha-soul-axis": {"title": "Soul Axis", "area": "OPUSLED / UX • WEB", "description": "O desafio era mostrar como o spot passa da posição recolhida no teto para a iluminação de destaque.", "scope": ["Design de interface", "Desenvolvimento responsivo", "Iluminação direcionável"], "localPage": "opus/linha-soul-axis.html", "link": "Visitar a página", "note": "Abre a landing page interativa em uma nova aba."}, "linha-ether": {"title": "Espeto Ether", "area": "OPUSLED / UX • WEB", "description": "Apresentar uma luminária de jardim que se integra à vegetação por meio de hastes finas e pontos de luz.", "scope": ["Design de interface", "Desenvolvimento responsivo", "Iluminação de jardins"], "localPage": "opus/linha-ether.html", "link": "Visitar a página", "note": "Abre a landing page interativa em uma nova aba."}, "ecolite-sobrepor": {"title": "Ecolite Sobrepor", "area": "OPUSLED / UX • WEB", "description": "A linha Ecolite combina diferentes formatos e acabamentos com uma lâmpada recuada.", "scope": ["Design de interface", "Desenvolvimento responsivo", "Iluminação de sobrepor"], "localPage": "opus/ecolite-sobrepor.html", "link": "Visitar a página", "note": "Abre a landing page interativa em uma nova aba."}, "arandela-trapezio": {"title": "Arandela Trapézio", "area": "OPUSLED / UX • WEB", "description": "Apresentar o efeito da luz indireta de 3000 K sobre uma fachada texturizada.", "scope": ["Design de interface", "Desenvolvimento responsivo", "Iluminação de fachadas"], "localPage": "opus/arandela-trapezio.html", "link": "Visitar a página", "note": "Abre a landing page interativa em uma nova aba."}});
   const cards=[...section.querySelectorAll('.project-card')],filters=[...section.querySelectorAll('[data-filter]')],grid=section.querySelector('.projects-grid'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
-  const pager=section.querySelector('.projects-pagination'),prev=pager.querySelector('[data-project-page=prev]'),next=pager.querySelector('[data-project-page=next]'),pageStatus=pager.querySelector('.projects-page-status'),mobile=matchMedia('(max-width:999px)');
-  const computePageSize=()=>mobile.matches?Number.MAX_SAFE_INTEGER:6;
+  const pager=section.querySelector('.projects-pagination'),prev=pager.querySelector('[data-project-page=prev]'),next=pager.querySelector('[data-project-page=next]'),pageStatus=pager.querySelector('.projects-page-status'),mobile=matchMedia('(max-width:767px)'),compact=matchMedia('(max-width:999px)');
+  const computePageSize=()=>mobile.matches?1:compact.matches?Number.MAX_SAFE_INTEGER:6;
   let activeFilter='all',page=0,pageSize=computePageSize(),paging=false,pageToken=0;const pageAnimations=new Set();
   const $=s=>dialog.querySelector(s),shell=$('.project-modal-shell'),hero=$('#project-modal-visual');
   const caseLayout=$('.project-modal-layout'),caseHeader=$('.project-modal-shell > header');
@@ -113,28 +113,43 @@
     btn.addEventListener('click',()=>requestOpen(card));
   });
   function matching(){return cards.filter(card=>activeFilter==='all'||card.dataset.areas.split(' ').includes(activeFilter));}
-  function pageCount(){return mobile.matches?1:Math.max(1,Math.ceil(matching().length/pageSize));}
-  function updatePager(){const total=matching().length,pages=pageCount();pager.hidden=mobile.matches||pages<=1;prev.disabled=paging||page===0;next.disabled=paging||page>=pages-1;pageStatus.textContent=`Página ${page+1} de ${pages}`;document.querySelector('#projects-count').textContent=total===1?'1 projeto':`${total} projetos`;grid.setAttribute('aria-busy',String(paging));}
+  function pageCount(){return Math.max(1,Math.ceil(matching().length/pageSize));}
+  function updatePager(){const total=matching().length,pages=pageCount();pager.hidden=pages<=1;prev.disabled=paging||page===0;next.disabled=paging||page>=pages-1;pageStatus.textContent=mobile.matches?`Projeto ${page+1} de ${pages}`:`Página ${page+1} de ${pages}`;next.firstChild.nodeValue=mobile.matches?'Próximo ':'Ver mais ';pager.setAttribute('aria-label',mobile.matches?'Navegação do carrossel':'Páginas de projetos');if(mobile.matches){grid.setAttribute('role','group');grid.setAttribute('aria-label','Carrossel de projetos');}else{grid.removeAttribute('role');grid.removeAttribute('aria-label');}document.querySelector('#projects-count').textContent=total===1?'1 projeto':`${total} projetos`;grid.setAttribute('aria-busy',String(paging));}
   function cancelPaging(){pageToken++;pageAnimations.forEach(a=>a.cancel());pageAnimations.clear();paging=false;grid.classList.remove('is-paging');}
-  function showPage(target, replay=false){page=Math.max(0,Math.min(target,pageCount()-1));const matched=matching();const current=mobile.matches?new Set(matched):new Set(matched.slice(page*pageSize,(page+1)*pageSize));
+  function showPage(target, replay=false){page=Math.max(0,Math.min(target,pageCount()-1));const matched=matching();const current=new Set(matched.slice(page*pageSize,(page+1)*pageSize));
     for(const card of cards){const show=current.has(card),was=card.hidden;card.hidden=!show;card.inert=!show;if(!show){visible.delete(card);hovering.delete(card);surfaces.get(card)?.reset();window.HUDCard?.complete(card);seen.delete(card);}else if(was||replay){seen.delete(card);window.HUDCard?.reset(card);observer.unobserve(card);observer.observe(card);}}
     updatePager();schedule();
   }
   function filterBy(filter, targetCard=null){cancelPaging();activeFilter=filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));const target=targetCard?Math.floor(Math.max(0,matching().indexOf(targetCard))/pageSize):0;showPage(target);}
-  async function movePage(delta){const target=page+delta;if(paging||phase!=='closed'||target<0||target>=pageCount())return;const token=++pageToken;const outgoing=cards.filter(c=>!c.hidden);paging=true;grid.classList.add('is-paging');updatePager();
+  async function movePage(delta,fromControl=true){const target=page+delta;if(paging||phase!=='closed'||target<0||target>=pageCount())return;const token=++pageToken;const outgoing=cards.filter(c=>!c.hidden);paging=true;grid.classList.add('is-paging');updatePager();
     // Retraction of the same HUD outlines, then the incoming cards draw again.
     if(!reduced.matches){const ordered=delta>0?[...outgoing].reverse():outgoing;const jobs=ordered.flatMap((card,i)=>{window.HUDCard?.complete(card);const delay=i*45;const parts=[...card.querySelectorAll('[data-draw]')].map(path=>anim(path,[{strokeDasharray:'1',strokeDashoffset:0},{strokeDasharray:'1',strokeDashoffset:1}],{duration:300,delay}));const fade=anim(card,[{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-delta*14}px)`}],{duration:330,delay});return [...parts,fade];});jobs.forEach(a=>pageAnimations.add(a));await Promise.allSettled(jobs.map(a=>a.finished));if(token!==pageToken)return;}
     if(token!==pageToken)return;
     paging=false;showPage(target,true);pageAnimations.forEach(a=>a.cancel());pageAnimations.clear();grid.classList.remove('is-paging');updatePager();
     // Return to the first row rather than leaving the reader at the bottom of the new page.
-    grid.scrollIntoView({block:'start',behavior:'instant'});
+    if(!mobile.matches)grid.scrollIntoView({block:'start',behavior:'instant'});
     // IntersectionObserver replays the original HUD entrance on both next and previous pages.
     requestAnimationFrame(()=>{for(const card of cards){if(card.hidden)continue;const r=card.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)reveal(card);}});
-    (delta>0?(next.disabled?prev:next):(prev.disabled?next:prev)).focus({preventScroll:true});
+    if(fromControl)(delta>0?(next.disabled?prev:next):(prev.disabled?next:prev)).focus({preventScroll:true});
   }
   prev.addEventListener('click',()=>movePage(-1));next.addEventListener('click',()=>movePage(1));
-  function syncPageSize(){const size=computePageSize();if(size===pageSize)return;const anchor=selected||cards.find(c=>!c.hidden)||matching()[0];cancelPaging();pageSize=size;showPage(mobile.matches?0:Math.floor(Math.max(0,matching().indexOf(anchor))/pageSize));}
-  [mobile].forEach(mq=>mq.addEventListener('change',syncPageSize));showPage(0);
+  // Mobile carousel: horizontal gestures advance a single card; vertical gestures still scroll the page.
+  let swipe=null,suppressClickUntil=0;
+  grid.addEventListener('pointerdown',e=>{
+    if(!mobile.matches||e.pointerType!=='touch'||!e.isPrimary||paging||phase!=='closed')return;
+    swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+  },{passive:true});
+  grid.addEventListener('pointercancel',()=>{swipe=null;},{passive:true});
+  grid.addEventListener('pointerup',e=>{
+    if(!swipe||swipe.id!==e.pointerId)return;
+    const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
+    if(!mobile.matches||Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    suppressClickUntil=performance.now()+450;
+    movePage(dx<0?1:-1,false);
+  },{passive:true});
+  grid.addEventListener('click',e=>{if(mobile.matches&&performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
+  function syncPageSize(){const size=computePageSize();if(size===pageSize)return;const anchor=selected||cards.find(c=>!c.hidden)||matching()[0];cancelPaging();pageSize=size;showPage(Math.floor(Math.max(0,matching().indexOf(anchor))/pageSize));}
+  [mobile,compact].forEach(mq=>mq.addEventListener('change',syncPageSize));showPage(0);
   addEventListener('scroll',()=>{if(visible.size&&phase==='closed')schedule();},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;last=0;}else if(visible.size)schedule();});
   filters.forEach(button=>button.addEventListener('click',()=>filterBy(button.dataset.filter)));
