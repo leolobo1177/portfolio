@@ -184,7 +184,7 @@
   function render(i) {
     index = (i + specialties.length) % specialties.length;
     section.dataset.specialty = index;
-    if(!matchMedia("(prefers-reduced-motion: reduce)").matches) section.querySelector(".skills-scanlines").animate([{transform:"translateX(-100%) skewX(-18deg)"},{transform:"none"}],{duration:360,easing:"cubic-bezier(.16,1,.3,1)"});
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches) section.querySelector(".skills-scanlines").animate([{transform:"scaleX(.12)",opacity:.32},{transform:"scaleX(1)",opacity:.7}],{duration:360,easing:"cubic-bezier(.16,1,.3,1)"});
     const item = specialties[index];
 
     tabs.forEach((tab, n) => {
@@ -203,7 +203,7 @@
     word.textContent = item.word;
     heading.textContent = item.heading;
     description.textContent = item.description;
-    caption.textContent = item.heading.toUpperCase();
+    caption.textContent = ["DESIGNER", "UX/UI", "MOTION", "DEV"][index];
     if(current) current.textContent = `${index + 1} / ${specialties.length}`;
 
     radarLabels.replaceChildren();
