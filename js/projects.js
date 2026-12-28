@@ -166,6 +166,8 @@
 
     const img=cover.querySelector('img');
     const banner=img?.dataset.banner;
+    // Uma arte principal opcional, independente da miniatura.
+    if(img?.dataset.hero) img.src=img.dataset.hero;
     if(banner){
       const picture=document.createElement('picture');
       const mobile=document.createElement('source');
