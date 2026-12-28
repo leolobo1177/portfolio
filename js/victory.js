@@ -4,6 +4,7 @@
 const hero=document.querySelector('.hero-inner'),brand=document.querySelector('#brand');
 if(!hero)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)');
+let response=120;
 let x=0,y=0,tx=0,ty=0,raf=0,last=0,visible=true;
 const clamp=v=>Math.max(-1,Math.min(1,v));
 const active=()=>visible&&!document.hidden&&!document.body.classList.contains('is-loading')&&!document.body.classList.contains('project-opened')&&!document.body.classList.contains('about-opened')&&!document.body.classList.contains('skill-open')&&!document.documentElement.classList.contains('hero-covered')&&!reduced.matches;
@@ -18,7 +19,7 @@ function reset(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;tx=ty=x=y=0;apply
 function frame(now){
  raf=0;if(!active()){reset();return;}
  const dt=last?Math.min(50,Math.max(1,now-last)):16.7;last=now;
- const alpha=1-Math.exp(-dt/180);
+ const alpha=1-Math.exp(-dt/response);
  x+=(tx-x)*alpha;y+=(ty-y)*alpha;
  if(Math.abs(tx-x)+Math.abs(ty-y)<.0015){x=tx;y=ty;apply();last=0;return;}
  apply();raf=requestAnimationFrame(frame);
@@ -26,10 +27,12 @@ function frame(now){
 function wake(){if(active()&&!raf){last=0;raf=requestAnimationFrame(frame);}}
 function track(e){
  if(!e.isPrimary||!active())return;
+ response=e.pointerType==="touch"?85:120;
  const r=hero.getBoundingClientRect();if(!r.width||!r.height)return;
  tx=clamp((e.clientX-r.left)/r.width*2-1);ty=clamp((e.clientY-r.top)/r.height*2-1);wake();
 }
-function center(){tx=ty=0;wake();}
+function center(){response=195;tx=ty=0;wake();}
+window.addEventListener('scroll',()=>{if(tx||ty)center();},{passive:true});
 hero.addEventListener('pointerdown',track,{passive:true});
 hero.addEventListener('pointermove',track,{passive:true});
 hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')center();});

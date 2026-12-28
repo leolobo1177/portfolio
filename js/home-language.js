@@ -10,6 +10,12 @@
  menu.querySelector(en?'[lang=en]':'[lang=pt]').setAttribute('aria-current','true');
  if(!en)return;
  document.documentElement.lang='en';
+ const contact=document.querySelector('#contato a.contact-button');
+ if(contact){
+   const url=new URL(contact.href);
+   url.searchParams.set('text',"Hi Leo! I saw your portfolio and liked your work. I have an opportunity in mind and wanted to see if you're available for a chat. Can I send you the details?");
+   contact.href=url.href;
+ }
  menu.setAttribute('aria-label','Language');
  const words={
  "Portfólio | Leonardo Lobo": "Portfolio | Leonardo Lobo",

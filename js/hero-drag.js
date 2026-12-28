@@ -31,6 +31,7 @@ function visible(show){
  else if(!show&&active){active=false;motion?.pause();}
 }
 function clear(){
+ layer.style.removeProperty("clip-path");
  cells.clear();clip.replaceChildren();lastKeys='';visible(false);
 }
 function layout(){
@@ -45,18 +46,20 @@ function layout(){
  layer.style.left=bounds.left+'px';layer.style.top=bounds.top+'px';layer.style.width=w+'px';layer.style.height=h+'px';
  tiles=[];clear();
  const angles=Array.from({length:6},(_,k)=>[Math.cos(k*Math.PI/3),Math.sin(k*Math.PI/3)]);
+ // Shared normalized vertices. Only the scale changes during the wave.
+ const vertices=angles.map(([ax,ay])=>((hexR+.35)*ax/w)+','+((hexR+.35)*ay/h)).join(' ');
  for(let i=-1;i<w/dx+2;i++)for(let j=-1;j<h/dy+2;j++){
    const cx=i*dx,cy=(j+((i%2+2)%2)*.5)*dy;
    if(cx+hexR<0||cx-hexR>w||cy+hexR<0||cy-hexR>h)continue;
    const el=document.createElementNS(NS,'polygon'),seed=((i*73856093)^(j*19349663))>>>0;
+   el.setAttribute('points',vertices);
+   const origin='translate('+cx/w+' '+cy/h+')';
    const t={el,cx,cy,noise:(seed%1009)/1009,lastScale:-1};
    t.setScale=scale=>{
      if(Math.abs(t.lastScale-scale)<.002&&scale!==0&&scale!==1)return;
      if(t.lastScale===scale)return;
      t.lastScale=scale;
-     // A fraction-of-a-pixel overlap avoids hairline gaps at full cell size.
-     const r=(hexR+.35)*scale;
-     el.setAttribute('points',angles.map(([ax,ay])=>((cx+r*ax)/w).toFixed(6)+','+((cy+r*ay)/h).toFixed(6)).join(' '));
+     el.setAttribute('transform',origin+' scale('+scale+')');
    };
    tiles.push(t);
  }
@@ -71,7 +74,9 @@ function render(now=performance.now()){
    const open=instant?1:smooth((now-pressedAt)/APERTURE_MS),r=radius*open;
    if(open<1)needsFrame=true;
    if(r>0)for(let i=0;i<tiles.length;i++){
-     const t=tiles[i],d=Math.hypot(t.cx-x,t.cy-y);
+     const t=tiles[i],dx=t.cx-x,dy=t.cy-y;
+     if(Math.abs(dx)>r||Math.abs(dy)>r)continue;
+     const d=Math.sqrt(dx*dx+dy*dy);
      if(d>r||d+hexR*.22*t.noise>r+hexR*.06)continue;
      wanted.add(i);
      let c=cells.get(i);
@@ -142,6 +147,7 @@ function revealLogo(){
  if(returning || !active || !automatic() || reduce.matches)return;
  clearTimeout(timer);timer=0;
  cancelAnimationFrame(wave);
+ layer.style.removeProperty('clip-path');
  returning=true;
  root.classList.add('logo-returning');
  alternate=false;
@@ -176,6 +182,7 @@ function scheduleCycle(){
    timer=0;
    if(!eligible()){scheduleCycle();return;}
    const start=performance.now(),x=bounds.width/2,y=bounds.height/2;
+   layer.style.removeProperty('clip-path');
    alternate=!alternate;
    hero.dataset.autoWave='true';
    const reach=Math.hypot(x,y)+hexR;
@@ -190,7 +197,7 @@ function scheduleCycle(){
      }
      visible(true);
      if(elapsed<940)wave=requestAnimationFrame(draw);
-     else {wave=0;hero.dataset.autoWave='false';if(!alternate)clear();}
+     else {wave=0;hero.dataset.autoWave='false';if(!alternate)clear();else layer.style.clipPath='none';}
    }
    draw(start);
    scheduleCycle();
@@ -204,7 +211,7 @@ window.addEventListener('focus',scheduleCycle);
 window.addEventListener('pageshow',scheduleCycle);
 window.addEventListener('pagehide',stopCycle);
 function onDown(e){
- if(automatic() || e.pointerType==='touch')return;
+ if(e.pointerType==='touch')return;
  if(!ready()||e.isPrimary===false||e.button!==0||gesture||keyHeld)return;
  gesture={id:e.pointerId};hero.dataset.comicDragging='true';
  setPoint(e.clientX,e.clientY);
@@ -237,7 +244,9 @@ inner.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>{if(keyHeld&&e.key===keyHeld){e.preventDefault();close();}});
 inner.addEventListener('blur',()=>{if(keyHeld)close();});
-window.addEventListener('scroll',()=>{if(gesture||keyHeld||cells.size)close(true);bounds=inner.getBoundingClientRect();layer.style.top=bounds.top+'px';layer.style.left=bounds.left+'px';scheduleCycle();},{passive:true});
+window.addEventListener('scroll',()=>{if(gesture||keyHeld||cells.size)close(true);
+ if(!active&&!timer&&scrollY>bounds.height*.25)return;
+ bounds=inner.getBoundingClientRect();layer.style.top=bounds.top+'px';layer.style.left=bounds.left+'px';scheduleCycle();},{passive:true});
 window.addEventListener('resize',()=>{if(automatic() && inner.getBoundingClientRect().width===bounds.width && scrollY>0)return; close(true);layout();},{passive:true});
 document.addEventListener('portrait-intro',layout);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)close(true);else scheduleCycle();});

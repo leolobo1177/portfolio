@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const config={ load:1.2, hold:.08, meta:.16, open:.70, logoIn:.16, logoHold:.45, flight:.86, nav:.7, typing:.64, cdnWait:650 };
+  const config={ load:1.2, hold:.08, meta:.16, open:.70, logoIn:.48, logoHold:.06, flight:.86, nav:.7, typing:.64, cdnWait:650 };
   const $=s=>document.querySelector(s);
   const loader=$('#loader'), meta=$('#loader-meta'), counter=$('#loader-percent'), code=$('#boot-text'), status=$('#boot-status'), brand=$('#brand'), dock=$('#dock-bar'), hero=$('.hero-inner');
   const background=window.PortfolioLoadBackground;
@@ -79,7 +79,11 @@
       await animate(meta,[{opacity:1},{opacity:0}],config.meta,'ease-out');if(finished)return;phase('opening');
       await progressFor(config.open,p=>openBackground(p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2));
       if(finished)return;loader.style.display='none';stopBackground();phase('logo-center');const pose=centerPose(),center=`translate(${pose.x}px,${pose.y}px) scale(${pose.scale})`;
-      brand.style.transform=center;brand.style.visibility='visible';brand.style.opacity='1';document.dispatchEvent(new Event('logo-intro'));await animate(brand,[{opacity:1},{opacity:1}],config.logoIn,'ease-out');await wait(config.logoHold);if(finished)return;
+      brand.style.transform=center;brand.style.visibility='visible';brand.style.opacity='1';document.dispatchEvent(new Event('logo-intro'));await animate(brand,[
+        {opacity:0,transform:center+' translateY(6%) scale(.84)'},
+        {opacity:1,transform:center+' translateY(-.8%) scale(1.018)',offset:.72},
+        {opacity:1,transform:center}
+      ],config.logoIn,'cubic-bezier(.22,.68,.3,1)');await wait(config.logoHold);if(finished)return;
       finish();
     }
     transition().catch(e=>{console.warn('Intro:',e);finish();});

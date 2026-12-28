@@ -1,19 +1,38 @@
-/* V52 — entrada de todos os caracteres do hero, incluindo as microlegendas. */
-(()=>{'use strict';
- const hero=document.querySelector('#inicio');if(!hero)return;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');if(reduced.matches||!Element.prototype.animate)return;
- const groups=[...hero.querySelectorAll('.victory-micro span,.victory-specialties p>span,.victory-bottom span,.victory-edition')];
+// Entrada em camadas. Preserva os textos e as transformações originais dos paths.
+(()=>{
+ const hero=document.querySelector('#inicio');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!hero||reduced.matches||!Element.prototype.animate)return;
  const glyphs=[...hero.querySelectorAll('.victory-name-art path')];
- const units=[];let started=false;
- // Mantém o texto, espaços, quebras, semântica e layout originais.
- function split(el){const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);const parts=[];for(const node of nodes){if(!node.nodeValue.trim())continue;const frag=document.createDocumentFragment();for(const c of Array.from(node.nodeValue)){if(/\s/u.test(c)){frag.append(document.createTextNode(c));continue;}const span=document.createElement('span');span.className='hero-entry-char';span.textContent=c;frag.append(span);parts.push(span);}node.replaceWith(frag);}return parts;}
- // Microtextos e títulos entram em etapas, sem depender da CDN.
- groups.forEach((el,i)=>{const base=el.closest('.victory-micro')?50+i*45:el.closest('.victory-specialties')?330:el.closest('.victory-bottom')?480+i*22:690;split(el).forEach((node,j)=>units.push({node,delay:base+j*12,svg:false}));});
- glyphs.forEach((node,i)=>{node.classList.add('hero-entry-glyph');units.push({node,delay:150+i*44,svg:true});});
+ const units=glyphs.map((node,i)=>({node,delay:100+Math.abs(i-(glyphs.length-1)/2)*43,glyph:true}));
+ for(const [selector,start] of [['.victory-micro span',60],['.victory-specialties p',390],['.victory-bottom span,.victory-edition',490]]){
+   hero.querySelectorAll(selector).forEach((node,i)=>units.push({node,delay:start+42*i}));
+ }
+ const animations=[];
+ let started=false;
  hero.dataset.heroEntry='pending';
- function complete(){hero.dataset.heroEntry='complete';units.forEach(({node})=>node.getAnimations().forEach(a=>a.cancel()));}
- function play(){if(started)return;started=true;if(reduced.matches){complete();return;}hero.dataset.heroEntry='playing';for(const {node,delay,svg} of units){const frames=svg?[{opacity:0},{opacity:.86,offset:.31},{opacity:.27,offset:.45},{opacity:1}]:[{opacity:0,transform:'translateY(5px)'},{opacity:.85,transform:'translateY(-1px)',offset:.48},{opacity:1,transform:'translateY(0)'}];try{const a=node.animate(frames,{delay,duration:svg?480:270,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'});a.finished.catch(()=>{});}catch{node.style.opacity='1';}}setTimeout(complete,Math.max(...units.map(u=>u.delay),0)+540);}
- // Os caracteres aparecem durante a revelação, antes da chegada do logo ao navbar.
+ for(const {node} of units)node.style.opacity='0';
+ function complete(){
+   started=true;
+   hero.dataset.heroEntry='complete';
+   for(const animation of animations)animation.cancel();
+   for(const {node} of units)node.style.removeProperty('opacity');
+ }
+ function play(){
+   if(started)return;
+   started=true;
+   if(reduced.matches){complete();return;}
+   hero.dataset.heroEntry='playing';
+   for(const {node,delay,glyph} of units){
+     const frames=glyph
+       ? [{opacity:0,translate:'0 28%'},{opacity:1,translate:'0 -2%',offset:.75},{opacity:1,translate:'0 0'}]
+       : [{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}];
+     try{
+       animations.push(node.animate(frames,{delay,duration:glyph?500:380,easing:'cubic-bezier(.2,.75,.22,1)',fill:'both'}));
+     }catch{node.style.removeProperty('opacity');}
+   }
+   Promise.all(animations.map(a=>a.finished.catch(()=>{}))).then(complete);
+ }
  const loader=document.getElementById('loader');if(loader){const observer=new MutationObserver(()=>{if(['opening','logo-center','logo-flight','navbar','typing','complete'].includes(loader.dataset.phase)){observer.disconnect();play();}});observer.observe(loader,{attributes:true,attributeFilter:['data-phase']});}
  document.addEventListener('portrait-intro',play,{once:true});if(document.documentElement.classList.contains('intro-complete'))play();setTimeout(play,11500);reduced.addEventListener('change',()=>{if(reduced.matches)complete();});
 })();
