@@ -2,6 +2,7 @@
 (() => {
   const visible = new Set();
   function play(video) {
+    if (video.dataset.scrub) return;
     if (video.matches('.genesis-video:not(.is-active)')) return;
     if (visible.has(video) && !document.hidden && video.paused && !video.error &&
         (video.currentSrc || video.hasAttribute('src') || video.querySelector('source'))) {
@@ -21,6 +22,12 @@
     v.disableRemotePlayback = true;
     v.style.pointerEvents = 'none';
     v.tabIndex = -1;
+    // O controlador da cena é o único responsável por avançar estes vídeos.
+    if (v.matches('.opus-axis-animacao__retratil,.opus-gsap-video,.opus-scrub__video,.opus-scroll-story__video,.opus-mobile-story__video')) {
+      v.autoplay = v.loop = false;
+      v.pause();
+      continue;
+    }
     v.addEventListener('pause', () => requestAnimationFrame(() => play(v)));
     v.addEventListener('loadeddata', () => play(v));
     observer.observe(v);

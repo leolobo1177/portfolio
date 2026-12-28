@@ -14,6 +14,7 @@
  }
  function mount(gallery,{src,title,dialog}){
   dispose();
+  const url=src.startsWith('opus/') ? src+'?v=105' : src;
   const controller=new AbortController(),signal=controller.signal;
   const element=document.createElement('section');
   element.className='lp-preview';element.id='lp-preview';element.setAttribute('aria-label','Demonstração interativa: '+title);
@@ -37,6 +38,9 @@
    const virtual=state.mode==='desktop'?1280:390;
    const scale=Math.min(w/virtual,1);
    const width=virtual*scale;
+   const key=[virtual,w,h].join('/');
+   if(state.sizeKey===key)return;
+   state.sizeKey=key;
    viewport.style.width=width+'px';
    frame.style.width=virtual+'px';
    frame.style.height=Math.ceil(h/scale)+'px';
@@ -44,11 +48,11 @@
   }
   function choose(key,manual=false){
    if(manual)state.manual=true;
-   const reload=state.loaded && state.mode!==key && ['opus/darwin.html','milami/index.html','brach/index.html'].includes(src);
+   const reload=state.loaded && state.mode!==key && ['opus/darwin.html','opus/linha-spot-mimet.html','milami/index.html','brach/index.html'].includes(src);
    state.mode=key;element.dataset.mode=key;
    for(const button of group.children)button.setAttribute('aria-pressed',String(button.dataset.mode===key));
    size();
-   if(reload){status.hidden=false;frame.src=src;}
+   if(reload){status.hidden=false;frame.src=url;}
   }
   for(const mode of modes){
    const button=document.createElement('button');button.type='button';button.dataset.mode=mode.key;button.textContent=mode.label;
@@ -56,18 +60,23 @@
   }
   function load(){
    if(active!==state||state.loaded)return;
-   state.loaded=true;state.intersection?.disconnect();status.hidden=false;status.textContent='Carregando demonstração…';frame.src=src;
+   state.loaded=true;state.intersection?.disconnect();status.hidden=false;status.textContent='Carregando demonstração…';frame.src=url;
   }
   frame.addEventListener('load',()=>{if(state.loaded&&frame.hasAttribute('src'))status.hidden=true;},{signal});
   restart.addEventListener('click',()=>{
    if(!state.loaded){load();return;}
-   status.hidden=false;frame.src=src;
+   status.hidden=false;frame.src=url;
   },{signal});
   const mq=matchMedia('(max-width:900px)');
   mq.addEventListener('change',()=>{if(!state.manual)choose(mq.matches?'mobile':'desktop');else size();},{signal});
-  state.resize=new ResizeObserver(size);state.resize.observe(stage);
+  let resizeFrame;
+  signal.addEventListener('abort',()=>cancelAnimationFrame(resizeFrame));
+  state.resize=new ResizeObserver(()=>{
+   cancelAnimationFrame(resizeFrame);
+   resizeFrame=requestAnimationFrame(size);
+  });state.resize.observe(stage);
   if('IntersectionObserver'in window){
-   state.intersection=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){size();load();}},{root:dialog,threshold:0.01});
+   state.intersection=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){size();load();}},{root:dialog,rootMargin:'420px 0px',threshold:0});
    state.intersection.observe(stage);
   }else load();
   choose(state.mode);

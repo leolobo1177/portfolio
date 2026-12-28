@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const config={ load:3.25, hold:.18, meta:.23, open:.95, logoIn:.16, logoHold:.82, flight:.86, nav:.7, typing:.64, cdnWait:650 };
+  const config={ load:1.2, hold:.08, meta:.16, open:.70, logoIn:.16, logoHold:.45, flight:.86, nav:.7, typing:.64, cdnWait:650 };
   const $=s=>document.querySelector(s);
   const loader=$('#loader'), meta=$('#loader-meta'), counter=$('#loader-percent'), code=$('#boot-text'), status=$('#boot-status'), brand=$('#brand'), dock=$('#dock-bar'), hero=$('.hero-inner');
   const background=window.PortfolioLoadBackground;

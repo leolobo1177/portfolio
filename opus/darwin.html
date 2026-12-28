@@ -5,8 +5,8 @@
 <div class="elementor-widget-container">
 <!-- SECTION 1: VÍDEO -->
 <div class="scroll-video-section">
-<video loop muted playsinline disablepictureinpicture class="scroll-video desktop-video" preload="auto" src="assets/darwin-0.mp4"></video>
-<video loop muted playsinline disablepictureinpicture class="scroll-video mobile-video" preload="auto" src="assets/darwin-1.mp4"></video>
+<video loop muted playsinline disablepictureinpicture class="scroll-video desktop-video" preload="metadata" src="assets/darwin-0.mp4"></video>
+<video loop muted playsinline disablepictureinpicture class="scroll-video mobile-video" preload="metadata" src="assets/darwin-1.mp4"></video>
 </div>
 <!-- INDICADOR (mousezinho) -->
 <div aria-hidden="true" class="scroll-indicator">
@@ -885,7 +885,7 @@
 <!-- Desktop -->
 <img alt="Sistema de proteção contra água" class="sp-img sp-img-desk" decoding="async" src="assets/darwin-6.png"/>
 <!-- Mobile / Tablet -->
-<img alt="Sistema de proteção contra água" class="sp-img sp-img-mb" decoding="async" src="assets/darwin-7.png"/>
+<img loading="lazy" alt="Sistema de proteção contra água" class="sp-img sp-img-mb" decoding="async" src="assets/darwin-7.png"/>
 </div>
 <!-- TEXTO -->
 <div class="sp-col sp-right" data-anim="" style="--delay:0.15s;">
@@ -1129,7 +1129,7 @@
 <section aria-label="Sistema de proteção IP67 (Desktop)" class="opus-ip67-desk opus-bleed">
 <!-- BG -->
 <div aria-hidden="true" class="opus-ip67-desk__media">
-<img alt="" class="opus-ip67-desk__bg" decoding="async" loading="eager" src="assets/darwin-8.png"/>
+<img alt="" class="opus-ip67-desk__bg" decoding="async" loading="lazy" src="optimized/darwin-8.webp"/>
 <span aria-hidden="true" class="opus-ip67-desk__shade"></span>
 </div>
 <!-- CONTENT -->
@@ -1262,7 +1262,7 @@
 <!-- ============ OPUS | IP67 MOBILE+TABLET (NO CROP ON MOBILE) ============ -->
 <section aria-label="Proteção IP67" class="opus-ip67-imgonly opus-bleed">
 <div aria-hidden="true" class="opus-ip67-imgonly__media">
-<img alt="Iluminação externa com proteção IP67" decoding="async" loading="eager" src="assets/darwin-9.png"/>
+<img alt="Iluminação externa com proteção IP67" decoding="async" loading="lazy" src="assets/darwin-9.png"/>
 </div>
 </section>
 <style>
@@ -1338,25 +1338,25 @@
 <picture class="cenarios-opus-produto">
 <source media="(max-width: 767px)" srcset="assets/darwin-10.png"/>
 <source media="(max-width: 1024px)" srcset="assets/darwin-11.png"/>
-<img alt="Spot de embutir" decoding="async" src="assets/darwin-12.png"/>
+<img loading="lazy" alt="Spot de embutir" decoding="async" src="assets/darwin-12.png"/>
 </picture>
 <!-- Botões -->
 <div class="cenarios-opus-thumbs">
 <!-- GRAMA (inicial) -->
 <button class="cenarios-opus-thumb active" data-bg-desk="assets/darwin-13.png" data-bg-mob="assets/darwin-14.png" data-bg-tab="assets/darwin-13.png" type="button">
-<img alt="Cenário grama" decoding="async" src="assets/darwin-13.png"/>
+<img loading="lazy" alt="Cenário grama" decoding="async" src="assets/darwin-13.png"/>
 </button>
 <!-- SEIXO -->
 <button class="cenarios-opus-thumb" data-bg-desk="assets/darwin-16.png" data-bg-mob="assets/darwin-17.png" data-bg-tab="assets/darwin-16.png" type="button">
-<img alt="Cenário seixos" decoding="async" src="assets/darwin-16.png"/>
+<img loading="lazy" alt="Cenário seixos" decoding="async" src="assets/darwin-16.png"/>
 </button>
 <!-- MADEIRA -->
 <button class="cenarios-opus-thumb" data-bg-desk="assets/darwin-19.png" data-bg-mob="assets/darwin-20.png" data-bg-tab="assets/darwin-19.png" type="button">
-<img alt="Cenário madeira" decoding="async" src="assets/darwin-19.png"/>
+<img loading="lazy" alt="Cenário madeira" decoding="async" src="assets/darwin-19.png"/>
 </button>
 <!-- GRANITO -->
 <button class="cenarios-opus-thumb" data-bg-desk="assets/darwin-22.png" data-bg-mob="assets/darwin-23.png" data-bg-tab="assets/darwin-22.png" type="button">
-<img alt="Cenário granito" decoding="async" src="assets/darwin-22.png"/>
+<img loading="lazy" alt="Cenário granito" decoding="async" src="assets/darwin-22.png"/>
 </button>
 </div>
 </div>
@@ -1899,7 +1899,7 @@
   function tick(){
     if (!dir) return;
     
-    video.currentTime = clampTime(video.currentTime + (STEP * dir));
+    if (!video.seeking) video.currentTime = clampTime(video.currentTime + (STEP * dir));
     rafId = requestAnimationFrame(tick);
   }
 
@@ -1979,7 +1979,7 @@
 <button aria-label="Anterior" class="zoom-btn zoom-prev" type="button">‹</button>
 <button aria-label="Próximo" class="zoom-btn zoom-next" type="button">›</button>
 <div aria-label="Visualização ampliada" aria-modal="true" class="zoom-stage" role="dialog">
-<img alt="" class="zoom-img" id="zoomImg"/>
+<img loading="lazy" alt="" class="zoom-img" id="zoomImg"/>
 <div aria-label="Paginação do zoom" class="bleed-dots bleed-dots--zoom" id="bleedDotsZoom"></div>
 </div>
 </div>
@@ -2471,19 +2471,19 @@
 <tr>
 <th class="tt-head-label">Especificações dos<br/> Embutidos de solo</th>
 <th>
-<img alt="Produto 1" decoding="async" src="assets/darwin-31.png"/>
+<img loading="lazy" alt="Produto 1" decoding="async" src="assets/darwin-31.png"/>
 <span class="tt-sku">OPS 89498</span>
 </th>
 <th>
-<img alt="Produto 2" decoding="async" src="assets/darwin-32.png"/>
+<img loading="lazy" alt="Produto 2" decoding="async" src="assets/darwin-32.png"/>
 <span class="tt-sku">OPS 89504</span>
 </th>
 <th>
-<img alt="Produto 3" decoding="async" src="assets/darwin-33.png"/>
+<img loading="lazy" alt="Produto 3" decoding="async" src="assets/darwin-33.png"/>
 <span class="tt-sku">OPS 89511</span>
 </th>
 <th>
-<img alt="Produto 4" decoding="async" src="assets/darwin-34.png"/>
+<img loading="lazy" alt="Produto 4" decoding="async" src="assets/darwin-34.png"/>
 <span class="tt-sku">OPS 89528</span>
 </th>
 </tr>
@@ -2682,19 +2682,19 @@
 <tr>
 <th class="tt-head-label">Especificaçõe dos<br/>Espetos de Jardim</th>
 <th>
-<img alt="Produto 1" decoding="async" src="assets/darwin-35.png"/>
+<img loading="lazy" alt="Produto 1" decoding="async" src="assets/darwin-35.png"/>
 <span class="tt-sku">OPS 89399</span>
 </th>
 <th>
-<img alt="Produto 2" decoding="async" src="assets/darwin-36.png"/>
+<img loading="lazy" alt="Produto 2" decoding="async" src="assets/darwin-36.png"/>
 <span class="tt-sku">OPS 89535</span>
 </th>
 <th>
-<img alt="Produto 3" decoding="async" src="assets/darwin-37.png"/>
+<img loading="lazy" alt="Produto 3" decoding="async" src="assets/darwin-37.png"/>
 <span class="tt-sku">OPS 89542</span>
 </th>
 <th>
-<img alt="Produto 4" decoding="async" src="assets/darwin-38.png"/>
+<img loading="lazy" alt="Produto 4" decoding="async" src="assets/darwin-38.png"/>
 <span class="tt-sku">OPS 89559</span>
 </th>
 </tr>
@@ -2810,7 +2810,7 @@
 <div class="tt-card__body">
 <ul class="tt-specs">
 <li class="tt-specs--img">
-<img alt="Produto" decoding="async" src="assets/darwin-31.png"/>
+<img loading="lazy" alt="Produto" decoding="async" src="assets/darwin-31.png"/>
 </li>
 <li><span>Potência</span><strong>7W</strong></li>
 <li><span>Grau de Proteção</span><strong>IP67</strong></li>
@@ -2841,7 +2841,7 @@
 <div class="tt-card__body">
 <ul class="tt-specs">
 <li class="tt-specs--img">
-<img alt="Produto" decoding="async" src="assets/darwin-32.png"/>
+<img loading="lazy" alt="Produto" decoding="async" src="assets/darwin-32.png"/>
 </li>
 <li><span>Potência</span><strong>10W</strong></li>
 <li><span>Grau de Proteção</span><strong>IP67</strong></li>
@@ -2872,7 +2872,7 @@
 <div class="tt-card__body">
 <ul class="tt-specs">
 <li class="tt-specs--img">
-<img alt="Produto" decoding="async" src="assets/darwin-33.png"/>
+<img loading="lazy" alt="Produto" decoding="async" src="assets/darwin-33.png"/>
 </li>
 <li><span>Potência</span><strong>15W</strong></li>
 <li><span>Grau de Proteção</span><strong>IP67</strong></li>
@@ -2903,7 +2903,7 @@
 <div class="tt-card__body">
 <ul class="tt-specs">
 <li class="tt-specs--img">
-<img alt="Produto" decoding="async" src="assets/darwin-34.png"/>
+<img loading="lazy" alt="Produto" decoding="async" src="assets/darwin-34.png"/>
 </li>
 <li><span>Potência</span><strong>30W</strong></li>
 <li><span>Grau de Proteção</span><strong>IP67</strong></li>
@@ -2942,7 +2942,7 @@
 <div class="tt-card__body">
 <ul class="tt-specs">
 <li class="tt-specs--img">
-<img alt="Produto" decoding="async" src="assets/darwin-35.png"/>
+<img loading="lazy" alt="Produto" decoding="async" src="assets/darwin-35.png"/>
 </li>
 <li><span>Potência</span><strong>3W</strong></li>
 <li><span>Grau de Proteção</span><strong>IP67</strong></li>
@@ -2973,7 +2973,7 @@
 <div class="tt-card__body">
 <ul class="tt-specs">
 <li class="tt-specs--img">
-<img alt="Produto" decoding="async" src="assets/darwin-36.png"/>
+<img loading="lazy" alt="Produto" decoding="async" src="assets/darwin-36.png"/>
 </li>
 <li><span>Potência</span><strong>7W</strong></li>
 <li><span>Grau de Proteção</span><strong>IP67</strong></li>
@@ -3004,7 +3004,7 @@
 <div class="tt-card__body">
 <ul class="tt-specs">
 <li class="tt-specs--img">
-<img alt="Produto" decoding="async" src="assets/darwin-37.png"/>
+<img loading="lazy" alt="Produto" decoding="async" src="assets/darwin-37.png"/>
 </li>
 <li><span>Potência</span><strong>10W</strong></li>
 <li><span>Grau de Proteção</span><strong>IP67</strong></li>
@@ -3035,7 +3035,7 @@
 <div class="tt-card__body">
 <ul class="tt-specs">
 <li class="tt-specs--img">
-<img alt="Produto" decoding="async" src="assets/darwin-38.png"/>
+<img loading="lazy" alt="Produto" decoding="async" src="assets/darwin-38.png"/>
 </li>
 <li><span>Potência</span><strong>15W</strong></li>
 <li><span>Grau de Proteção</span><strong>IP67</strong></li>
@@ -3364,4 +3364,4 @@ document.addEventListener('DOMContentLoaded', function () {
 .tabela-tecnica thead th img{height:54px}
 .tt-mobile-only{max-width:720px}
 @media(max-width:1024px){.opus-angle__container{max-width:720px;grid-template-columns:minmax(0,1fr)}}
-</style><script src="../js/video-loop.js"></script></body></html>
+</style><script src="../js/video-loop.js?v=105"></script></body></html>

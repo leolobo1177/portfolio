@@ -165,6 +165,7 @@
     });
 
     const img=cover.querySelector('img');
+    if(img) img.fetchPriority='high';
     const banner=img?.dataset.banner;
     // Uma arte principal opcional, independente da miniatura.
     if(img?.dataset.hero) img.src=img.dataset.hero;
@@ -227,6 +228,7 @@
       window.PortfolioLPPreview.mount(gallery,{src:project.localPage,title:project.title,dialog});
       $('.project-modal-copy').scrollTop=0;return;
     }
+    let firstImage=true;
     for(const item of c.media){const figure=document.createElement('figure');figure.className='editorial-media';const visual=document.createElement('div');visual.className='editorial-visual';
       const fallback=document.createElement('div');fallback.className='editorial-placeholder';fallback.textContent=item.src?'Carregando mídia…':item.type==='video'?'Vídeo a adicionar':'Imagem a adicionar';visual.append(fallback);
       if(item.src && (item.type==='loop'||item.type==='video')){
@@ -247,7 +249,12 @@
         v.src=item.src;
         visual.classList.add('media-loaded');visual.replaceChildren(v);
         loops.observe(v);
-      }else if(item.src){const img=document.createElement('img');img.alt=item.title;img.loading='lazy';img.decoding='async';img.addEventListener('load',()=>{fallback.hidden=true;visual.classList.add('media-loaded');});img.addEventListener('error',()=>{if(item.fallback&&img.getAttribute('src')!==item.fallback){img.src=item.fallback;return;}img.hidden=true;fallback.hidden=false;fallback.textContent='Imagem indisponível';});visual.append(img);img.src=item.src;}
+      }else if(item.src){const img=document.createElement('img');img.alt=item.title;
+        if(item.width && item.height){img.width=item.width;img.height=item.height;}
+        img.loading=firstImage?'eager':'lazy';
+        img.fetchPriority=firstImage?'auto':'low';
+        firstImage=false;
+        img.decoding='async';img.addEventListener('load',()=>{fallback.hidden=true;visual.classList.add('media-loaded');});img.addEventListener('error',()=>{if(item.fallback&&img.getAttribute('src')!==item.fallback){img.src=item.fallback;return;}img.hidden=true;fallback.hidden=false;fallback.textContent='Imagem indisponível';});visual.append(img);img.src=item.src;}
       figure.append(visual);gallery.append(figure);}
     $('.project-modal-copy').scrollTop=0;
   }
@@ -262,7 +269,7 @@
     const gr=grid.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,scale=Math.max(w/rect.width,h/rect.height)*1.12;
     grid.style.transformOrigin=`${cx-gr.left}px ${cy-gr.top}px`;
     const rest={transform:'translate3d(0,0,0) scale(1)',opacity:1},zoom={transform:`translate3d(${w/2-cx}px,${h/2-cy}px,0) scale(${scale}) rotate(${rect.left<w/2?1:-1}deg)`,opacity:.2};
-    const duration=reverse?980:1350;
+    const duration=reverse?520:760;
     const fa=anim(flight,reverse?[to,from]:[from,to],{duration});
     const ga=reverse?null:anim(grid,[rest,zoom],{duration});
     const caption=flight.querySelector('.cover-caption');const ca=caption?anim(caption,reverse?[{opacity:1},{opacity:0,offset:.35},{opacity:0}]:[{opacity:0},{opacity:0,offset:.65},{opacity:1}],{duration}):null;

@@ -8,63 +8,63 @@ window.PortfolioCaseContent = {
     "media": [
       {
         "title": "Identidade principal",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_01.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_01.webp", "width": 1400, "height": 898,
         "type": "image",
         "fallback": "assets/brach-ensinarte-fallback.svg"
       },
       {
         "title": "Conceito da marca",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_02.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_02.webp", "width": 1400, "height": 875,
         "type": "image"
       },
       {
         "title": "Paleta de cores",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_03.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_03.webp", "width": 1400, "height": 358,
         "type": "image"
       },
       {
         "title": "Tipografia e desenvolvimento dos personagens",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_04.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_04.webp", "width": 1400, "height": 1909,
         "type": "image"
       },
       {
         "title": "Celina",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_06.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_06.webp", "width": 1400, "height": 821,
         "type": "image"
       },
       {
         "title": "Axol",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_07.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_07.webp", "width": 1400, "height": 660,
         "type": "image"
       },
       {
         "title": "Elementos e significados",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_08.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_08.webp", "width": 1400, "height": 910,
         "type": "image"
       },
       {
         "title": "Variações da assinatura",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_09.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_09.webp", "width": 1400, "height": 1284,
         "type": "image"
       },
       {
         "title": "Presença no Instagram",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_10.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_10.webp", "width": 1400, "height": 1075,
         "type": "image"
       },
       {
         "title": "Sistema visual",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_11.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_11.webp", "width": 1400, "height": 905,
         "type": "image"
       },
       {
         "title": "Cartões de visita",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_12.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_12.webp", "width": 1400, "height": 629,
         "type": "image"
       },
       {
         "title": "Ecobag",
-        "src": "brach/cases/ensinarte-aprendizagem-criativa/assets/behance2_13.jpg",
+        "src": "assets/gallery-v105/ensinarte-aprendizagem-criativa-behance2_13.webp", "width": 1400, "height": 1145,
         "type": "image"
       }
     ]
@@ -77,13 +77,13 @@ window.PortfolioCaseContent = {
     "media": [
       {
         "title": "Identidade visual",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_01.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_01.webp", "width": 1400, "height": 781,
         "type": "image",
         "fallback": "assets/brach-giovana-fallback.svg"
       },
       {
         "title": "Conceito",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_02.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_02.webp", "width": 1400, "height": 885,
         "type": "image"
       },
       {
@@ -93,12 +93,12 @@ window.PortfolioCaseContent = {
       },
       {
         "title": "Construção do símbolo",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_04.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_04.webp", "width": 1400, "height": 744,
         "type": "image"
       },
       {
         "title": "Lettering",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_05.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_05.webp", "width": 1400, "height": 747,
         "type": "image"
       },
       {
@@ -109,52 +109,52 @@ window.PortfolioCaseContent = {
       },
       {
         "title": "Variações",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_06.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_06.webp", "width": 1400, "height": 601,
         "type": "image"
       },
       {
         "title": "Paleta",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_07.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_07.webp", "width": 1400, "height": 1028,
         "type": "image"
       },
       {
         "title": "Tipografia",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_08.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_08.webp", "width": 1400, "height": 910,
         "type": "image"
       },
       {
         "title": "Padrões e aplicações",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_09.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_09.webp", "width": 1400, "height": 1438,
         "type": "image"
       },
       {
         "title": "Instagram",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_10.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_10.webp", "width": 1400, "height": 672,
         "type": "image"
       },
       {
         "title": "Banner",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_11.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_11.webp", "width": 1400, "height": 674,
         "type": "image"
       },
       {
         "title": "Sacola",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_12.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_12.webp", "width": 1400, "height": 1030,
         "type": "image"
       },
       {
         "title": "Fachada",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_13.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_13.webp", "width": 1400, "height": 750,
         "type": "image"
       },
       {
         "title": "Placa",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_14.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_14.webp", "width": 1400, "height": 729,
         "type": "image"
       },
       {
         "title": "Campanha",
-        "src": "brach/cases/giovana-fortunato/assets/Logo-Behance-Giovanna_15.jpg",
+        "src": "assets/gallery-v105/giovana-fortunato-Logo-Behance-Giovanna_15.webp", "width": 1400, "height": 834,
         "type": "image"
       }
     ]
@@ -167,58 +167,58 @@ window.PortfolioCaseContent = {
     "media": [
       {
         "title": "Identidade visual",
-        "src": "brach/cases/fabiane-costa/assets/behance_01.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_01.webp", "width": 1400, "height": 899,
         "type": "image",
         "fallback": "assets/brach-fabiane-fallback.svg"
       },
       {
         "title": "Apresentação da marca",
-        "src": "brach/cases/fabiane-costa/assets/behance_02.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_02.webp", "width": 1400, "height": 920,
         "type": "image"
       },
       {
         "title": "Construção do símbolo",
-        "src": "brach/cases/fabiane-costa/assets/behance_03.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_03.webp", "width": 1400, "height": 859,
         "type": "image"
       },
       {
         "title": "Referências e conceito",
-        "src": "brach/cases/fabiane-costa/assets/behance_04.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_04.webp", "width": 1400, "height": 601,
         "type": "image"
       },
       {
         "title": "Tipografia",
-        "src": "brach/cases/fabiane-costa/assets/behance_05.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_05.webp", "width": 1400, "height": 1142,
         "type": "image"
       },
       {
         "title": "Paleta",
-        "src": "brach/cases/fabiane-costa/assets/behance_06.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_06.webp", "width": 1400, "height": 768,
         "type": "image"
       },
       {
         "title": "Variações",
-        "src": "brach/cases/fabiane-costa/assets/behance_07.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_07.webp", "width": 1400, "height": 582,
         "type": "image"
       },
       {
         "title": "Apresentação comercial",
-        "src": "brach/cases/fabiane-costa/assets/behance_08.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_08.webp", "width": 1400, "height": 833,
         "type": "image"
       },
       {
         "title": "Cartões",
-        "src": "brach/cases/fabiane-costa/assets/behance_09.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_09.webp", "width": 1400, "height": 1058,
         "type": "image"
       },
       {
         "title": "Papelaria",
-        "src": "brach/cases/fabiane-costa/assets/behance_10.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_10.webp", "width": 1400, "height": 1050,
         "type": "image"
       },
       {
         "title": "Materiais digitais",
-        "src": "brach/cases/fabiane-costa/assets/behance_11.jpg",
+        "src": "assets/gallery-v105/fabiane-costa-behance_11.webp", "width": 1400, "height": 865,
         "type": "image"
       }
     ]
@@ -231,43 +231,43 @@ window.PortfolioCaseContent = {
     "media": [
       {
         "title": "Identidade visual",
-        "src": "brach/cases/milami/assets/1.png",
+        "src": "assets/gallery-v105/milami-1.webp", "width": 1400, "height": 832,
         "type": "image",
         "fallback": "assets/brach-milami-brand-fallback.svg"
       },
       {
         "title": "Conceito",
-        "src": "brach/cases/milami/assets/2.png",
+        "src": "assets/gallery-v105/milami-2.webp", "width": 1400, "height": 946,
         "type": "image"
       },
       {
         "title": "Lettering",
-        "src": "brach/cases/milami/assets/3.png",
+        "src": "assets/gallery-v105/milami-3.webp", "width": 1400, "height": 659,
         "type": "image"
       },
       {
         "title": "Tipografia e cores",
-        "src": "brach/cases/milami/assets/4.png",
+        "src": "assets/gallery-v105/milami-4.webp", "width": 1400, "height": 1422,
         "type": "image"
       },
       {
         "title": "Variações",
-        "src": "brach/cases/milami/assets/5.png",
+        "src": "assets/gallery-v105/milami-5.webp", "width": 1400, "height": 384,
         "type": "image"
       },
       {
         "title": "Musicalização",
-        "src": "brach/cases/milami/assets/6.png",
+        "src": "assets/gallery-v105/milami-6.webp", "width": 1400, "height": 791,
         "type": "image"
       },
       {
         "title": "Padrão gráfico",
-        "src": "brach/cases/milami/assets/7.png",
+        "src": "assets/gallery-v105/milami-7.webp", "width": 1400, "height": 542,
         "type": "image"
       },
       {
         "title": "Cartões e aplicações",
-        "src": "brach/cases/milami/assets/8.png",
+        "src": "assets/gallery-v105/milami-8.webp", "width": 1400, "height": 879,
         "type": "image"
       }
     ]
