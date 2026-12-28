@@ -170,10 +170,10 @@
       const picture=document.createElement('picture');
       const mobile=document.createElement('source');
       mobile.media='(orientation: portrait)';
-      mobile.srcset=banner+'-mobile.webp';
+      mobile.srcset=banner+'-mobile.webp?v=102';
       img.replaceWith(picture);
       picture.append(mobile,img);
-      img.src=banner+'-desktop.webp';
+      img.src=banner+'-desktop.webp?v=102';
       cover.classList.add('responsive-banner');
     }else if(cover.classList.contains('art-graphic')){
       cover.style.setProperty('--art','url("'+img.src+'")');
