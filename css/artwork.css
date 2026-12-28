@@ -139,3 +139,17 @@
 
 /* V104 — projeto temporariamente oculto, inclusive durante a inicialização. */
 #projetos .project-card[data-project-disabled] { display:none!important }
+
+/* Keep the portrait tablet layout in sync with projects.js. */
+@media (min-width:768px) and (max-width:1100px) and (orientation:portrait){
+  #main #sobre.about-section, #main #projetos.projects-section{
+    min-height:0!important;height:auto;padding-bottom:clamp(38px,5vw,62px);
+  }
+  #main #habilidades.skills-section{padding-top:4vw}
+  #main #projetos .projects-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;touch-action:pan-y pinch-zoom;
+  }
+  #main #projetos .projects-pagination:not([hidden]){
+    display:flex!important;justify-content:center;align-items:center;gap:18px;
+  }
+}

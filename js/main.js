@@ -107,7 +107,9 @@
     const ratio=1061.36/1415.82,bottom=parseFloat(getComputedStyle(brand).bottom)||0;
     const bx=document.documentElement.clientWidth/2,by=h-bottom-bw*ratio/2;
     const heroHeight=$('#inicio').offsetHeight;
-    let heroP=clamp01(scrollY/Math.max(100,heroHeight*.58));
+    // Allow the emblem to settle before it travels to the navigation bar.
+    const lead=matchMedia('(any-pointer:coarse)').matches&&!motion.matches?heroHeight*.08:0;
+    let heroP=clamp01((scrollY-lead)/Math.max(100,heroHeight*.58-lead));
     const ty=target.top+target.height/2,tx=target.left+target.width/2;
     const remaining=Math.max(0,document.documentElement.scrollHeight-h-scrollY);
     const start=h+Math.min(120,h*.16);

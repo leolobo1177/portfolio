@@ -49,3 +49,38 @@ body.is-loading #comic-hero{visibility:hidden!important}
 .home-lang [aria-current],.home-lang a:hover{background:#a8dfff;color:#07172f}
 .home-lang a:focus-visible{outline:2px solid #427bff;outline-offset:-4px}
 body:is(.is-loading,.project-opened,.about-opened) .home-lang,html:not(.intro-complete) .home-lang{visibility:hidden}
+
+/* The alternate title reserves its own row above the illustration. */
+#comic-hero{
+  display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:100%;
+  --tilt-x:0;--tilt-y:0;
+}
+#comic-hero .comic-type{
+  position:relative;inset:auto;justify-self:center;margin:4svh 0 14px;
+  transform:translate3d(calc(-10px * var(--tilt-x)),calc(-6px * var(--tilt-y)),0);
+}
+#comic-hero .comic-persona-frame{
+  position:relative;inset:auto;min-height:0;overflow:visible;
+  transform:perspective(1100px) translate3d(calc(12px * var(--tilt-x)),0,0)
+    rotateY(calc(5deg * var(--tilt-x))) rotateX(calc(-3deg * var(--tilt-y)));
+  transform-origin:center bottom;
+}
+@media(orientation:portrait){
+  #comic-hero .comic-type{margin-top:max(78px,11svh)}
+}
+@media(max-width:700px) and (orientation:portrait){
+  #comic-hero .comic-type{margin-top:clamp(78px,calc(100svh - 133vw - 110px),29svh)}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #comic-hero .comic-type{width:min(65vw,135svh);margin-top:3svh}
+  #comic-hero .comic-type .victory-specialties{margin-top:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html.logo-returning #brand .brand-fill{animation:logo-return .48s ease-out}
+  html.logo-returning #brand .brand-ghost{opacity:0}
+}
+@keyframes logo-return{
+  0%{transform:translateY(6%) scale(.72);opacity:0}
+  65%{transform:translateY(-1%) scale(1.035);opacity:1}
+  100%{transform:translateY(0) scale(1);opacity:1}
+}

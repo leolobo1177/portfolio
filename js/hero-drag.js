@@ -143,6 +143,7 @@ function revealLogo(){
  clearTimeout(timer);timer=0;
  cancelAnimationFrame(wave);
  returning=true;
+ root.classList.add('logo-returning');
  alternate=false;
  const start=performance.now();
  for(const t of tiles)t.initial=Math.max(0,t.lastScale);
@@ -160,6 +161,7 @@ function eligible(){
 }
 function stopCycle(){
  returning=false;
+ root.classList.remove('logo-returning');
  clearTimeout(timer);timer=0;
  cancelAnimationFrame(wave);wave=0;
  if(automatic() && active || alternate || hero.dataset.autoWave==='true')clear();

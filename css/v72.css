@@ -26,7 +26,7 @@ html[data-brand-state="hero"] .brand-ghost{
 }
 html[data-brand-state="forming"] .brand-fill{transform:none;transition:transform .18s ease-out}
 html[data-brand-state="forming"] .brand-ghost{opacity:0;filter:none;transform:none}
-@media(pointer:coarse),(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce){
   html[data-brand-state="hero"] .brand-fill{transform:none;will-change:auto}
   html[data-brand-state="hero"] .brand-ghost{transform:translate(6px,8px) scale(.985);will-change:auto}
 }

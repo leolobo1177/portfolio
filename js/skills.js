@@ -7,7 +7,7 @@
       word: 'DESIGN',
       caption: 'Identidade visual e direção criativa.',
       heading: 'Ideias que ganham forma.',
-      description: 'Crio identidades, campanhas e peças digitais que traduzem a personalidade de uma marca em uma linguagem visual consistente.',
+      description: 'Crio logotipos e identidades visuais. Para campanhas, desenvolvo a arte principal e adapto o conceito para posts, carrosséis, banners e e-mails.',
       tools: ['Photoshop', 'Illustrator', 'Direção de arte'],
       softwareLevels: [['Photoshop', 70], ['Illustrator', 68], ['Figma', 56]],
       labels: ['Conceito', 'Composição', 'Tipografia', 'Cor', 'Identidade', 'Estratégia'],
@@ -18,7 +18,7 @@
       word: 'UX/UI',
       caption: 'Experiências digitais claras e intuitivas.',
       heading: 'Interfaces feitas para pessoas.',
-      description: 'Transformo objetivos em jornadas, protótipos e interfaces. Organizo a informação para criar experiências fáceis de entender e de usar.',
+      description: 'Desenho fluxos de navegação e wireframes. No Figma, monto protótipos interativos de sites e aplicativos para testar tarefas como buscar um produto e finalizar uma compra.',
       tools: ['Figma', 'Prototipação', 'Design de interfaces'],
       softwareLevels: [['Figma', 70], ['Adobe XD', 58], ['Miro', 52]],
       labels: ['Interface', 'Fluxos', 'Protótipos', 'Sistemas', 'Usabilidade', 'Estratégia'],
@@ -29,7 +29,7 @@
       word: 'MOTION',
       caption: 'Animação, ritmo e narrativa visual.',
       heading: 'Movimento que comunica.',
-      description: 'Dou vida a marcas e ideias com animação, edição e efeitos visuais. Cada transição, ritmo e detalhe ajuda a contar uma história.',
+      description: 'Edito vídeos para Reels, anúncios e apresentações de produtos. Animo logotipos, textos e ilustrações e sincronizo cortes e transições com o áudio.',
       tools: ['After Effects', 'Premiere', 'Blender'],
       softwareLevels: [['After Effects', 70], ['Premiere', 64], ['Blender', 52]],
       labels: ['Animação', 'Ritmo', 'Narrativa', 'Edição', 'Composição', 'Expressão'],
@@ -40,7 +40,7 @@
       word: 'WEB',
       caption: 'Do layout à experiência interativa.',
       heading: 'Código que dá vida ao design.',
-      description: 'Desenvolvo sites e landing pages responsivos, com animações e interações que conectam design, navegação e funcionalidade.',
+      description: 'Desenvolvo sites institucionais, landing pages e vitrines de e-commerce com WordPress, HTML, CSS e JavaScript. Adapto menus, formulários e animações para celular, tablet e desktop.',
       tools: ['HTML / CSS / JS', 'WordPress', 'GSAP / Three.js'],
       softwareLevels: [['HTML / CSS / JS', 68], ['WordPress', 70], ['GSAP / Three.js', 58]],
       labels: ['Front-end', 'Animação', 'Responsivo', 'WordPress', 'Interação', 'Performance'],
@@ -51,10 +51,10 @@
   const english=document.documentElement.lang==='en';
   if(english){
     const copy=[
-      ['Designer','Visual identity and creative direction.','Ideas take shape.','I create identities, campaigns and digital assets that give brands a consistent visual voice.','Concept,Composition,Typography,Color,Identity,Strategy'],
-      ['UX/UI Designer','Clear, intuitive digital experiences.','Interfaces for people.','I turn goals into user journeys, prototypes and interfaces, organizing information so people can find what they need.','Interface,Flows,Prototypes,Systems,Usability,Strategy'],
-      ['Motion Designer','Animation, rhythm and visual storytelling.','Motion with meaning.','I bring brands and ideas to life through animation, editing and visual effects. Every cut and transition helps tell the story.','Animation,Rhythm,Storytelling,Editing,Composition,Expression'],
-      ['Web Developer','From layout to interaction.','Code brings design to life.','I build responsive websites and landing pages with animation and interactions that make navigation feel natural.','Front-end,Animation,Responsive,WordPress,Interaction,Performance']
+      ['Designer','Visual identity and creative direction.','Ideas take shape.','I design logos and visual identities. For campaigns, I create the key visual and adapt it for social posts, carousels, banners and emails.','Concept,Composition,Typography,Color,Identity,Strategy'],
+      ['UX/UI Designer','Clear, intuitive digital experiences.','Interfaces for people.','I map user flows and sketch wireframes. In Figma, I build interactive website and app prototypes to test tasks like finding a product and checking out.','Interface,Flows,Prototypes,Systems,Usability,Strategy'],
+      ['Motion Designer','Animation, rhythm and visual storytelling.','Motion with meaning.','I edit videos for Reels, ads and product demos. I animate logos, type and illustrations, timing cuts and transitions to the audio.','Animation,Rhythm,Storytelling,Editing,Composition,Expression'],
+      ['Web Developer','From layout to interaction.','Code brings design to life.','I build company websites, landing pages and online storefronts with WordPress, HTML, CSS and JavaScript. I adapt menus, forms and animations for phones, tablets and desktops.','Front-end,Animation,Responsive,WordPress,Interaction,Performance']
     ];
     copy.forEach(([name,caption,heading,description,labels],i)=>Object.assign(specialties[i],{name,caption,heading,description,labels:labels.split(',')}));
   }
