@@ -154,7 +154,32 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;last=0;}else if(visible.size)schedule();});
   filters.forEach(button=>button.addEventListener('click',()=>filterBy(button.dataset.filter)));
   reduced.addEventListener('change',()=>{if(reduced.matches){surfaces.forEach(fx=>fx?.dispose());surfaces.clear();}else{visible.forEach(ensure);schedule();}});
-  function cloneCover(card){const cover=card.querySelector('.project-cover').cloneNode(true);cover.classList.remove('has-project-gl','hud-card__cover');cover.removeAttribute('style');if(cover.classList.contains('art-graphic'))cover.style.setProperty('--art','url("'+cover.querySelector('img').src+'")');cover.querySelectorAll('canvas,.project-plus').forEach(e=>e.remove());cover.querySelectorAll('img').forEach(img=>{img.loading='eager';img.draggable=false;});return cover;}
+  function cloneCover(card){
+    const cover=card.querySelector('.project-cover').cloneNode(true);
+    cover.classList.remove('has-project-gl','hud-card__cover');
+    cover.removeAttribute('style');
+    cover.querySelectorAll('canvas,.project-plus').forEach(e=>e.remove());
+    cover.querySelectorAll('img').forEach(img=>{
+      img.loading='eager';
+      img.draggable=false;
+    });
+
+    const img=cover.querySelector('img');
+    const banner=img?.dataset.banner;
+    if(banner){
+      const picture=document.createElement('picture');
+      const mobile=document.createElement('source');
+      mobile.media='(orientation: portrait)';
+      mobile.srcset=banner+'-mobile.webp';
+      img.replaceWith(picture);
+      picture.append(mobile,img);
+      img.src=banner+'-desktop.webp';
+      cover.classList.add('responsive-banner');
+    }else if(cover.classList.contains('art-graphic')){
+      cover.style.setProperty('--art','url("'+img.src+'")');
+    }
+    return cover;
+  }
   function hasPreview(card,project){
     const path=card.dataset.project==='brach-web'?'brach/index.html':card.dataset.project==='milami'?'milami/index.html':'opus/'+card.dataset.project+'.html';
     return project.localPage===path && !!window.PortfolioLPPreview;
