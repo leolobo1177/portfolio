@@ -17,7 +17,7 @@ document.body.append(layer);
 inner.setAttribute('tabindex','0');
 inner.setAttribute('role','group');
 inner.setAttribute('aria-keyshortcuts','Enter Space ArrowUp ArrowDown ArrowLeft ArrowRight');
-inner.setAttribute('aria-label','Visual interativo. Mantenha Enter ou Espaço pressionado para revelar uma área; use as setas para mover a área.');
+inner.setAttribute('aria-label',root.lang==='en'?'Hold Enter or Space to reveal the illustration and use the arrow keys to move.':'Visual interativo. Mantenha Enter ou Espaço pressionado para revelar uma área; use as setas para mover a área.');
 let bounds={left:0,top:0,width:1,height:1},radius=1,hexR=1,tiles=[],lastKeys='',gesture=null,keyHeld=null;
 let point={x:0,y:0},pressedAt=0,frameId=0,active=false,trailLimit=90;
 const cells=new Map();
@@ -37,7 +37,7 @@ function layout(){
  stopCycle();
  bounds=inner.getBoundingClientRect();
  const w=Math.max(1,bounds.width),h=Math.max(1,bounds.height),small=w<=700;
- radius=small?clamp(Math.min(w,h)*.29,66,122):clamp(Math.min(w,h)*.22,92,215);
+ radius=small?clamp(Math.min(w,h)*.29,66,122):clamp(Math.min(w,h)*.31,128,305);
  // Exactly the flat-top honeycomb geometry used by effects/trace-reveal.js.
  hexR=w<600?25:Math.max(28,Math.min(43,w/30));
  const dx=1.5*hexR,dy=Math.sqrt(3)*hexR;
@@ -137,22 +137,42 @@ function close(immediate=false){
 // One center-out hex wave every ten seconds. No idle animation frames.
 const touch=matchMedia('(pointer:coarse), (any-pointer:coarse) and (max-width:1366px)');
 const automatic=()=>touch.matches || (navigator.maxTouchPoints>1 && /Macintosh|iPad/.test(navigator.userAgent));
-let timer=0,wave=0,alternate=false;
+let timer=0,wave=0,alternate=false,returning=false;
+function revealLogo(){
+ if(returning || !active || !automatic() || reduce.matches)return;
+ clearTimeout(timer);timer=0;
+ cancelAnimationFrame(wave);
+ returning=true;
+ alternate=false;
+ const start=performance.now();
+ for(const t of tiles)t.initial=Math.max(0,t.lastScale);
+ function retract(now){
+   const dt=now-start;
+   for(const t of tiles)t.setScale(t.initial*(1-smooth((dt-t.delay*.42)/205)));
+   if(dt<520 && scrollY>0 && !document.hidden && scrollY<bounds.height)
+     wave=requestAnimationFrame(retract);
+   else {stopCycle();scheduleCycle();}
+ }
+ wave=requestAnimationFrame(retract);
+}
 function eligible(){
  return automatic() && !reduce.matches && scrollY<=0 && !gesture && !keyHeld && ready();
 }
 function stopCycle(){
+ returning=false;
  clearTimeout(timer);timer=0;
  cancelAnimationFrame(wave);wave=0;
- if(alternate || hero.dataset.autoWave==='true')clear();
+ if(automatic() && active || alternate || hero.dataset.autoWave==='true')clear();
  alternate=false;hero.dataset.autoWave='false';
 }
 function scheduleCycle(){
+ if(returning)return;
+ if(scrollY>0 && automatic() && active && !gesture && !keyHeld && !reduce.matches){revealLogo();return;}
  if(!eligible()){if(timer||wave||alternate)stopCycle();return;}
  if(timer)return;
  timer=setTimeout(()=>{
    timer=0;
-   if(!eligible()){stopCycle();return;}
+   if(!eligible()){scheduleCycle();return;}
    const start=performance.now(),x=bounds.width/2,y=bounds.height/2;
    alternate=!alternate;
    hero.dataset.autoWave='true';
@@ -160,7 +180,7 @@ function scheduleCycle(){
    for(const t of tiles)t.delay=640*Math.hypot(t.cx-x,t.cy-y)/reach+65*t.noise;
    clip.replaceChildren(...tiles.map(t=>t.el));
    function draw(now){
-     if(!eligible()){stopCycle();return;}
+     if(!eligible()){scheduleCycle();return;}
      const elapsed=now-start;
      for(const t of tiles){
        const progress=smooth((elapsed-t.delay)/210);
@@ -216,11 +236,11 @@ inner.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>{if(keyHeld&&e.key===keyHeld){e.preventDefault();close();}});
 inner.addEventListener('blur',()=>{if(keyHeld)close();});
 window.addEventListener('scroll',()=>{if(gesture||keyHeld||cells.size)close(true);bounds=inner.getBoundingClientRect();layer.style.top=bounds.top+'px';layer.style.left=bounds.left+'px';scheduleCycle();},{passive:true});
-window.addEventListener('resize',()=>{close(true);layout();},{passive:true});
+window.addEventListener('resize',()=>{if(automatic() && inner.getBoundingClientRect().width===bounds.width && scrollY>0)return; close(true);layout();},{passive:true});
 document.addEventListener('portrait-intro',layout);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)close(true);else scheduleCycle();});
 window.addEventListener('blur',()=>close(true));
 reduce.addEventListener('change',()=>{close(true);scheduleCycle();});
-if('ResizeObserver'in window)new ResizeObserver(layout).observe(inner);
+if('ResizeObserver'in window)new ResizeObserver(()=>{if(!returning)layout();}).observe(inner);
 layout();visible(false);
 })();

@@ -48,6 +48,16 @@
     }
   ];
 
+  const english=document.documentElement.lang==='en';
+  if(english){
+    const copy=[
+      ['Designer','Visual identity and creative direction.','Ideas take shape.','I create identities, campaigns and digital assets that give brands a consistent visual voice.','Concept,Composition,Typography,Color,Identity,Strategy'],
+      ['UX/UI Designer','Clear, intuitive digital experiences.','Interfaces for people.','I turn goals into user journeys, prototypes and interfaces, organizing information so people can find what they need.','Interface,Flows,Prototypes,Systems,Usability,Strategy'],
+      ['Motion Designer','Animation, rhythm and visual storytelling.','Motion with meaning.','I bring brands and ideas to life through animation, editing and visual effects. Every cut and transition helps tell the story.','Animation,Rhythm,Storytelling,Editing,Composition,Expression'],
+      ['Web Developer','From layout to interaction.','Code brings design to life.','I build responsive websites and landing pages with animation and interactions that make navigation feel natural.','Front-end,Animation,Responsive,WordPress,Interaction,Performance']
+    ];
+    copy.forEach(([name,caption,heading,description,labels],i)=>Object.assign(specialties[i],{name,caption,heading,description,labels:labels.split(',')}));
+  }
   const section = document.getElementById('habilidades');
   if (!section) return;
 
@@ -211,7 +221,7 @@
       const [x, y] = point(labelIndex, 119);
       svgEl('text', { x, y: y + 4, 'text-anchor': 'middle' }, radarLabels).textContent = label;
     });
-    radarDescription.textContent = 'Perfil ilustrativo: ' + item.labels.map((label, labelIndex) => `${label}, ${item.values[labelIndex]} de 100`).join('; ') + '.';
+    radarDescription.textContent = (english?'Skill profile — ':'Perfil ilustrativo: ') + item.labels.map((label, labelIndex) => `${label}, ${item.values[labelIndex]} ${english?"out of":"de"} 100`).join('; ') + '.';
 
     character.src = ["assets/persona-1.png", "assets/skills-ux-ui-v97.png", "assets/skills-motion-v97.png", "assets/skills-dev-v97.png"][index];
     character.alt = "Leonardo Lobo — " + item.name;

@@ -366,6 +366,12 @@ const root=document.getElementById('sobre');if(!root)return;
 
 const $=s=>root.querySelector(s), tabs=$('.profile-topics'), content=$('.profile-content'), art=$('.profile-art'), image=$('.profile-persona'), word=$('.profile-word text');
 const groups=[...root.querySelectorAll('[data-profile-group]')], keys=Object.keys(panels), labels={identity:'Quem sou',education:'Formações',experience:'Experiências'}, words={identity:'PERFIL',education:'FORMAÇÃO',experience:'CARREIRA'};
+const english=document.documentElement.lang==='en';
+if(english){
+ Object.values(panels).flatMap(p=>p.topics).forEach((t,i)=>Object.assign(t,window.homeTopics[i]));
+ Object.assign(labels,{identity:'Who I am',education:'Education',experience:'Experience'});
+ Object.assign(words,{identity:'PROFILE',education:'EDUCATION',experience:'CAREER'});
+}
 const sequence=keys.flatMap(key=>panels[key].topics.map((_,i)=>({key,i}))), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let current='identity',index=0,revision=0;
 const portraits={identity:'assets/portrait.webp',education:'assets/profile-work.webp',experience:'assets/profile-study.webp'};
@@ -376,9 +382,9 @@ function choose(key,i=0,focus=false,animate=true){
  if(key!==current&&animate&&!reduced.matches)art.animate([{clipPath:"polygon(0 0,45% 0,20% 100%,0 100%)"},{clipPath:"polygon(0 0,100% 0,100% 100%,0 100%)"}],{duration:320,easing:"ease-out"});
  const changed=key!==current||!tabs.childElementCount;current=key;index=i;
  groups.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profileGroup===key)));
- if(changed){tabs.setAttribute('aria-label',`Tópicos de ${labels[key]}`);tabs.replaceChildren(...p.topics.map((topic,n)=>{const b=document.createElement('button');b.type='button';b.id=`profile-tab-${key}-${n}`;b.className='profile-topic';b.setAttribute('role','tab');b.setAttribute('aria-controls','profile-topic-panel');b.textContent=topic.label;b.addEventListener('click',()=>choose(key,n));return b;}));}
+ if(changed){tabs.setAttribute('aria-label',english?labels[key]:`Tópicos de ${labels[key]}`);tabs.replaceChildren(...p.topics.map((topic,n)=>{const b=document.createElement('button');b.type='button';b.id=`profile-tab-${key}-${n}`;b.className='profile-topic';b.setAttribute('role','tab');b.setAttribute('aria-controls','profile-topic-panel');b.textContent=topic.label;b.addEventListener('click',()=>choose(key,n));return b;}));}
  [...tabs.children].forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1;});content.setAttribute('aria-labelledby',tabs.children[i].id);content.removeAttribute('aria-label');
- txt('category',`${labels[key]} / ${t.label}`);txt('title',t.title);txt('summary',t.summary);txt('detail-label',key==='experience'?(i===0?'TRAJETÓRIA':'ATUAÇÃO E RESULTADOS'):key==='education'?(i===0?'FORMAÇÃO ACADÊMICA':'CURSOS E CERTIFICAÇÕES'):'DESTAQUES DO PERFIL');
+ txt('category',`${labels[key]} / ${t.label}`);txt('title',t.title);txt('summary',t.summary);txt('detail-label',english?(key==='experience'?(i===0?'CAREER':'ROLE AND RESULTS'):key==='education'?(i===0?'EDUCATION':'COURSES AND CERTIFICATIONS'):'PROFILE HIGHLIGHTS'):key==='experience'?(i===0?'TRAJETÓRIA':'ATUAÇÃO E RESULTADOS'):key==='education'?(i===0?'FORMAÇÃO ACADÊMICA':'CURSOS E CERTIFICAÇÕES'):'DESTAQUES DO PERFIL');
  const extrasHost=$('[data-profile="extras"]');
  if(extrasHost){
    extrasHost.replaceChildren();
@@ -393,9 +399,9 @@ function choose(key,i=0,focus=false,animate=true){
  $('#profile-caption').textContent=t.caption;word.textContent=words[key];content.scrollTop=0;if(sheet.open)sheet.scrollTop=0;
  const src=portraits[key];
  const token=++revision;
- if(image.getAttribute('src')!==src){image.src=src;image.alt={identity:'Leonardo Lobo',education:'Leonardo com diploma',experience:'Leonardo de braços cruzados'}[key];if(animate&&!reduced.matches){image.getAnimations().forEach(a=>a.cancel());image.animate([{opacity:.35,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});}}
+ if(image.getAttribute('src')!==src){image.src=src;image.alt=english?{identity:'Leonardo Lobo',education:'Leonardo holding a diploma',experience:'Leonardo with arms crossed'}[key]:{identity:'Leonardo Lobo',education:'Leonardo com diploma',experience:'Leonardo de braços cruzados'}[key];if(animate&&!reduced.matches){image.getAnimations().forEach(a=>a.cancel());image.animate([{opacity:.35,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});}}
  if(animate){window.PortfolioProfileMotion?.reveal(content.querySelectorAll('.profile-summary,.profile-details li'),1);}
- if(key==='experience'&&i===0){const targets=[1,2,3,null,4,5];$('[data-profile="details"]').querySelectorAll('li').forEach((li,n)=>{if(targets[n]==null)return;const btn=document.createElement('button');btn.type='button';btn.className='timeline-link';btn.textContent='Explorar ↗';btn.setAttribute('aria-label',`Explorar ${t.details[n][1]}`);btn.addEventListener('click',()=>choose('experience',targets[n]));li.append(btn);});}
+ if(key==='experience'&&i===0){const targets=[1,2,3,null,4,5];$('[data-profile="details"]').querySelectorAll('li').forEach((li,n)=>{if(targets[n]==null)return;const btn=document.createElement('button');btn.type='button';btn.className='timeline-link';btn.textContent='Explorar ↗';btn.setAttribute('aria-label',`${english?"Explore":"Explorar"} ${t.details[n][1]}`);btn.addEventListener('click',()=>choose('experience',targets[n]));li.append(btn);});}
  if(changed){art.classList.remove('profile-trace-in');requestAnimationFrame(()=>{if(token===revision)art.classList.add('profile-trace-in');});}
 
  if(focus)tabs.children[i].focus({preventScroll:true});
@@ -426,6 +432,7 @@ groups.forEach(b=>b.addEventListener('click',()=>{
  const key=b.dataset.profileGroup;
  if(key!==current||compact.matches)choose(key);
  if(compact.matches){
+  if(english)sheet.querySelector('button').setAttribute('aria-label','Close');
   sheet.querySelector('h3').textContent=labels[key];
   sheet.showModal();
   sheet.scrollTop=0;

@@ -38,3 +38,14 @@ body.is-loading #comic-hero{visibility:hidden!important}
 #comic-hero .comic-type .victory-name-art path{stroke:#faf9f7;stroke-width:10;paint-order:stroke fill}
 @media(max-width:700px){#inicio .victory-heading{top:auto;bottom:15%;left:5%;width:90%}}
 @media(max-height:550px) and (min-width:701px){#inicio .victory-heading{top:auto;bottom:10%;width:min(76vw,178vh);left:calc((100% - min(76vw,178vh))/2)}}
+
+@media(max-width:700px){
+ #comic-hero .comic-persona-frame{inset:12% 0 0}
+ #comic-hero .comic-persona{flex:none;width:min(126vw,640px);max-width:none;object-position:center bottom}
+}
+@media(pointer:coarse){#inicio .hero-inner{cursor:auto}}
+.home-lang{position:fixed;z-index:65;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;background:#061429ee;border:1px solid #80c6f588;font:700 12px/1 monospace;letter-spacing:.05em;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.home-lang a{display:grid;place-items:center;color:white;width:44px;height:44px;text-decoration:none}
+.home-lang [aria-current],.home-lang a:hover{background:#a8dfff;color:#07172f}
+.home-lang a:focus-visible{outline:2px solid #427bff;outline-offset:-4px}
+body:is(.is-loading,.project-opened,.about-opened) .home-lang,html:not(.intro-complete) .home-lang{visibility:hidden}
