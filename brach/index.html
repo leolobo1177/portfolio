@@ -664,4 +664,6 @@
     });
   })();
 </script>
-</body></html>
+<script>
+if(parent!==window) requestAnimationFrame(()=>parent.postMessage('lp-ready','*'));
+</script></body></html>

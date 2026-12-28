@@ -14,7 +14,7 @@
  }
  function mount(gallery,{src,title,dialog}){
   dispose();
-  const url=src.startsWith('opus/') ? src+'?v=105' : src;
+  const url=src+'?v=106';
   const controller=new AbortController(),signal=controller.signal;
   const element=document.createElement('section');
   element.className='lp-preview';element.id='lp-preview';element.setAttribute('aria-label','Demonstração interativa: '+title);
@@ -26,7 +26,7 @@
   frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
   frame.setAttribute('allow','autoplay; fullscreen');frame.setAttribute('allowfullscreen','');
   const status=document.createElement('p');status.className='lp-preview-status';status.setAttribute('role','status');status.textContent='Carregando demonstração…';
-  const restart=document.createElement('button');restart.type='button';restart.className='lp-preview-restart';restart.textContent='↻ Reiniciar';restart.setAttribute('aria-label','Reiniciar demonstração');
+  const restart=document.createElement('button');restart.type='button';restart.className='lp-preview-restart';restart.innerHTML='<svg class="restart-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg> Reiniciar';restart.setAttribute('aria-label','Reiniciar demonstração');
   const hint=document.createElement('p');hint.className='lp-preview-hint';hint.textContent='Role e interaja dentro da página.';
   viewport.append(frame,status);stage.append(viewport);bar.append(group,restart);element.append(bar,stage,hint);
   gallery.append(element);
@@ -48,7 +48,7 @@
   }
   function choose(key,manual=false){
    if(manual)state.manual=true;
-   const reload=state.loaded && state.mode!==key && ['opus/darwin.html','opus/linha-spot-mimet.html','milami/index.html','brach/index.html'].includes(src);
+   const reload=state.loaded && state.mode!==key && ['opus/darwin.html','opus/linhas-genesis.html','opus/linha-spot-mimet.html','milami/index.html','brach/index.html'].includes(src);
    state.mode=key;element.dataset.mode=key;
    for(const button of group.children)button.setAttribute('aria-pressed',String(button.dataset.mode===key));
    size();
@@ -62,6 +62,9 @@
    if(active!==state||state.loaded)return;
    state.loaded=true;state.intersection?.disconnect();status.hidden=false;status.textContent='Carregando demonstração…';frame.src=url;
   }
+  window.addEventListener('message',event=>{
+   if(active===state && event.source===frame.contentWindow && event.data==='lp-ready')status.hidden=true;
+  },{signal});
   frame.addEventListener('load',()=>{if(state.loaded&&frame.hasAttribute('src'))status.hidden=true;},{signal});
   restart.addEventListener('click',()=>{
    if(!state.loaded){load();return;}
@@ -80,6 +83,8 @@
    state.intersection.observe(stage);
   }else load();
   choose(state.mode);
+  // Start only the selected page, after the dialog has a measurable viewport.
+  if(!navigator.connection?.saveData)requestAnimationFrame(()=>{size();load();});
  }
  function focus(){
   if(!active)return;

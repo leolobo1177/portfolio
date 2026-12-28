@@ -3698,7 +3698,9 @@
   elements.forEach((el) => observer.observe(el));
 })();
   </script>
-</body>
+<script>
+if(parent!==window) requestAnimationFrame(()=>parent.postMessage('lp-ready','*'));
+</script></body>
 </html>
 
 

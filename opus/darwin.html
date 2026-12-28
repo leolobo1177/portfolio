@@ -5,8 +5,8 @@
 <div class="elementor-widget-container">
 <!-- SECTION 1: VÍDEO -->
 <div class="scroll-video-section">
-<video loop muted playsinline disablepictureinpicture class="scroll-video desktop-video" preload="metadata" src="assets/darwin-0.mp4"></video>
-<video loop muted playsinline disablepictureinpicture class="scroll-video mobile-video" preload="metadata" src="assets/darwin-1.mp4"></video>
+<video muted playsinline disablepictureinpicture class="scroll-video desktop-video" preload="none" poster="optimized/darwin-0.webp" src="optimized/darwin-0-fast.mp4"></video>
+<video muted playsinline disablepictureinpicture class="scroll-video mobile-video" preload="none" poster="optimized/darwin-1.webp" src="optimized/darwin-1-fast.mp4"></video>
 </div>
 <!-- INDICADOR (mousezinho) -->
 <div aria-hidden="true" class="scroll-indicator">
@@ -109,12 +109,12 @@
     { "id":"m4", "mode":"end", "x":55, "y":90, "placement":"right", "title":"Espaço", "text":"Projetado para dissipação térmica e maior vida útil." }
   ]'>
 <!-- DESKTOP -->
-<video loop muted playsinline disablepictureinpicture autoplay="" class="odvf-video odvf-desktop" preload="metadata">
-<source src="assets/darwin-2.mp4" type="video/mp4"/>
+<video muted playsinline disablepictureinpicture class="odvf-video odvf-desktop" preload="none">
+<source src="optimized/darwin-2-fast.mp4" type="video/mp4"/>
 </video>
 <!-- MOBILE / TABLET -->
-<video loop muted playsinline disablepictureinpicture autoplay="" class="odvf-video odvf-mobile" preload="metadata">
-<source src="assets/darwin-3.mp4" type="video/mp4"/>
+<video muted playsinline disablepictureinpicture class="odvf-video odvf-mobile" preload="none">
+<source src="optimized/darwin-3-fast.mp4" type="video/mp4"/>
 </video>
 <div aria-hidden="false" class="odvf-layer"></div>
 </section>
@@ -273,6 +273,7 @@
   function safePause(v){ try { v.pause(); } catch(e){} }
 
   function safePlay(v){
+    if (!v || v.ended) return;
     if (!v) return;
     // reforça políticas de autoplay
     v.muted = true;
@@ -731,7 +732,7 @@
 </style>
 <section class="opus-bleed" id="opusBleed">
 <div class="opus-stage">
-<video loop muted playsinline disablepictureinpicture id="opusVideo" preload="metadata" src="assets/darwin-5.mp4"></video>
+<video muted playsinline disablepictureinpicture id="opusVideo" preload="none" src="optimized/darwin-5-fast.mp4"></video>
 <div class="opus-content">
 <div class="opus-leftSpace"></div>
 <div aria-live="polite" class="opus-text">
@@ -856,8 +857,7 @@
       if (entry.isIntersecting && !started) {
         started = true;
         resetText();
-        video.currentTime = 0;
-        video.play().catch(() => {});
+        if (!video.ended) video.play().catch(() => {});
 
         // ⏱️ texto começa X segundos após o play
         timer = setTimeout(revealText, TEXT_START_AFTER * 1000);
@@ -1583,7 +1583,7 @@
 <!-- COLUNA VÍDEO INTERATIVO -->
 <div class="opus-scrub" data-anim="">
 <div class="opus-scrub__wrap">
-<video loop muted playsinline disablepictureinpicture class="opus-scrub__video" preload="metadata" src="assets/darwin-25.mp4" webkit-playsinline=""></video>
+<video muted playsinline disablepictureinpicture class="opus-scrub__video" preload="metadata" src="assets/darwin-25.mp4" webkit-playsinline=""></video>
 <button aria-label="Voltar segurando" class="opus-scrub__arrow opus-scrub__arrow--left" type="button">
 <svg aria-hidden="true" class="opus-scrub__svg" viewbox="0 0 24 24">
 <path d="M14.5 5.5 L8.5 12 L14.5 18.5"></path>
@@ -3364,4 +3364,9 @@ document.addEventListener('DOMContentLoaded', function () {
 .tabela-tecnica thead th img{height:54px}
 .tt-mobile-only{max-width:720px}
 @media(max-width:1024px){.opus-angle__container{max-width:720px;grid-template-columns:minmax(0,1fr)}}
-</style><script src="../js/video-loop.js?v=105"></script></body></html>
+</style><script src="../js/video-loop.js?v=106"></script><style>
+.scroll-video-section .scroll-video{height:100%!important;object-fit:contain!important}
+@media(min-width:1025px){.scroll-video-section{height:min(100svh,52.08333vw)!important}}
+</style><script>
+if(parent!==window) requestAnimationFrame(()=>parent.postMessage('lp-ready','*'));
+</script></body></html>

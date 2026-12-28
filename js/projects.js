@@ -87,7 +87,7 @@
   const caseLayout=$('.project-modal-layout'),caseHeader=$('.project-modal-shell > header');
   const themeButton=$('.case-theme-toggle');let theme='light';
   try{if(localStorage.getItem('portfolio-case-theme')==='dark')theme='dark';}catch{}
-  function applyTheme(next){theme=next;dialog.dataset.caseTheme=next;const dark=next==='dark';themeButton.setAttribute('aria-pressed',String(dark));themeButton.setAttribute('aria-label',dark?'Ativar modo claro':'Ativar modo escuro');themeButton.querySelector('.case-theme-icon').textContent=dark?'☀':'☾';themeButton.querySelector('.case-theme-label').textContent=dark?'Modo claro':'Modo escuro';try{localStorage.setItem('portfolio-case-theme',next);}catch{} }
+  function applyTheme(next){theme=next;dialog.dataset.caseTheme=next;const dark=next==='dark';themeButton.setAttribute('aria-pressed',String(dark));themeButton.setAttribute('aria-label',dark?'Ativar modo claro':'Ativar modo escuro');themeButton.querySelector('.case-theme-label').textContent=dark?'Modo claro':'Modo escuro';try{localStorage.setItem('portfolio-case-theme',next);}catch{} }
   themeButton.addEventListener('click',()=>applyTheme(theme==='dark'?'light':'dark'));applyTheme(theme);
   function syncCaseHeader(){if(caseHeader.offsetHeight)dialog.style.setProperty('--case-sticky-top',`${caseHeader.offsetHeight+16}px`);}
   if('ResizeObserver' in window)new ResizeObserver(syncCaseHeader).observe(caseHeader);

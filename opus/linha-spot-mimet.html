@@ -3436,11 +3436,11 @@ and
 <iframe allow="autoplay; fullscreen" frameborder="0" id="opus-story-frame" loading="eager" tabindex="-1" data-story="&lt;section class=&quot;opus-scroll-story&quot; id=&quot;opus-scroll-story&quot;&gt;
   &lt;div class=&quot;opus-scroll-story__sticky&quot;&gt;
     &lt;div class=&quot;opus-scroll-story__media&quot; aria-hidden=&quot;true&quot;&gt;
-      &lt;video loop muted playsinline disablepictureinpicture class=&quot;opus-scroll-story__video opus-scroll-story__video--desktop&quot;
+      &lt;video muted playsinline disablepictureinpicture class=&quot;opus-scroll-story__video opus-scroll-story__video--desktop&quot;
         data-video-src=&quot;assets/AMBIENTACAO-MIMET_VIDEO-HORIZONTAL.mp4&quot;
         preload=&quot;metadata&quot;&gt;&lt;/video&gt;
 
-      &lt;video loop muted playsinline disablepictureinpicture class=&quot;opus-scroll-story__video opus-scroll-story__video--mobile&quot;
+      &lt;video muted playsinline disablepictureinpicture class=&quot;opus-scroll-story__video opus-scroll-story__video--mobile&quot;
         data-video-src=&quot;assets/AMBIENTACAO-MIMET_VIDEO-VERTICAL.mp4&quot;
         preload=&quot;metadata&quot;&gt;&lt;/video&gt;
 
@@ -3882,7 +3882,7 @@ and
   })();
 &lt;/script&gt;
 
-&lt;script src=&quot;../js/video-loop.js?v=105&quot;&gt;&lt;/script&gt;" title="OPUS Scroll Story"></iframe>
+&lt;script src=&quot;../js/video-loop.js?v=106&quot;&gt;&lt;/script&gt;" title="OPUS Scroll Story"></iframe>
 </section>
 <style>
 
@@ -5131,7 +5131,7 @@ and
 <iframe allow="autoplay; fullscreen" frameborder="0" id="opus-story-frame-mobile" loading="eager" tabindex="-1" data-story="&lt;section class=&quot;opus-mobile-story&quot; id=&quot;opus-mobile-story&quot;&gt;
   &lt;div class=&quot;opus-mobile-story__sticky&quot;&gt;
     &lt;div class=&quot;opus-mobile-story__media&quot; aria-hidden=&quot;true&quot;&gt;
-      &lt;video loop muted playsinline disablepictureinpicture class=&quot;opus-mobile-story__video&quot;
+      &lt;video muted playsinline disablepictureinpicture class=&quot;opus-mobile-story__video&quot;
         data-video-src=&quot;assets/AMBIENTACAO-MIMET_VIDEO-VERTICAL.mp4&quot;
         preload=&quot;metadata&quot;&gt;&lt;/video&gt;
       &lt;div class=&quot;opus-mobile-story__scrim&quot;&gt;&lt;/div&gt;
@@ -5668,7 +5668,7 @@ and
   })();
 &lt;/script&gt;
 
-&lt;script src=&quot;../js/video-loop.js?v=105&quot;&gt;&lt;/script&gt;" title="OPUS Scroll Story Mobile">
+&lt;script src=&quot;../js/video-loop.js?v=106&quot;&gt;&lt;/script&gt;" title="OPUS Scroll Story Mobile">
 </iframe>
 </section>
 <style>
@@ -11161,4 +11161,6 @@ and
 
 })();
 </script> </div>
-</div><script src="optimized/story.js?v=105"></script></body></html>
+</div><script src="optimized/story.js?v=105"></script><script>
+if(parent!==window) requestAnimationFrame(()=>parent.postMessage('lp-ready','*'));
+</script></body></html>

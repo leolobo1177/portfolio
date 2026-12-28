@@ -533,4 +533,6 @@ else window.addEventListener('resize',fit);
 <div id="opus-trp-7">
 <a target="_blank" rel="noopener" href="https://opusled.com.br/seja-revendedor/">Torne-se revendedor</a>
 </div> </div>
-</div></body></html>
+</div><script>
+if(parent!==window) requestAnimationFrame(()=>parent.postMessage('lp-ready','*'));
+</script></body></html>

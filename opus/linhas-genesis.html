@@ -9,12 +9,12 @@
 <section id="genesis-intro">
 <div class="genesis-video-wrapper">
 <!-- DESKTOP -->
-<video loop muted playsinline disablepictureinpicture class="genesis-video genesis-desktop" id="genesis-video-desktop" preload="auto">
-<source src="assets/55.mp4" type="video/mp4"/>
+<video muted playsinline disablepictureinpicture class="genesis-video genesis-desktop" id="genesis-video-desktop" poster="optimized/genesis-intro.webp" preload="none">
+<source src="optimized/genesis-intro.mp4" type="video/mp4"/>
 </video>
 <!-- MOBILE -->
-<video loop muted playsinline disablepictureinpicture class="genesis-video genesis-mobile" id="genesis-video-mobile" preload="metadata">
-<source src="assets/56.mp4" type="video/mp4"/>
+<video muted playsinline disablepictureinpicture class="genesis-video genesis-mobile" id="genesis-video-mobile" poster="optimized/genesis-mobile.webp" preload="none">
+<source src="optimized/genesis-mobile.mp4" type="video/mp4"/>
 </video>
 <!-- INDICADOR DE SCROLL -->
 <button aria-label="Continuar página" id="genesis-scroll">
@@ -507,57 +507,8 @@ document.addEventListener(
             );
 
 
-            currentVideo.currentTime = 0;
-
-
-            const playPromise =
-                currentVideo.play();
-
-
-            if (
-                playPromise !== undefined
-            ) {
-
-
-                playPromise.catch(
-                    function () {
-
-
-                        /*
-                         * Fallback caso autoplay
-                         * seja bloqueado.
-                         */
-
-                        document.addEventListener(
-
-                            "click",
-
-                            function startVideo() {
-
-
-                                currentVideo.play();
-
-
-                            },
-
-                            {
-                                once: true
-                            }
-
-                        );
-
-                    }
-                );
-
-            }
-
+            currentVideo.dispatchEvent(new Event('lp-active'));
         }
-
-
-
-        /* ===================================
-           QUANDO DESKTOP TERMINAR
-        =================================== */
 
         desktopVideo.addEventListener(
             "ended",
@@ -656,7 +607,7 @@ document.addEventListener(
             showVideo(
                 correctVideo
             );
-            correctVideo.play().catch(()=>{});
+            correctVideo.dispatchEvent(new Event('lp-active'));
 
         }
 
@@ -934,7 +885,7 @@ document.addEventListener(
 </template>
 <!-- VÍDEO -->
 <!-- Fonte selecionada via JavaScript conforme a tela: sem carregar os dois arquivos -->
-<video loop muted playsinline disablepictureinpicture autoplay="" class="genesis-modelos-video" data-src-desktop="assets/60.mp4" data-src-mobile="assets/61.mp4" id="genesis-modelos-video" preload="auto" webkit-playsinline=""></video>
+<video muted playsinline disablepictureinpicture class="genesis-modelos-video" data-src-desktop="optimized/60-fast.mp4" data-src-mobile="assets/61.mp4" id="genesis-modelos-video" preload="none" webkit-playsinline=""></video>
 <!-- Se o navegador bloquear o autoplay, permite iniciar por toque, sem imagem de abertura -->
 <button aria-label="Reproduzir vídeo Genesis" class="genesis-video-play" hidden="" type="button">
 <span aria-hidden="true">▶</span>
@@ -2004,6 +1955,7 @@ and
             if (playButton) playButton.hidden = true;
         }
         function tentarReproduzir() {
+            if (finished || video.ended) return;
             video.muted = true;
             video.defaultMuted = true;
             video.playsInline = true;
@@ -2029,24 +1981,10 @@ and
         });
         if(playButton) playButton.addEventListener('click', tentarReproduzir);
 
-        if (isMobile) {
-            // No mobile, NÃO cria a imagem inicial nem aguarda IntersectionObserver.
-            // A seção apresenta o video desde o primeiro paint.
-            stage.classList.add('is-expanded','video-started');
-            video.autoplay = true;
-            video.preload = 'auto';
-            video.src = video.dataset.srcMobile;
-            video.load();
-            started = true;
-            tentarReproduzir();
-            return;
-        }
-
-        // Desktop inalterado: imagem inicial -> expansão -> vídeo depois da expansão.
-        video.autoplay = true;
+        if (isMobile) stage.classList.add('is-expanded');
         video.preload = 'none';
         const template = section.querySelector('#genesis-desktop-cover');
-        if(template) stage.insertBefore(template.content.cloneNode(true), stage.firstChild);
+        if(template && !isMobile) stage.insertBefore(template.content.cloneNode(true), stage.firstChild);
         function expandir() {
             if(expanded) return;
             expanded = true;
@@ -2054,10 +1992,9 @@ and
             window.setTimeout(() => {
                 if(started) return;
                 started = true;
-                video.src = video.dataset.srcDesktop;
-                video.load();
-                tentarReproduzir();
-            }, 1150);
+                video.src = isMobile ? video.dataset.srcMobile : video.dataset.srcDesktop;
+                video.dispatchEvent(new Event('lp-active'));
+            }, isMobile ? 0 : 500);
         }
         if ('IntersectionObserver' in window) {
             const ob = new IntersectionObserver(entries => {
@@ -2141,7 +2078,7 @@ and
 </style>
 <section class="opus-gsap-section">
 <div class="opus-gsap-screen">
-<video loop muted playsinline disablepictureinpicture aria-label="Componentes das lâmpadas Opus" class="opus-gsap-video" preload="auto" src="assets/62.mp4" webkit-playsinline=""></video>
+<video muted playsinline disablepictureinpicture aria-label="Componentes das lâmpadas Opus" class="opus-gsap-video" preload="none" src="assets/62.mp4" webkit-playsinline=""></video>
 <p class="opus-gsap-status">
       Carregando vídeo…
     </p>
@@ -2363,7 +2300,13 @@ and
       }
     }
 
-    init();
+    const near = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      near.disconnect();
+      video.preload = 'auto';
+      init();
+    }, {rootMargin:'900px 0px'});
+    near.observe(section);
   })();
   </script>
 </section> </div>
@@ -3356,4 +3299,10 @@ and
     });
 })();
 </script> </div>
-</div><script src="../js/video-loop.js?v=105"></script></body></html>
+</div><script src="../js/video-loop.js?v=106"></script><style>
+#genesis-intro{height:min(100svh,56.25vw)}
+#genesis-intro .genesis-video{object-fit:contain}
+@media(max-width:767px){#genesis-intro{height:min(100svh,177.77778vw)}}
+</style><script>
+if(parent!==window) requestAnimationFrame(()=>parent.postMessage('lp-ready','*'));
+</script></body></html>

@@ -2,7 +2,7 @@
 (() => {
   const visible = new Set();
   function play(video) {
-    if (video.dataset.scrub) return;
+    if (video.ended || video.dataset.scrub) return;
     if (video.matches('.genesis-video:not(.is-active)')) return;
     if (visible.has(video) && !document.hidden && video.paused && !video.error &&
         (video.currentSrc || video.hasAttribute('src') || video.querySelector('source'))) {
@@ -17,7 +17,8 @@
   });
   for (const v of document.querySelectorAll('video')) {
     v.controls = false;
-    v.loop = v.muted = v.defaultMuted = v.playsInline = true;
+    v.loop = v.autoplay = false;
+    v.muted = v.defaultMuted = v.playsInline = true;
     v.disablePictureInPicture = true;
     v.disableRemotePlayback = true;
     v.style.pointerEvents = 'none';
@@ -28,8 +29,9 @@
       v.pause();
       continue;
     }
-    v.addEventListener('pause', () => requestAnimationFrame(() => play(v)));
+    v.addEventListener('ended', () => { visible.delete(v); observer.unobserve(v); }, {once:true});
     v.addEventListener('loadeddata', () => play(v));
+    v.addEventListener('lp-active', () => play(v));
     observer.observe(v);
   }
   document.addEventListener('visibilitychange', () => visible.forEach(v => document.hidden ? v.pause() : play(v)));

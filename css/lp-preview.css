@@ -20,3 +20,7 @@
  .lp-preview-toolbar{padding:5px;gap:3px}
  #case-gallery .lp-preview-toolbar button{font-size:11px;padding:6px}
 }
+
+.case-theme-icon,.project-close span[aria-hidden=true]{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.case-theme-icon svg,.project-close svg.return-icon,.lp-preview-restart svg{width:17px;height:17px;flex:none;vertical-align:middle;pointer-events:none}
+.case-theme-toggle[aria-pressed=true] .moon,.case-theme-toggle[aria-pressed=false] .sun{display:none!important}
