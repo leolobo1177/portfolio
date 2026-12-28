@@ -65,7 +65,8 @@
   function heroBrandPose(h=innerHeight,w=document.documentElement.clientWidth||innerWidth){
     // Match the enlarged hero logo in both the loading reveal and the scroll-driven pose.
     const mobile=w<=700, short=h<550&&!mobile;
-    return {width:Math.min(750,w*(mobile ? .86 : .43),h*(short ? .49 : .58)*1.333),y:h*(mobile ? .40 : short ? .35 : .40)};
+    const portraitTablet=w>700 && w<=1100 && h>=w;
+    return {width:Math.min(750,w*(mobile ? .86 : portraitTablet ? .74 : .43),h*(short ? .49 : .58)*1.333),y:h*(mobile ? .40 : short ? .35 : .40)};
   }
   function centerPose(){const r=brand.getBoundingClientRect(),pose=heroBrandPose();return {x:innerWidth/2-r.left-r.width/2,y:pose.y-r.top-r.height/2,scale:pose.width/r.width};}
   function nativeIntro(){
@@ -129,6 +130,8 @@
     }else{width=bw;x=0;y=by;opening=1;labelValue=1;state='dock';}
     // Preserve base width for normal navigation and compute transform from its untransformed center.
     brand.style.width=state==='dock'?'':`${width}px`;
+    // End the flight with the in-flow link. It moves with the CTA even during iOS rubber-banding.
+    if(state==='leaving') y=Math.min(y,target.bottom-width*ratio/2);
     const actualWidth=brand.offsetWidth;
     brand.style.transform=`translate(${x}px,${y-(h-bottom-actualWidth*ratio/2)}px)`;
     dock.style.clipPath=opening>=1?'none':`inset(-35% ${50-55*opening}% -35% ${50-55*opening}%)`;
@@ -141,12 +144,13 @@
     document.documentElement.dataset.brandState=state;
   }
   let scrollPending=false;
-  function syncNav(){scrollPending=false;syncContactBrand();let current=sections[0];for(const section of sections){if(section.getBoundingClientRect().top<=innerHeight*.5)current=section;}
+  function syncNav(){scrollPending=false;syncContactBrand();let current=sections[0];for(const section of sections){if(section.offsetHeight && section.getBoundingClientRect().top<=innerHeight*.5)current=section;}
     links.forEach(a=>a.hash===`#${current.id}`?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
-    const covered=sections[1].getBoundingClientRect().top<=0;
+    const covered=sections.find((section,i)=>i>0 && section.offsetHeight>0)?.getBoundingClientRect().top<=0;
     if(document.documentElement.classList.contains('hero-covered')!==covered){document.documentElement.classList.toggle('hero-covered',covered);document.dispatchEvent(new Event('hero-coverage'));}
   }
   function scheduleNav(){if(!scrollPending){scrollPending=true;requestAnimationFrame(syncNav);}}
   for(const a of [...links,brand,...document.querySelectorAll('#contato a[href^="#"]')])a.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const index=sections.findIndex(section=>`#${section.id}`===a.hash);if(index<0)return;e.preventDefault();if(a.dataset.contactFilter){document.querySelector(`.project-filters [data-filter="${a.dataset.contactFilter}"]`)?.click();}const top=sections[index].getBoundingClientRect().top+scrollY;window.scrollTo({top,behavior:motion.matches?'instant':'smooth'});try{history.pushState(null,'',a.hash);}catch{} });
+  window.visualViewport?.addEventListener('resize',scheduleNav);
   addEventListener('scroll',scheduleNav,{passive:true});addEventListener('resize',scheduleNav);motion.addEventListener('change',scheduleNav);if(contactSlot&&'ResizeObserver'in window){const ro=new ResizeObserver(scheduleNav);ro.observe(contactSlot);ro.observe($('#main'));}syncNav();
 })();

@@ -6,7 +6,7 @@
  if(!layer||sections.length!==2)return;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const [first,second]=sections,projects=document.querySelector('#projetos');
- const phone=matchMedia('(max-width:767px)'),about=document.querySelector('#sobre'),skills=document.querySelector('#habilidades');
+ const phone=matchMedia('(max-width:767px), (max-width:1100px) and (orientation:portrait)'),about=document.querySelector('#sobre'),skills=document.querySelector('#habilidades');
  const colors={hero:[5,8,12],silver:[237,237,237],skills:[9,39,90]};
  // Text animation for statement lines is delegated to text-effects.js so the respiro titles behave like the other section titles.
  const clamp=v=>Math.max(0,Math.min(1,v));
