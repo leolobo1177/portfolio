@@ -126,7 +126,7 @@
 
 /* V101 — nomes das linhas Opus apenas na apresentação do projeto. */
 #projetos .hud-card:has(.opus-heading) .hud-card__title,
-#projetos .hud-card__cover .opus-heading strong { display:none }
+#projetos .hud-card__cover .opus-heading { display:none }
 
 /* Capas já compostas em 16:10, sem a margem usada nas artes antigas. */
 #projetos .hud-card__cover.art-graphic > img[data-banner] {
@@ -136,3 +136,6 @@
   display:block; width:100%; height:100%;
 }
 .responsive-banner picture img { object-fit:cover; object-position:center }
+
+/* V104 — projeto temporariamente oculto, inclusive durante a inicialização. */
+#projetos .project-card[data-project-disabled] { display:none!important }
