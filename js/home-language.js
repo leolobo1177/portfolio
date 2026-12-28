@@ -113,21 +113,37 @@
    el.setAttribute('aria-label',translate(label).replace(/^Ver projeto /,'View project '));
  }
  document.querySelector('#projects-title .neo-lead').textContent='Selected';
- function lettering(svg,id,width){
-   const original=svg.querySelector(':scope > path,:scope > image');
-   const use=document.createElementNS('http://www.w3.org/2000/svg','use');
-   const box=svg.viewBox.baseVal;
-   for(const k of ['x','y','width','height'])use.setAttribute(k,box[k]);
-   use.setAttribute('mask',original.getAttribute('mask'));
-   use.setAttribute('fill','currentColor');
-   use.setAttribute('href','assets/en-words.svg?v=108#'+id);
-   original.replaceWith(use);
-   if(width)svg.style.setProperty('width',width,'important');
+ // Preserve the existing writing masks and replace the Portuguese artwork only.
+ const ns='http://www.w3.org/2000/svg';
+ function lettering(selector,word,width){
+   for(const svg of document.querySelectorAll(selector)){
+     const original=svg.querySelector(':scope > path,:scope > image');
+     const box=svg.viewBox.baseVal;
+     const art=document.createElementNS(ns,'g');
+     art.setAttribute('mask',original.getAttribute('mask'));
+     art.setAttribute('fill',svg.classList.contains('statement-graffiti')?'#0051ff':'currentColor');
+     art.dataset.neon=word;
+     const fallback=document.createElementNS(ns,'text');
+     fallback.setAttribute('x',box.x+box.width*.5);
+     fallback.setAttribute('y',box.y+box.height*.82);
+     fallback.setAttribute('text-anchor','middle');
+     fallback.setAttribute('textLength',box.width*.94);
+     fallback.setAttribute('lengthAdjust','spacingAndGlyphs');
+     fallback.style.font='italic 900 '+box.height*.9+'px Arial,sans-serif';
+     fallback.textContent=word;
+     art.append(fallback);
+     original.replaceWith(art);
+     if(width)svg.style.setProperty('width',width,'important');
+   }
  }
- lettering(document.querySelector('#about-title .mim'),'ME','1.95em');
- lettering(document.querySelector('#projects-title .neo-word'),'PROJECTS','5.2em');
- lettering(document.querySelector('#contact-title .neo-word'),'CREATE','3.8em');
- document.querySelectorAll('.statement-graffiti--criativa').forEach(svg=>lettering(svg,'CREATIVE'));
+ lettering('#about-title .mim','ME','1.95em');
+ lettering('#projects-title .neo-word','PROJECTS','5.2em');
+ lettering('#contact-title .neo-word','CREATE','3.8em');
+ lettering('.statement-graffiti--criativa','CREATIVE');
+ lettering('.statement-graffiti--design','DESIGN');
+ const script=document.createElement('script');
+ script.src='js/neon-en.js?v=109';
+ document.head.append(script);
  window.homeTopics=[
  {
   "label": "Professional",
