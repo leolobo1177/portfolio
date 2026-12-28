@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  let active=null;
- const modes=[{key:'desktop',label:'Desktop',width:1280},{key:'mobile',label:'Celular',width:390}];
+ const modes=[{key:'desktop',label:'Desktop',width:1280},{key:'tablet',label:'iPad',width:834,height:1194},{key:'mobile',label:'Celular',width:390,height:844}];
  function dispose(){
   if(!active)return;
   active.controller.abort();
@@ -14,7 +14,7 @@
  }
  function mount(gallery,{src,title,dialog}){
   dispose();
-  const url=src+'?v=106';
+  const url=src+'?v=107';
   const controller=new AbortController(),signal=controller.signal;
   const element=document.createElement('section');
   element.className='lp-preview';element.id='lp-preview';element.setAttribute('aria-label','Demonstração interativa: '+title);
@@ -26,34 +26,51 @@
   frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
   frame.setAttribute('allow','autoplay; fullscreen');frame.setAttribute('allowfullscreen','');
   const status=document.createElement('p');status.className='lp-preview-status';status.setAttribute('role','status');status.textContent='Carregando demonstração…';
-  const restart=document.createElement('button');restart.type='button';restart.className='lp-preview-restart';restart.innerHTML='<svg class="restart-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg> Reiniciar';restart.setAttribute('aria-label','Reiniciar demonstração');
+  const restart=document.createElement('button');restart.type='button';restart.className='lp-preview-restart';restart.innerHTML='<svg class="restart-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg> <span>Reiniciar</span>';restart.setAttribute('aria-label','Reiniciar demonstração');
+  const rotate=document.createElement('button');
+  rotate.type='button';rotate.className='lp-rotate';
+  rotate.innerHTML='<svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="4" width="10" height="16" rx="2" transform="rotate(-45 12 12)"/><path d="M14 2a8 8 0 0 1 8 8l-3-3m-9 15a8 8 0 0 1-8-8l3 3"/></svg><span>Girar</span>';
+  const actions=document.createElement('div');actions.className='lp-actions';actions.append(rotate,restart);
   const hint=document.createElement('p');hint.className='lp-preview-hint';hint.textContent='Role e interaja dentro da página.';
-  viewport.append(frame,status);stage.append(viewport);bar.append(group,restart);element.append(bar,stage,hint);
+  viewport.append(frame,status);stage.append(viewport);bar.append(group,actions);element.append(bar,stage,hint);
   gallery.append(element);
-  const state={element,frame,controller,resize:null,intersection:null,loaded:false,manual:false,mode:matchMedia('(max-width:900px)').matches?'mobile':'desktop'};
+  const defaultMode=()=>innerWidth<700?'mobile':innerWidth<=1024 || (navigator.maxTouchPoints>1 && innerWidth<=1366)?'tablet':'desktop';
+  const state={element,frame,controller,resize:null,intersection:null,loaded:false,manual:false,landscape:false,mode:defaultMode()};
   active=state;
   function size(){
    if(active!==state)return;
    const w=stage.clientWidth,h=stage.clientHeight;if(w<1||h<1)return;
-   const virtual=state.mode==='desktop'?1280:390;
-   const scale=Math.min(w/virtual,1);
-   const width=virtual*scale;
-   const key=[virtual,w,h].join('/');
+   const device=modes.find(m=>m.key===state.mode);
+   const pad=device.height?32:0;
+   const virtual=state.landscape?device.height:device.width;
+   const tall=state.landscape?device.width:device.height;
+   const scale=Math.min(Math.max(1,w-pad)/virtual,tall?Math.max(1,h-pad)/tall:1,1);
+   const key=[virtual,tall,w,h].join('/');
    if(state.sizeKey===key)return;
    state.sizeKey=key;
-   viewport.style.width=width+'px';
+   viewport.style.width=virtual*scale+'px';
+   viewport.style.height=(tall?tall*scale:h)+'px';
    frame.style.width=virtual+'px';
-   frame.style.height=Math.ceil(h/scale)+'px';
+   frame.style.height=(tall||Math.ceil(h/scale))+'px';
    frame.style.transform='scale('+scale+')';
   }
-  function choose(key,manual=false){
+  function choose(key,manual=false,turn=false){
    if(manual)state.manual=true;
-   const reload=state.loaded && state.mode!==key && ['opus/darwin.html','opus/linhas-genesis.html','opus/linha-spot-mimet.html','milami/index.html','brach/index.html'].includes(src);
+   const reload=state.loaded && (state.mode!==key||turn);
+   if(turn)state.landscape=!state.landscape;
+   else if(state.mode!==key)state.landscape=false;
+   rotate.hidden=key==='desktop';
+   rotate.title=state.landscape?'Girar para vertical':'Girar para horizontal';
+   rotate.setAttribute('aria-label',rotate.title);
+   element.dataset.orientation=state.landscape?'horizontal':'vertical';
+   const label=modes.find(m=>m.key===key).label;
+   hint.textContent=label+(rotate.hidden?'':' '+element.dataset.orientation)+' · Role e interaja dentro da página.';
    state.mode=key;element.dataset.mode=key;
    for(const button of group.children)button.setAttribute('aria-pressed',String(button.dataset.mode===key));
    size();
    if(reload){status.hidden=false;frame.src=url;}
   }
+  rotate.addEventListener('click',()=>choose(state.mode,true,true),{signal});
   for(const mode of modes){
    const button=document.createElement('button');button.type='button';button.dataset.mode=mode.key;button.textContent=mode.label;
    button.addEventListener('click',()=>choose(mode.key,true),{signal});group.append(button);
@@ -70,8 +87,7 @@
    if(!state.loaded){load();return;}
    status.hidden=false;frame.src=url;
   },{signal});
-  const mq=matchMedia('(max-width:900px)');
-  mq.addEventListener('change',()=>{if(!state.manual)choose(mq.matches?'mobile':'desktop');else size();},{signal});
+  window.addEventListener('resize',()=>{if(!state.manual && state.mode!==defaultMode())choose(defaultMode());},{signal});
   let resizeFrame;
   signal.addEventListener('abort',()=>cancelAnimationFrame(resizeFrame));
   state.resize=new ResizeObserver(()=>{

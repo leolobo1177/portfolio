@@ -24,3 +24,20 @@
 .case-theme-icon,.project-close span[aria-hidden=true]{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
 .case-theme-icon svg,.project-close svg.return-icon,.lp-preview-restart svg{width:17px;height:17px;flex:none;vertical-align:middle;pointer-events:none}
 .case-theme-toggle[aria-pressed=true] .moon,.case-theme-toggle[aria-pressed=false] .sun{display:none!important}
+
+.lp-preview{container-type:inline-size}
+.lp-preview-stage{align-items:center}
+.lp-actions{display:flex;gap:3px}
+#case-gallery .lp-actions button:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px}
+#case-gallery .lp-actions button[hidden]{display:none!important}
+.lp-preview:not([data-mode="desktop"]) .lp-preview-stage{background:radial-gradient(ellipse at center,#233c5d,#081425 82%)}
+.lp-preview:not([data-mode="desktop"]) .lp-preview-viewport{
+ border-radius:15px;box-shadow:0 0 0 6px #06090d,0 0 0 7px #8291a1,0 0 0 8px #273342,0 10px 22px #0008;
+ isolation:isolate;transform:translateZ(0)}
+.lp-preview[data-mode="mobile"] .lp-preview-viewport{border-radius:clamp(11px,4cqw,26px)}
+.lp-preview[data-mode="tablet"] .lp-preview-viewport{box-shadow:0 0 0 9px #080a0e,0 0 0 10px #8096a8,0 0 0 11px #273342,0 10px 24px #0009}
+@container(max-width:460px){
+ #case-gallery .lp-actions button span{display:none}
+ #case-gallery .lp-preview-toolbar button{padding:6px;min-width:44px}
+ .lp-preview-toolbar{padding:4px;gap:2px;flex-wrap:wrap}
+}
