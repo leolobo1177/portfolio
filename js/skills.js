@@ -74,7 +74,7 @@
   const panel = section.querySelector('#skills-panel');
   const levels = section.querySelector('#skills-levels');
   const showcase = section.querySelector('.skills-showcase');
-  const character = section.querySelector('#skills-character');
+  let character = section.querySelector('#skills-character');
   const caption = section.querySelector('#skills-showcase-caption');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -85,6 +85,63 @@
   const radarDescription = section.querySelector('#radar-description');
 
   let index = 0;
+  const wide = matchMedia('(min-width:768px)');
+  const portraits = [character];
+  const pending = new Map();
+  const originals = ['persona-1','skills-ux-ui-v97','skills-motion-v97','skills-dev-v97'];
+  let near = false;
+
+  // Keep the decoded elements so switching tabs never clears the current frame.
+  function prepare(n, priority) {
+    const img = portraits[n] ||= new Image(1086,1448);
+    img.fetchPriority = priority;
+    if (pending.has(n)) return pending.get(n);
+    img.loading = 'eager';
+    img.decoding = 'async';
+    img.className = 'skills-character';
+    img.alt = 'Leonardo Lobo — ' + specialties[n].name;
+    if (!img.hasAttribute('src')) img.src = 'assets/skills-portrait-' + n + '.webp';
+    const ready = img.decode().catch(() => {
+      if (img.naturalWidth) return;
+      img.src = 'assets/' + originals[n] + '.png';
+      return img.decode();
+    }).then(() => img).catch(() => {
+      pending.delete(n);
+      return null;
+    });
+    pending.set(n, ready);
+    return ready;
+  }
+
+  async function showPortrait(n) {
+    if (!wide.matches) return;
+    const img = await prepare(n, 'high');
+    if (!img || n !== index || img === character || !wide.matches) return;
+    img.id = 'skills-character';
+    character.replaceWith(img);
+    character = img;
+  }
+
+  function warmPortraits() {
+    if (!near || !wide.matches) return;
+    showPortrait(index);
+    if (!navigator.connection?.saveData) {
+      specialties.forEach((_,n) => { if (n !== index) prepare(n, 'low'); });
+    }
+  }
+  wide.addEventListener('change', warmPortraits);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near = true;
+      observer.disconnect();
+      warmPortraits();
+    }, {rootMargin:'1600px 0px'});
+    observer.observe(section);
+  } else {
+    near = true;
+    warmPortraits();
+  }
   let radarFrame = 0;
 
   function svgEl(tag, attrs, parent) {
@@ -223,8 +280,7 @@
     });
     radarDescription.textContent = (english?'Skill profile — ':'Perfil ilustrativo: ') + item.labels.map((label, labelIndex) => `${label}, ${item.values[labelIndex]} ${english?"out of":"de"} 100`).join('; ') + '.';
 
-    character.src = ["assets/persona-1.png", "assets/skills-ux-ui-v97.png", "assets/skills-motion-v97.png", "assets/skills-dev-v97.png"][index];
-    character.alt = "Leonardo Lobo — " + item.name;
+    if (near || index !== 0) showPortrait(index);
 
     if(!section.getBoundingClientRect().height || section.getBoundingClientRect().top>=innerHeight || section.getBoundingClientRect().bottom<=0){radarShape.setAttribute('points',points(item.values));return;}
     animateWord();
